@@ -1,18 +1,4 @@
-/* The six poses share one local atlas. The chest carries the original vector mark. */
-.guideRobot {
-  display:block; position:relative; aspect-ratio:1; flex:none;
-}
-.guideRobot::before {
-  content:"";position:absolute;inset:0;
-  background:url('/media/tutorial-robo.webp') var(--pose-x) var(--pose-y) / 300% 200% no-repeat;
-  filter:url('/media/tutorial-finish.svg#petroleo');
-}
-.guideRobot i {
-  position:absolute; left:var(--logo-x); top:var(--logo-y); width:9%; aspect-ratio:1;
-  transform:translate(-50%,-50%); background:#063940;
-  -webkit-mask:url('/brand/mobius-simbolo.svg') center/contain no-repeat;
-  mask:url('/brand/mobius-simbolo.svg') center/contain no-repeat;
-}
+/* Mobi is drawn by the shared vector component. */
 #tutorialInvite[hidden], #tutorialDialog:not([open]), body.menu #tutorialInvite,body:has(dialog[open]) #tutorialInvite {display:none}
 #tutorialInvite {
   position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));

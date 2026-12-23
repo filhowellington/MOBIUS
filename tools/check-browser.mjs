@@ -105,7 +105,10 @@ try {
     if(process.env.MOBIUS_LANDING_SCREENSHOT){await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:process.env.MOBIUS_LANDING_SCREENSHOT,animations:'disabled'});}
     await page.locator('.mast .cta').click();
     await page.locator('#submit:not(:disabled)').waitFor();
-    assert.equal(await page.locator('.portraitStage .figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),1254);
+    const portrait=page.locator('.portraitStage mobi-pal');
+    await portrait.locator('svg').waitFor();
+    assert.equal(await portrait.locator('.eye').count(),2);
+    assert.ok(await portrait.locator('.wave').count()>0);
     if(mode==='login'){
       for(const width of [375,1024,1440]){
         await page.setViewportSize({width,height:width===375?812:960});

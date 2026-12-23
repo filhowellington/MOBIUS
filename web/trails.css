@@ -100,11 +100,8 @@ html[data-light=true] body:not(:has(#stage)) #tutorialDialog{
 .passed .coin{color:#764304;background:#ffce47;box-shadow:0 7px #d8890d,inset 0 3px #ffe493}
 #tutorialDialog .prize .loot{width:var(--disc);height:auto}
 .prize:not(.won) .loot{filter:saturate(.8)}
-.pathBuddy{position:absolute;width:min(24%,118px);left:2%;top:clamp(56px,calc((var(--step) + .5)*100%/var(--rows)),calc(100% - 56px));transform:translateY(-50%);pointer-events:none}
-.pathBuddy .guideRobot{width:100%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 55% 80%,var(--path),var(--deep));box-shadow:inset 0 0 0 3px var(--path),0 5px var(--deep)}
-.pathBuddy .guideRobot:before{translate:0 5%}
-.pathBuddy .guideRobot i{margin-top:5%}
-.pathBuddy:before{content:"";position:absolute;bottom:-1%;height:11%;width:70%;left:15%;border-radius:50%;background:var(--coin-rim)}
+.pathBuddy{position:absolute;width:min(24%,118px);left:2%;top:clamp(56px,calc((var(--step) + .5)*100%/var(--rows)),calc(100% - 56px));transform:translateY(-50%);cursor:pointer}
+.pathBuddy .guideRobot{width:100%}
 #tutorialDialog .pathBuddy svg{position:absolute;top:8%;right:-7%;color:var(--gold);width:16%;height:auto}
 #tutorialDialog .guideNav{font-size:13px;color:var(--quiet);font-weight:550}
 #tutorialDialog .guideNav button{min-height:38px;color:var(--night);text-decoration:none;font-size:14px;font-weight:600}

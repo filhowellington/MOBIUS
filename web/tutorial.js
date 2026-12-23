@@ -1,4 +1,4 @@
-import { robot } from './mascot.js';
+import { mascot } from './mascot.js';
 import { chapters } from './tutorial-chapters.js';
 import { workspaceFetch } from './session.js';
 import {trails,missions,xpPerMission} from './trails.js';
@@ -73,7 +73,7 @@ function save(status) {
 
 function visual(pose, section) {
   return `<div class="guideVisual"><div class="guideBrand"><img src="/brand/mobius-logo-branco.svg" alt="MOBIUS">
-    <span class="guideSection">${section}</span></div><div class="guidePortrait">${robot(pose)}</div></div>`;
+    <span class="guideSection">${section}</span></div><div class="guidePortrait">${mascot(pose)}</div></div>`;
 }
 function render(previous = index) {
   dialog.dataset.screen='guide';
@@ -234,7 +234,7 @@ function drawCoach(result){
   coach.dataset.mission=result?'':id;
   coach.dataset.compact=String(!result&&compact);
   coach.dataset.won=String(!!result);
-  coach.innerHTML=`<button type="button" data-fold aria-expanded="${coach.dataset.compact==='false'}" aria-label="${compact&&!result?'Mostrar missão':'Recolher Mobi'}"><span class="coachPortrait">${robot(result?5:goal.pose)}</span></button>
+  coach.innerHTML=`<button type="button" data-fold aria-expanded="${coach.dataset.compact==='false'}" aria-label="${compact&&!result?'Mostrar missão':'Recolher Mobi'}"><span class="coachPortrait">${mascot(result?5:goal.pose)}</span></button>
     <div class="coachText"><small>${t.title} · ${t.steps.indexOf(id)+1}/${t.steps.length}</small>
     <div role="status"><strong>${title}</strong><p>${body}</p></div>
     <div class="coachButtons">${next&&(!here||result)?`<button data-go>${result?'Próxima missão':next.action} →</button>`:''}
@@ -344,6 +344,10 @@ dialog.addEventListener('click', event => {
   if(button.matches('[data-map]'))return showMap();
   if(button.matches('[data-mission]'))return lesson(button.dataset.mission);
   if(button.matches('[data-practice]'))return startMission(button);
+  if(button.matches('[data-buddy]')){
+    const next=trail.steps.find(id=>!done.has(id));
+    return next?lesson(next):reward();
+  }
   if(button.matches('[data-prize]'))return reward();
   if(button.matches('[data-read-guide]')){
     if(guideStatus==='done')index=0;

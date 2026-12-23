@@ -1,7 +1,8 @@
 import { commandDialog } from "./commands.js";
 import { inRange, rangeName, pickRange } from "./range.js";
 import { mountInvite } from './tutorial.js';
-import { robot } from './mascot.js';
+import { mascot, setMascot } from './mascot.js';
+import { editorMarkup, bindEditor } from './mascot-editor.js';
 import { methods, profile, sessionSeconds, finishSession, suggestedPause, applyStudyPlan, nextFocus } from './study.js';
 import { providers } from './providers.js';
 import { notifyLogout, workspaceFetch } from "./session.js";
@@ -184,6 +185,7 @@ async function api(path, p, headers = {}) {
 }
 function accept(v) {
   s = v.state;
+  setMascot(s.mascot);
   rev = v.rev;
 }
 async function commit(fn, refresh = render) {
@@ -321,11 +323,23 @@ function studyView() {
   return pageHead("Modo de estudo","book")+`<div class="studyLayout">
     <section class="studyStage"><div class="stageTop"><div><h2>${esc(methods[p.method].name)}</h2><small class="cycleSummary">${p.pause?`Pausa de ${p.pause} min`:"Sem pausa"} · ${s.studyCycle?"Só neste ciclo":"Meu padrão"}</small></div>${btn("studysettings","Personalizar","settings")}</div>
     <div class="studyScene"><div class="dial" style="--progress:${100*(1-current.remaining/sessionSeconds(s,current.mode))}%"><div><span>${paused?"Intervalo":"Foco"}</span><strong data-countdown role="timer">${clockText(current.remaining)}</strong></div></div>
-    </div><div class="mobiFrame studyCoach" data-arrive="${paintedRoute!==route}"><div class="mobiCutout">${robot(paused?5:p.pose)}</div></div>
+    </div><div class="mobiFrame studyCoach" data-arrive="${paintedRoute!==route}"><div class="mobiCutout">${mascot(!current.remaining?5:current.endsAt&&!paused?2:paused?4:p.pose)}</div></div>
     <p class="studyTip">${!current.remaining ? (paused?"Pausa concluída. Pronto para a próxima sessão?":!p.pause?"Foco concluído. Quando quiser, inicie outro ciclo.":s.studyDays?.[today()]?.achieved?"Meta do dia alcançada! Sua conquista está salva. Vamos fazer uma pausa?":"Sessão concluída! Hora de uma pausa.") : paused?"Afaste os olhos da tela e alongue os ombros. Eu marco o tempo.":esc(methods[p.method].tip)}</p>
     <div class="studyTransport">${btn("focustoggle",current.endsAt && current.remaining?"Pausar":current.remaining?"Iniciar sessão":"Próxima sessão",current.endsAt && current.remaining?"pause":"play","primary")}${p.pause?btn("focusmode",paused?"Ir para foco":"Ir para intervalo","clock","btn",paused?"work":"break"):""}${ib("focusreset","Reiniciar sessão","reset")}</div></section>
     <aside class="studyLedger"><section><h2>Meta de hoje</h2><p class="goalCount">${completed} <small>/ ${p.goal} sessões</small></p><progress max="${p.goal}" value="${Math.min(p.goal,completed)}"></progress></section>
     <section><h2>Suas conquistas</h2>${badges.map(([title,detail,earned,icon])=>`<div class="achievement" data-earned="${earned}"><i>${I(icon)}</i><div><strong>${title}</strong><small>${earned?"Conquistada":detail}</small></div></div>`).join("")}</section></aside></div>${studyHistory()}`;
+}
+function customizeMobi(){
+  modal('Personalizar Mobi',editorMarkup(s.mascot,profile(s).pose),async ({animal,fur,hood,extra,pose})=>{
+    await commit(n=>{
+      n.mascot={animal,fur,hood,extra};
+      n.studyProfile={...(n.studyProfile||profile(n)),pose:Number(pose)};
+    });
+    close();
+    toast('Mobi personalizado.');
+    document.querySelector('.mobiPortrait mobi-pal')?.react();
+  },'Salvar visual');
+  bindEditor(dlg.querySelector('form'));
 }
 function studySettings() {
   const p=profile(s);
@@ -335,7 +349,7 @@ function studySettings() {
     <div class="studyFields">${numberField("work","Foco (min)",p.work,180)}${numberField("pause","Pausa (min)",p.pause,60,0)}${numberField("goal","Sessões por dia",p.goal,24)}</div>
     <div class="restAdvice"><div><strong>Mobi sugere</strong><span data-rest-advice aria-live="polite"></span></div><button type="button" class="btn" data-use-rest>Usar sugestão</button><button type="button" class="ghost" data-skip-rest>Sem pausa</button></div>
     <label class="rememberCycle"><input type="checkbox" name="remember"> Guardar método e tempos como meu padrão</label>
-    <fieldset class="poseChoices"><legend>Pose do Mobi</legend>${["Boas-vindas","Guia","Organizador","Planejador","Ouvinte","Torcida"].map((name,i)=>`<label title="${name}"><input type="radio" name="pose" value="${i}" aria-label="${name}" ${i===p.pose?"checked":""}>${robot(i)}</label>`).join("")}</fieldset>
+    <fieldset class="poseChoices"><legend>Pose do Mobi</legend>${["Boas-vindas","Guia","Organizador","Planejador","Ouvinte","Torcida"].map((name,i)=>`<label title="${name}"><input type="radio" name="pose" value="${i}" aria-label="${name}" ${i===p.pose?"checked":""}>${mascot(i)}</label>`).join("")}</fieldset>
     <small>O ciclo inclui foco e pausa. Ao mudar o tempo da etapa atual, o relógio reinicia.</small></div>`,async v=>{
       const updated={method:v.method,work:Number(v.work),pause:Number(v.pause),goal:Number(v.goal),pose:Number(v.pose)};
       await commit(n=>applyStudyPlan(n,updated,!!v.remember)); close();
@@ -458,7 +472,7 @@ function pageBanner(page) {
     const parts=[...new Set(s.records.map(r=>r.values.subject).filter(Boolean))].slice(0,2);
     return `<header class="homeTitle" data-primeira-dobra><div><div class="homeDate">${esc(day)}</div><h1>${page.title==="Central pessoal"?"Central <em>pessoal</em>":esc(page.title)}</h1>${page.description&&page.description!=="Seu ponto de partida para organizar o dia."?`<p>${esc(page.description)}</p>`:""}</div><span class="chapterPrint" aria-hidden="true"><span class="woodcut" data-print="mapa"></span></span><div>${btn("editmode",edit?"Concluir edição":"Editar painel",edit?"check":"edit","btn")}${ib("pageconfig","Aparência da página","settings")}</div></header>
       <nav class="homeSections" aria-label="Resumo pessoal">${[["overview","Visão geral"],["today","Hoje"],["week","Próximos 7 dias"]].map(([key,name])=>`<button ${ds("homeTab",key)} aria-pressed="${homeTab===key}">${name}</button>`).join("")}</nav>
-      <div class="workbench" data-summary="${homeTab}"><section class="workspaceHero nextUp mobiWelcome"><div class="mobiCardText"><h2>Mobi</h2><p class="speech">${s.studyDays?.[today()]?.achieved?"Você alcançou sua meta de estudo de hoje! Suas conquistas estão no Modo de estudo.":next?`Sua próxima atividade é “${esc(next.title)}”. Vamos reservar um tempo para ela?`:"Olá! Sou o Mobi. Quer organizar sua primeira atividade ou começar uma sessão de estudo?"}</p><div class="mobiLinks"><a class="focusLink" href="${link}" target="_blank" rel="noopener">${next?"Abrir atividade":"Criar atividade"} ↗</a><a href="#study">Estudar →</a></div><div data-mobi-invite></div></div><div class="mobiPortrait">${robot(profile(s).pose)}</div></section>
+      <div class="workbench" data-summary="${homeTab}"><section class="workspaceHero nextUp mobiWelcome"><div class="mobiCardText"><div class="palTitle"><h2>Mobi</h2>${ib("customizemobi","Personalizar Mobi","edit","","palEdit")}</div><p class="speech">${s.studyDays?.[today()]?.achieved?"Você alcançou sua meta de estudo de hoje! Suas conquistas estão no Modo de estudo.":next?`Sua próxima atividade é “${esc(next.title)}”. Vamos reservar um tempo para ela?`:"Olá! Sou o Mobi. Quer organizar sua primeira atividade ou começar uma sessão de estudo?"}</p><div class="mobiLinks"><a class="focusLink" href="${link}" target="_blank" rel="noopener">${next?"Abrir atividade":"Criar atividade"} ↗</a><a href="#study">Estudar →</a></div><div data-mobi-invite></div></div><div class="mobiPortrait">${mascot(s.studyDays?.[today()]?.achieved?5:profile(s).pose)}</div></section>
       ${homeTab==="overview"?weekSummary():homeAgenda()}
       <a class="mapEntry" href="/studio.html?space=brain&view=network"><div class="mapTitle"><strong>Segundo Cérebro</strong>${I("diagonal")}</div><div class="mapMini" aria-hidden="true">
         <svg class="branchesMini" viewBox="0 0 300 144" preserveAspectRatio="none" fill="none">
@@ -817,7 +831,7 @@ function boardCompanion(){
     ${boardQuestion?`<div class="boardThread" role="log" aria-live="polite"><p>${esc(boardQuestion)}</p>
       <article><b>Mobi</b><p>${esc(reply)}</p>${hitsView(boardHits)}${boardCanSave?btn("boardReply","Criar cartão com a resposta","plus","btn"):""}</article></div>`:""}
     <form id="boardAsk">
-      <a href="#agent" aria-label="Abrir assistente de IA">${robot(boardPending?3:boardQuestion?5:4)}</a>
+      <a href="#agent" aria-label="Abrir assistente de IA">${mascot(boardPending?3:boardQuestion?5:4)}</a>
       <div><label for="boardPrompt">Mobi · ${online?"Conversa com IA":"Busca local"}</label>
       <input id="boardPrompt" name="q" maxlength="12000" required placeholder="${online?"Faça uma pergunta ao Mobi…":"Pesquisar nas suas fontes…"}" value="${esc(boardDraft)}" ${boardPending?"disabled":""}></div>
       ${online?"":'<a class="connectBoard" href="#agent">Conectar IA</a>'}
@@ -926,7 +940,7 @@ function settingsView() {
   const item=(icon,title,body)=>`<div class="settingItem"><span>${I(icon)}${title}</span><div class="settingActions">${body}</div></div>`;
   const group=(title,rows)=>`<section class="settingsGroup"><h2>${title}</h2>${rows}</section>`;
   return pageHead("Configurações","settings")+`<div class="preferencesGrid">
-    ${group("Seu espaço",item("sun","Tema",themes.map(([k,v])=>`<button class="btn palette" ${ds("theme",k)} aria-pressed="${s.theme===k}"><i></i>${esc(v)}${s.theme===k?I("check"):""}</button>`).join(""))+item("calendar","E-mails do Mobi",btn("mailsettings","Configurar lembretes","calendar"))+item("agent","Provedor de IA",providerControls()))}
+    ${group("Seu espaço",item("edit","Mobi",btn("customizemobi","Personalizar Mobi","edit"))+item("sun","Tema",themes.map(([k,v])=>`<button class="btn palette" ${ds("theme",k)} aria-pressed="${s.theme===k}"><i></i>${esc(v)}${s.theme===k?I("check"):""}</button>`).join(""))+item("calendar","E-mails do Mobi",btn("mailsettings","Configurar lembretes","calendar"))+item("agent","Provedor de IA",providerControls()))}
     ${group("Conta e dados",item("download","Backup completo",`<a class="btn" href="/api/backup" download>${I("download")} Exportar backup</a>`+btn("restore","Restaurar arquivo","upload"))+item("grid","Espaço de trabalho",btn("reset","Começar em branco","page","btn","blank")+btn("reset","Carregar exemplo","stack","btn","example"))+item("enter","Sessão local",btn("logout","Desconectar conta","arrow")))}
   </div>`;
 }
@@ -960,7 +974,7 @@ function agentView() {
   }else{
     body=`<h2>Escolha seu provedor</h2><p>Conecte uma chave de API. Suas mensagens serão enviadas ao provedor escolhido.</p><div class="deskSetup"><label><select aria-label="Seu provedor" id="deskProvider">${opts(Object.keys(providers),"OpenAI")}</select></label>${btn("provider","Conectar provedor","agent","primary")}</div><div class="deskLocal">${I("files")}<span><button ${ds("assistanttab","sources")}>Consultar fontes locais</button> sem IA.</span></div>`;
   }
-  return pageHead("Assistente de IA","agent")+`<section class="mobiDesktop"><aside class="deskPortrait" data-thinking="${!!pendingQuestion}"><h2>Mobi</h2><small class="deskStatus">${esc(ai?.label || "Consultando conexão…")}</small><p class="speech" role="status">${line}</p><div class="mobiFrame" data-arrive="${paintedRoute!==route}"><div class="mobiCutout">${robot(pose)}</div></div></aside><div class="deskSurface"><div class="deskTabs">${tabButtons}</div><div class="deskBody">${body}</div>${connected?`<div class="deskConnections">${btn("provider","Trocar modelo","settings")}${btn("disconnect","Desconectar IA","close")}</div>`:""}</div></section>`;
+  return pageHead("Assistente de IA","agent")+`<section class="mobiDesktop"><aside class="deskPortrait" data-thinking="${!!pendingQuestion}"><h2>Mobi</h2><small class="deskStatus">${esc(ai?.label || "Consultando conexão…")}</small><p class="speech" role="status">${line}</p><div class="mobiFrame" data-arrive="${paintedRoute!==route}"><div class="mobiCutout">${mascot(pose)}</div></div></aside><div class="deskSurface"><div class="deskTabs">${tabButtons}</div><div class="deskBody">${body}</div>${connected?`<div class="deskConnections">${btn("provider","Trocar modelo","settings")}${btn("disconnect","Desconectar IA","close")}</div>`:""}</div></section>`;
 }
 
 const newRecordTitles = {Tarefa:"Nova tarefa", Projeto:"Novo projeto", Matéria:"Nova matéria", Ideia:"Nova ideia"};
@@ -1581,6 +1595,7 @@ async function act(action, key, el) {
       break;
     }
     case "sourcekind": sourceKind=key; render(); document.querySelector(".libraryFilters [aria-pressed=true]")?.focus(); break;
+    case "customizemobi": customizeMobi(); break;
     case "studysettings": studySettings(); break;
     case "focusmode":
     case "focusreset":

@@ -270,13 +270,6 @@ html #main .workspaceIntro .heroActions{align-items:center;gap:10px}
 html #main .workspaceIntro .heroActions button{min-height:40px;border:1px solid transparent}
 html #main .workspaceIntro .heroSettings{width:40px;padding:0}
 
-/* Dedicated full-size illustration. Keep the badge sharp at every scale. */
-.access .portraitStage .figure img{display:block;width:100%;height:auto}
-.access .portraitStage .figure i{
- position:absolute;left:47%;top:64%;translate:-50% -50%;width:9%;aspect-ratio:1;
- mask:url(/brand/mobius-simbolo.svg) center/contain no-repeat;background:#0d3156
-}
-
 .exploreTools.wrap{
  display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:6%;
  width:min(86%,1220px);margin:auto;padding-block:clamp(56px,8vw,136px)

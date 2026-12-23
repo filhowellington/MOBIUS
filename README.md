@@ -18,6 +18,12 @@ O controle de contraste no cabeçalho público e nos rodapés de acesso e do pai
 
 Em **Calendário**, clique no período para escolher mês e ano. Use as rodas de seleção ou as setas do teclado. No **Modo de estudo**, abra **Personalizar** e arraste os controles de foco, pausa e meta diária ou digite os valores exatos.
 
+## Personalizar o Mobi
+
+Na Central pessoal, toque no lápis ao lado de Mobi ou abra **Configurações → Personalizar Mobi**. Escolha gato, urso ou coelho, as cores da pelagem e do moletom, um acessório e a pose favorita. Salve para aplicar à conta local. A tela de login usa o visual padrão até a identificação da conta.
+
+Toque no personagem para ver suas reações. Ele acompanha o foco, a pausa, as respostas do assistente e a conclusão de missões. No mapa das trilhas, toque no Mobi para abrir a etapa atual. As animações respeitam a preferência do sistema por movimento reduzido.
+
 ## Busca, prazos e estudo
 
 - Abra **Buscar** ou pressione **Ctrl+K**. Digite uma ação, título ou palavra. Use as setas para conferir a prévia e Enter para abrir. Esc fecha a busca.

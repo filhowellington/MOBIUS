@@ -1,4 +1,5 @@
 
+import {mascot} from './mascot.js';
 // The bend is drawn by interpolating a family of cubic curves.
 const stage=document.querySelector('.portraitStage');
 
@@ -10,7 +11,16 @@ stage.innerHTML=`<svg viewBox="0 0 1600 560" preserveAspectRatio="none" fill="no
   <defs><linearGradient id="thread" x1="0" y1="1" x2="1" y2="0">
     <stop stop-color="#3046d1"/><stop offset=".26" stop-color="#97ceff"/><stop offset=".56" stop-color="#213ad7"/><stop offset=".81" stop-color="#99acf9"/><stop offset="1" stop-color="#4660ff"/>
   </linearGradient></defs>${paths}</svg>
-  <div class="figure"><img src="/media/mobi-acesso.png" alt="" width="1254" height="1254" fetchpriority="high"><i></i></div>`;
+  <div class="figure">${mascot(0)}</div>`;
+const pal=stage.querySelector('mobi-pal');
+const secret=document.querySelector('#password');
+function privacy(){
+  pal.toggleAttribute('privacy',document.activeElement===secret || secret.type==='text');
+}
+secret.addEventListener('focus',privacy);
+secret.addEventListener('blur',privacy);
+new MutationObserver(privacy).observe(secret,{attributes:true,attributeFilter:['type']});
+document.querySelector('.accessModes').addEventListener('click',()=>pal.react());
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const cover=stage.parentElement;
 cover.addEventListener('pointermove',e=>{

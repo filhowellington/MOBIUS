@@ -1,4 +1,4 @@
-import {robot} from './mascot.js';
+import {mascot} from './mascot.js';
 import {trails,missions,xpPerMission} from './trails.js';
 
 const icons={
@@ -75,7 +75,7 @@ export function mapView(trail,done,guideLabel,active){
         <svg class="routeLine" aria-hidden="true" viewBox="0 0 100 ${100*(size+1)}" preserveAspectRatio="none">
           <path d="${line}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="3 9" stroke-linecap="round"/>
         </svg>
-        <div class="pathBuddy" style="--step:${Math.max(0,trail.steps.indexOf(active)>=0?trail.steps.indexOf(active):Math.min(n,size-1))}" aria-hidden="true">${robot(won?5:trail.pose)}${icon('spark')}</div>
+        <button type="button" class="pathBuddy" style="--step:${Math.min(n,size-1)}" data-buddy aria-label="${won?'Mobi · Ver medalha':'Mobi · '+missions[trail.steps[n]].title}">${mascot(won?5:trail.pose)}${icon('spark')}</button>
         ${steps}
         <button class="waypoint prize ${won?'won':''}" data-prize style="--x:${positions[size]}%;--i:${size}" aria-label="Medalha ${trail.medal}. ${won?'Ver conquista':'Como desbloquear'}">
           ${treasure(won)}

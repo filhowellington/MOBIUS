@@ -1,3 +1,4 @@
+import {setMascot} from './mascot.js';
 import {workspaceFetch} from './session.js';
 import {installNetwork} from './network.js';
 import { knowledgeMap } from './knowledge.js';
@@ -29,6 +30,7 @@ async function startStudio() {
   }
   let snapshot = await request("state");
   let state = snapshot.state;
+  setMascot(state.mascot);
   const brain = query.get("space")==="brain" ? knowledgeMap(state,query.get("scope")||"") : null;
   let savedLayout=brain?.saved;
   if(brain) {

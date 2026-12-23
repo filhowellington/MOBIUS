@@ -28,9 +28,6 @@
 .portraitStage>svg,.portraitStage .figure{position:absolute;bottom:0;left:50%;translate:-50% 0}
 .portraitStage>svg{stroke:url(#thread);width:max(106%,900px);height:118%;opacity:.93}
 .portraitStage .figure{width:auto;height:130%;max-height:min(89vw,850px);aspect-ratio:1;translate:-56% 25%}
-.portraitStage .guideRobot{position:relative;aspect-ratio:1}
-.portraitStage .guideRobot:before{content:"";position:absolute;inset:0;background:url(/media/tutorial-robo.webp) var(--pose-x) var(--pose-y)/300% 200% no-repeat;filter:saturate(.84) drop-shadow(0 10px 32px #020a4266)}
-.portraitStage .guideRobot i{position:absolute;left:var(--logo-x);top:var(--logo-y);width:9%;aspect-ratio:1;translate:-50% -50%;mask:url(/brand/mobius-simbolo.svg) center/contain no-repeat;background:var(--cobalt)}
 .colophon{background:#030c35}
 .aboutPage .coverFrame{background:radial-gradient(ellipse at 50% 110%,#122eaa,transparent 68%),#030c35}
 body:not(.welcomePage) .mast{height:clamp(76px,10svh,106px);border:0}

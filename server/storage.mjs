@@ -42,8 +42,10 @@ function rowsById(rows) {
   return byId;
 }
 
+import {validMascot} from '../web/mascot-options.js';
 export function validate(state) {
   requireValid(isObject(state) && ['botanico', 'indigo', 'ambar'].includes(state.theme));
+  if (state.mascot !== undefined) requireValid(validMascot(state.mascot),'Personalização do Mobi inválida.');
   if (state.focusSession !== undefined) {
     const session = state.focusSession;
     requireValid(isObject(session) && ['work', 'break'].includes(session.mode) &&
