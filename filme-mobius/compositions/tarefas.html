@@ -1,0 +1,42 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#09090b;color:#fffaf1;font:400 158px/1 'EB Garamond',serif;letter-spacing:-.046em}
+#root .full{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+#root .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#tileCarry,#landing,#board,#complete{opacity:0}
+#tileCarry{position:absolute;left:771px;top:543px;width:501px;height:143px;overflow:hidden;border-radius:16px;box-shadow:0 0 0 2px #659bff,0 20px 54px #000a}
+#tileCarry img{position:absolute;left:-771px;top:-543px;width:1920px;height:1080px}
+#arrow{position:absolute;left:1050px;top:331px;width:37px;height:45px}
+#landing{position:absolute;left:1314px;top:849px;width:501px;height:143px;border-radius:16px;border:3px solid #6ec49e}
+</style>
+<div id="root" data-composition-id="tarefas" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="tasksCam" class="full">
+<img class="full" src="assets/listBefore.png" alt="Tabela de Atividades">
+<img class="full" id="board" src="assets/boardBefore.png" alt="Quadro de Atividades">
+<img class="full" id="complete" src="assets/boardAfter.png" alt="Montar a trilha em Concluído">
+<div id="tileCarry"><img src="assets/boardBefore.png" alt=""></div>
+<div id="landing"></div>
+<svg id="arrow" viewBox="0 0 36 44"><path d="M3 3L3 35 12 27 18 41 25 38 19 24 31 24Z" fill="white" stroke="#151518" stroke-width="2.5"/></svg></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#tasksCam',{scale:1.57,x:460,y:243},{scale:1,x:0,y:0,duration:.74,ease:'power2.inOut'},.25)
+ .fromTo('#arrow',{x:256,y:260,opacity:0},{opacity:1,x:0,y:0,duration:.65,ease:'power2.out'},.65)
+ .to('#arrow',{scale:.74,duration:.075,yoyo:true,repeat:1},1.36)
+ .set('#board',{opacity:1},1.44)
+ .to('#arrow',{x:-44,y:279,duration:.47,ease:'power2.inOut'},1.49)
+ .to('#tasksCam',{scale:1.54,x:-69,y:-97,duration:.57,ease:'power2.inOut'},1.49)
+ .set('#tileCarry',{opacity:1},2.07)
+ .to('#tileCarry',{scale:1.045,rotation:-3,duration:.15},2.07)
+ .set('#complete',{opacity:1,clipPath:'inset(46% 36% 30% 38%)'},2.19)
+ .to('#tileCarry',{x:543,y:306,rotation:0,scale:1,duration:.67,ease:'power2.inOut'},2.22)
+ .to('#arrow',{x:499,y:585,duration:.67,ease:'power2.inOut'},2.22)
+ .to('#tasksCam',{scale:1.85,x:-792,y:-340,duration:.73,ease:'power2.inOut'},2.2)
+ .set('#complete',{clipPath:'inset(0 0 0 0)'},2.89)
+ .set('#tileCarry',{opacity:0},2.89)
+ .fromTo('#landing',{opacity:1},{opacity:0,immediateRender:false,duration:.54,ease:'power1.in'},2.9)
+ .to('#arrow',{x:805,y:703,opacity:0,duration:.3},2.95)
+ .to('#tasksCam',{scale:1,x:0,y:0,duration:.73,ease:'power1.out'},3.39);
+window.__timelines['tarefas']=tl;
+</script>
+</template>

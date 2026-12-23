@@ -1,0 +1,36 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#09090b;color:#fff}
+#root img{position:absolute;left:0;top:0;display:block;width:1080px;height:auto}
+#root .tap{width:90px;height:90px;position:absolute;border:4px solid white;border-radius:50%;background:#d8e7ff42;opacity:0}
+
+#universe{position:absolute;top:0;left:0;width:1080px;height:2337px;transform-origin:0 0}
+#linkGlow{position:absolute;left:532px;top:1164px;width:16px;height:8px;border-radius:10px;background:white;box-shadow:0 0 20px #9de9ff}
+#selected{opacity:0;clip-path:inset(0 0 30% 0)}
+#pulse{top:1322px;left:849px}
+#headline{position:absolute;left:162.5px;top:312px;width:755px;text-align:center;font:400 100px/1 'EB Garamond',serif;letter-spacing:-5px;color:#fffefa}
+
+</style>
+<div id="root" data-composition-id="rede" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="universe">
+<img src="assets/vert-mapBefore.png" alt="Rede de assuntos no Segundo Cérebro">
+<img id="selected" src="assets/vert-mapAfter.png" alt="Oceano e a tarefa Gravar as ondas">
+<div id="linkGlow"></div><div id="pulse" class="tap"></div>
+</div><div id="headline" data-var-text="redeNome">Segundo Cérebro</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#universe',{scale:1.95,x:-513,y:-1318},{x:0,y:-195,scale:1,duration:.84,ease:'power3.out'},0)
+ .fromTo('#headline',{y:-35,opacity:0},{y:0,opacity:1,duration:.25,ease:'power2.out'},.32)
+ .to('#headline',{y:-70,opacity:0,duration:.24,ease:'power2.out'},1.26)
+ .to('#universe',{scale:1.22,x:-237,y:-734,duration:.92,ease:'power2.inOut'},1.14)
+ .fromTo('#linkGlow',{opacity:0,rotation:29},{opacity:1,rotation:29,duration:.14},1.02)
+ .to('#linkGlow',{x:354,y:198,duration:.85,ease:'power1.inOut'},1.17)
+ .to('#linkGlow',{opacity:0,duration:.13},2.02)
+ .fromTo('#pulse',{scale:.2,opacity:0},{opacity:1,scale:1,duration:.12,ease:'power1.out'},2.06)
+ .to('#pulse',{scale:2.5,opacity:0,duration:.45,ease:'power3.out'},2.18)
+ .to('#selected',{opacity:1,duration:.17},2.17)
+ .to('#selected',{clipPath:'inset(0 0 0% 0)',duration:.42,ease:'power2.out'},3.11).to('#universe',{scale:1,x:0,y:-970,duration:.82,ease:'power3.inOut'},2.56)
+ .to('#universe',{scale:1.09,x:-48.6,y:-1050,duration:.9,ease:'power1.out'},3.42);
+window.__timelines['rede']=tl;
+</script></template>

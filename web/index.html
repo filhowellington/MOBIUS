@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Um caderno em camadas. Os ramos da Central levam ao mapa real.
+     A primeira tela oferece navegação, retomada e criação de atividades. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <title>MOBIUS · Espaço pessoal</title>
+    <link rel="icon" href="/brand/mobius-simbolo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/planner.css" />
+    <link rel="stylesheet" href="/workspace.css">
+    <link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/glass.css"><script type="module" src="/session.js"></script><script type="module" src="/motion.js"></script><link rel="stylesheet" href="/tutorial.css"><link rel="stylesheet" href="/mobi.css"><link rel="stylesheet" href="/cristal.css"><link rel="stylesheet" href="/interior.css"><script type="module" src="/tutorial.js"></script><link rel="stylesheet" href="/gravura.css"><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/pickers.css"><link rel="stylesheet" href="/inside.css"><link rel="stylesheet" href="/liquid.css"><link rel="stylesheet" href="/trails.css"><script type="module" src="/liquid.js"></script></head>
+  <body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <noscript>Ative o JavaScript para usar seu espaço. <a href="/perguntas">Consultar ajuda</a></noscript>
+    <div id="layout">
+      <aside id="sidebar"></aside>
+      <button type="button" class="menuShade" data-act="menu" aria-label="Fechar navegação" tabindex="-1"></button>
+      <div id="workspace">
+        <header id="top"></header>
+        <section id="tutorialInvite" aria-label="Primeiros passos" hidden></section>
+        <main id="main" tabindex="-1"><p>Carregando seu espaço…</p></main>
+        <footer>
+          <img class="footLogo" src="/brand/mobius-logo.svg" alt="MOBIUS"><span>Espaço de trabalho local</span><nav aria-label="Rodapé"><button type="button" class="guideFooter" data-tutorial-open>Tutorial</button><a href="/apresentacao">Sobre o MOBIUS</a><a href="/perguntas">Perguntas</a><a href="#settings">Configurações</a></nav>
+        </footer>
+        <nav class="lensDock appDock" aria-label="Atalhos do espaço"></nav>
+      </div>
+    </div>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/ui.js"></script>
+  
+</body>
+</html>

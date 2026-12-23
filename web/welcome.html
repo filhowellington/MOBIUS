@@ -1,0 +1,57 @@
+<section class="opener" aria-labelledby="heroTitle">
+  <div class="headline">
+    <h1 id="heroTitle" data-primeira-dobra>MOBIUS</h1>
+    <p>Suas notas, projetos e prazos em um só espaço de estudo.</p>
+    <a class="glide" data-acao-principal data-primeira-dobra href="/login.html?modo=cadastro" aria-label="Criar conta">
+      <span class="glideTrack"><span class="glideHint">Deslize para começar</span><span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></span>
+    </a>
+    <button type="button" class="watchFilm" aria-haspopup="dialog" aria-controls="brandFilm">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.6v8.8l7-4.4z" fill="currentColor"/></svg>
+      Assistir ao filme <span>32 s</span>
+    </button>
+  </div>
+
+</section>
+<!-- body -->
+<dialog id="brandFilm" aria-label="Filme de apresentação do MOBIUS">
+  <div class="filmStage" tabindex="-1" autofocus>
+  <video controls playsinline preload="none" aria-label="Ao som de Loser, de Tame Impala, as letras da pergunta “Até onde vai uma ideia?” formam o símbolo do MOBIUS. A rede do Segundo Cérebro liga o oceano à música. Em Atividades, Montar a trilha passa para Concluído. Dois avisos aparecem no celular e a marca atravessa cinco paisagens."></video>
+    <button type="button" class="filmClose filmGlass" aria-label="Fechar vídeo" title="Fechar vídeo (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+    <div class="filmBar filmGlass" role="group" aria-label="Controles do vídeo">
+      <button type="button" class="filmPlay" aria-label="Reproduzir">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="playIcon" fill="currentColor" d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/>
+          <path class="pauseIcon" fill="currentColor" d="M5 4h4v16H5zm10 0h4v16h-4z"/>
+          <path class="replayIcon" d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
+        </svg>
+      </button>
+      <span class="filmElapsed">0:00</span>
+      <input class="filmSeek" type="range" aria-label="Posição do vídeo" min="0" max="31.6" value="0" step="0.1">
+      <span class="filmDuration">0:32</span>
+      <button type="button" class="filmSound" aria-label="Silenciar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M2 9h4l5-4v14l-5-4H2Z"/>
+          <path class="soundIcon" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          <path class="muteIcon" d="M16 9l6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <input class="filmVolume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume">
+      <button type="button" class="filmExpand" aria-label="Tela cheia" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="expandIcon" d="M4 10V5a1 1 0 0 1 1-1h5m4 0h5a1 1 0 0 1 1 1v5m0 4v5a1 1 0 0 1-1 1h-5m-4 0H5a1 1 0 0 1-1-1v-5"/>
+          <path class="shrinkIcon" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>
+        </svg>
+      </button>
+    </div>
+    <span class="filmError" role="alert" hidden>Não foi possível carregar o filme. Tente reproduzir novamente.</span>
+  </div>
+</dialog>
+<nav class="features" aria-label="Ferramentas do MOBIUS">
+  <a href="/studio.html?space=brain&view=network"><svg viewBox="0 0 32 32"><circle cx="8" cy="9" r="5"/><circle cx="24" cy="23" r="5"/><path d="M13 9h7q4 0 4 4v5M19 23h-7q-4 0-4-4v-5"/></svg>Segundo Cérebro</a>
+  <a href="/index.html#tasks"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="7"/><path d="m10 16 4 4 8-9"/></svg>Atividades</a>
+  <a href="/index.html#study"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="12"/><path d="M13 2h6m-3 8v7l4 2"/></svg>Modo de estudo</a>
+  <a href="/index.html#agenda"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="5"/><path d="M4 13h24M10 3v6m12-6v6m-11 9h4m3 0h4m-11 5h4"/></svg>Calendário</a>
+  <a href="/index.html#agent"><svg viewBox="0 0 32 32"><path d="M14 5Q14 18 2 18q12 0 12 12 0-12 12-12Q14 18 14 5ZM25 2v10m-5-5h10"/></svg>Assistente de IA</a>
+</nav>

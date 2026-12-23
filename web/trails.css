@@ -1,0 +1,270 @@
+html:has(#tutorialDialog[open]){overflow:hidden}
+html body #tutorialDialog{
+ --path:#176bf0;--deep:#0849ae;--pop:#8dbaff;--gold:#ffbc32;
+ --coin-muted:#373943;--coin-rim:#242630;--coin-icon:#b4b8c4;
+ font-family:var(--type);color:var(--night);background:var(--leaf);
+}
+html body #tutorialDialog[data-trail=planejar]{--path:#7350dc;--deep:#5032aa;--pop:#bdaaff}
+html body #tutorialDialog[data-trail=conectar]{--path:#00836c;--deep:#005c4b;--pop:#5bdfc4}
+html body #tutorialDialog[data-trail=ia]{--path:#c03576;--deep:#8b1c50;--pop:#ff99c7}
+html[data-light=true] body:not(:has(#stage)) #tutorialDialog{
+ --pop:var(--deep);--gold:#9c6000;--coin-muted:#e1e5ee;--coin-rim:#c4cad6;--coin-icon:#707789;
+}
+#tutorialDialog :where(.journey,.guideBody) button:where(:not([data-lens])){
+ background:none;border:0;color:inherit;padding:0;touch-action:manipulation;
+ white-space:normal;overflow:visible
+}
+#tutorialDialog :is(.journey,.guideBody) svg{width:22px;height:22px;flex:none}
+#tutorialDialog .journey{
+ display:grid;grid-template-columns:29% 1fr;grid-template-rows:76px minmax(0,1fr);height:100%;
+}
+#tutorialDialog .pathHead{
+ display:flex;align-items:center;padding:0 24px 0 30px;gap:24px;grid-column:1/-1;border-bottom:1px solid var(--rule-blue)
+}
+#tutorialDialog .pathHead h2{font-size:26px;font-weight:750;white-space:nowrap;color:var(--night)}
+#tutorialDialog .pathHead h2:focus,#tutorialDialog .guideBody h2:focus{outline:none!important}
+.pathStats,.pathStats span{display:flex;gap:18px;align-items:center;font-size:15px;font-weight:720;font-variant-numeric:tabular-nums}
+.pathStats{margin-left:auto}
+.pathStats span{gap:6px;white-space:nowrap}
+.pathStats svg{color:#ffb222}
+.pathStats span+span svg{color:var(--highlight)}
+#tutorialDialog .journey button.pathClose{
+ display:grid;place-items:center;width:38px;height:38px;background:var(--pane2);border-radius:50%;flex:none;
+}
+.pathMenu{padding:26px 16px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto;border-right:1px solid var(--rule-blue)}
+.pathHint{font-size:14px;font-weight:600;color:var(--quiet);padding:0 12px}
+.pathMenu nav{display:grid;gap:7px}
+#tutorialDialog .pathMenu button{
+ display:flex;align-items:center;gap:10px;color:var(--quiet);font-size:14px;border-radius:14px;padding:14px 12px;text-align:left;
+}
+#tutorialDialog .pathMenu button b{font-weight:620}
+.pathMenu nav button span{display:none}
+.pathMenu nav small{margin-left:auto;font-weight:650}
+#tutorialDialog .pathMenu button[aria-pressed=true]{
+ background:color-mix(in srgb,var(--path) 17%,var(--leaf))!important;color:var(--pop)
+}
+#tutorialDialog .pathMenu button.readGuide{
+ margin-top:auto;color:var(--night);border:1px solid var(--lens-line);justify-content:center;font-weight:600;
+}
+.pathScroll{
+ min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ background-color:var(--stock);background-image:radial-gradient(var(--rule-blue) .85px,transparent 1px);
+ background-size:20px 20px;display:flex;align-items:center;flex-direction:column;padding:22px 25px 12px;
+}
+.pathScroll:focus-visible{outline-offset:-4px!important}
+.pathBanner{
+ position:relative;isolation:isolate;display:flex;overflow:hidden;flex:none;align-items:center;justify-content:space-between;
+ border-radius:20px;width:100%;max-width:620px;padding:17px 25px 19px;
+ color:white;background:var(--path);box-shadow:0 5px 0 var(--deep)
+}
+.pathBanner:before,.pathBanner:after{
+ content:"";position:absolute;z-index:-1;right:-35px;top:50%;width:175px;height:175px;
+ border-radius:50%;transform:translateY(-50%);border:24px solid #ffffff0c;
+}
+.pathBanner:after{width:260px;height:260px;right:-78px}
+#tutorialDialog .pathBanner svg{width:46px;height:46px;stroke-width:1.7}
+.pathBanner small{font-size:12px;font-weight:730;letter-spacing:.055em;color:#ffffffe0}
+#tutorialDialog .pathBanner h3{color:#fff;margin:3px 0 12px;font-size:27px;font-weight:720;line-height:1.14}
+.pathMeter{height:6px;border-radius:6px;background:#0003;overflow:hidden}
+.pathMeter i{display:block;height:100%;background:white;border-radius:inherit}
+.journeyPath{
+ --disc:74px;position:relative;width:min(100%,540px);flex:1 0 calc(var(--rows)*91px);
+ max-height:calc(var(--rows)*124px);margin:auto 0;padding:0;
+}
+.routeLine{position:absolute;inset:0;width:100%!important;height:100%!important;color:var(--coin-rim);pointer-events:none}
+#tutorialDialog .journey .waypoint{
+ display:flex;align-items:center;position:absolute;left:var(--x);top:calc((var(--i) + .5)*100%/var(--rows));
+ transform:translate(calc(var(--disc)*-.5),-50%);width:max-content;gap:19px;
+ text-align:left;opacity:1;line-height:1.24;border-radius:45px 14px 14px 45px;overflow:visible;
+}
+#tutorialDialog .journey .locked{cursor:default}
+.wayLabel{display:grid;gap:4px;max-width:155px;white-space:normal}
+.wayLabel b{font-size:16px;font-weight:700;letter-spacing:-.025em}
+.wayLabel small{display:flex;align-items:center;gap:4px;font-weight:550;color:var(--quiet);font-size:13px}
+#tutorialDialog .wayLabel small svg{width:13px;height:13px}
+.locked .wayLabel{color:var(--quiet)}
+.current .wayLabel small{font-weight:720;color:var(--pop)}
+:is(.won,.passed) .wayLabel small{color:var(--gold)}
+.coin{
+ display:grid;place-items:center;width:var(--disc);height:calc(.83*var(--disc));position:relative;
+ background:var(--coin-muted);color:var(--coin-icon);border-radius:50%;
+ box-shadow:0 7px var(--coin-rim),inset 0 2px #ffffff18;
+}
+#tutorialDialog .coin svg{width:44%;height:auto;stroke-width:2.25}
+.current .coin{
+ background:var(--path);color:#fff;box-shadow:0 7px var(--deep),inset 0 3px #ffffff29;
+}
+.current .coin:after{
+ content:"";position:absolute;inset:-10px -10px -16px;border:3px solid var(--path);border-radius:50%;opacity:.7;
+}
+.passed .coin{color:#764304;background:#ffce47;box-shadow:0 7px #d8890d,inset 0 3px #ffe493}
+#tutorialDialog .prize .loot{width:var(--disc);height:auto}
+.prize:not(.won) .loot{filter:saturate(.8)}
+.pathBuddy{position:absolute;width:min(24%,118px);left:2%;top:clamp(56px,calc((var(--step) + .5)*100%/var(--rows)),calc(100% - 56px));transform:translateY(-50%);pointer-events:none}
+.pathBuddy .guideRobot{width:100%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 55% 80%,var(--path),var(--deep));box-shadow:inset 0 0 0 3px var(--path),0 5px var(--deep)}
+.pathBuddy .guideRobot:before{translate:0 5%}
+.pathBuddy .guideRobot i{margin-top:5%}
+.pathBuddy:before{content:"";position:absolute;bottom:-1%;height:11%;width:70%;left:15%;border-radius:50%;background:var(--coin-rim)}
+#tutorialDialog .pathBuddy svg{position:absolute;top:8%;right:-7%;color:var(--gold);width:16%;height:auto}
+#tutorialDialog .guideNav{font-size:13px;color:var(--quiet);font-weight:550}
+#tutorialDialog .guideNav button{min-height:38px;color:var(--night);text-decoration:none;font-size:14px;font-weight:600}
+#tutorialDialog .guideStatus{color:var(--night);font-size:14px;margin:10px 0}
+#tutorialDialog .guideBody .guidePractice{color:var(--highlight)}
+.lessonFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:15px;border-top:1px solid var(--rule-blue)}
+.lessonFoot b,.earnedXP{color:var(--gold)}
+#tutorialDialog .guideBody button.goMission{
+ border-radius:16px;background:var(--path);color:white;box-shadow:0 4px var(--deep);font-weight:680;
+ min-height:46px;padding:10px 20px;margin-bottom:5px
+}
+.reward{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 6px 8px}
+.reward{margin:auto;text-align:center;width:100%}
+.reward strong{display:block;font-size:13px;letter-spacing:.08em;color:var(--pop);margin:22px 0 10px}
+#tutorialDialog .reward p{max-width:38ch;margin:14px auto;color:var(--quiet)}
+.earnedXP{display:inline-flex;align-items:center;gap:6px;font-size:20px;margin-top:10px}
+.badgeArt{display:grid;place-items:center;margin:0 auto;width:98px;height:98px;border-radius:50%;background:var(--path);color:white;box-shadow:0 6px var(--deep)}
+#tutorialDialog .badgeArt svg{width:58%;height:auto}
+.badgeArt.medalArt{background:#ffcb43;box-shadow:0 6px #bf7000,inset 0 0 0 8px #ffe58c;color:#894804;transform:rotate(-9deg)}
+.rewardActions{display:grid;gap:10px;justify-items:center;margin-top:26px}
+#tutorialDialog .rewardActions button{min-height:40px}
+@media(hover:hover){
+ #tutorialDialog .pathMenu button:hover,#tutorialDialog button.pathClose:hover{background:var(--pane2);color:var(--night)}
+ .waypoint:enabled:hover :is(.coin,.loot){translate:0 -3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .coin,.loot,#tutorialDialog .goMission{transition:translate .16s ease-out}
+ #tutorialDialog button.waypoint:enabled:active :is(.coin,.loot),#tutorialDialog button.goMission:active{translate:0 3px}
+ .pathBanner,.reward{animation:enterTrail .25s ease-out}
+ .waypoint :is(.coin,.loot){animation:enterTrail .24s calc(var(--i)*44ms) backwards ease-out}
+ .pathBuddy .guideRobot,.reward .badgeArt{animation:enterTrail .4s cubic-bezier(.2,1.4,.4,1)}
+ .current .coin:after{animation:signalStep 1.7s ease-in-out 3}
+ @keyframes enterTrail{from{opacity:0;translate:0 12px;scale:.95}}
+ @keyframes signalStep{50%{opacity:.2;scale:1.07}}
+}
+@media(max-width:900px) and (min-width:721px){
+ #tutorialDialog .journey{grid-template-columns:225px 1fr}
+ .pathMenu{padding-inline:8px}
+ #tutorialDialog .pathMenu button{gap:6px;font-size:13px}
+ .journeyPath{--disc:66px}
+ .wayLabel{max-width:115px}
+}
+@media(max-width:720px){
+ #tutorialDialog .journey{grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr)}
+ #tutorialDialog .pathHead{gap:10px;padding:12px 13px;border:none}
+ #tutorialDialog .pathHead h2{font-size:clamp(17px,4.9vw,22px)}
+ .pathStats,.pathStats span{gap:4px;font-size:12px}
+ .pathStats{gap:10px}
+ #tutorialDialog .pathStats svg{width:17px;height:17px}
+ #tutorialDialog .journey button.pathClose{width:34px;height:34px}
+ .pathMenu{display:contents}
+ .pathHint,.pathMenu nav button b,.pathMenu nav button small{display:none}
+ .pathMenu nav{grid-row:2;grid-column:1;grid-template-columns:repeat(4,1fr);padding:0 10px 11px;gap:3px;border-bottom:1px solid var(--rule-blue)}
+ #tutorialDialog .pathMenu nav button{gap:4px;flex-direction:column;padding:7px 0;justify-content:center;font-size:12px;font-weight:600}
+ .pathMenu nav button span{display:block}
+ #tutorialDialog .pathMenu button.readGuide{
+   grid-row:4;grid-column:1;gap:7px;margin:0;border:0;border-radius:0;padding:12px;
+   border-top:1px solid var(--rule-blue);padding-bottom:max(12px,env(safe-area-inset-bottom))
+ }
+ .pathScroll{padding:14px 10px 8px;grid-row:3;grid-column:1}
+ .pathBanner{padding:14px 18px;border-radius:16px}
+ .pathBanner small{font-size:10.5px}
+ #tutorialDialog .pathBanner h3{font-size:clamp(19px,5vw,24px);margin-bottom:10px}
+ #tutorialDialog .pathBanner svg{width:34px;height:34px}
+ .journeyPath{--disc:clamp(54px,16vw,74px);flex-basis:calc(var(--rows)*90px);margin-block:10px}
+ #tutorialDialog .journey .waypoint{gap:14px}
+ .wayLabel{max-width:clamp(84px,26vw,135px)}
+ .wayLabel b{font-size:14px}.wayLabel small{font-size:11px}
+ .pathBuddy{width:min(24%,94px);left:0}
+ #tutorialDialog .guideNav{gap:4px;font-size:12px}
+ #tutorialDialog .guideNav button{font-size:12px}
+ #tutorialDialog .guideBody h2{font-size:25px}
+ .lessonFoot{padding-top:9px}
+ #tutorialDialog .guideBody button.goMission{font-size:14px;padding:9px 14px}
+}
+@media(max-height:520px){
+ #tutorialDialog .pathHead{padding-block:6px}
+ #tutorialDialog .journey{grid-template-rows:auto auto minmax(0,1fr)}
+ #tutorialDialog .pathMenu nav button{flex-direction:row}
+ #tutorialDialog .pathMenu nav button svg{display:none}
+ #tutorialDialog .guideBody{padding:10px 16px;gap:6px}
+ #tutorialDialog .guideNav button{min-height:30px}
+}
+@media(max-height:520px) and (min-width:721px){
+ #tutorialDialog .journey{grid-template-rows:auto minmax(0,1fr)}
+ #tutorialDialog .guideSection{display:none}
+ #tutorialDialog .guideBrand{margin-top:14px}
+ #tutorialDialog .guideBrand img{max-width:138px}
+ #tutorialDialog .guidePortrait{top:68px}
+ #tutorialDialog .guidePortrait .guideRobot{width:min(128cqw,108cqh)}
+}
+@media(max-width:355px){
+ #tutorialDialog .pathHead{padding-inline:9px;gap:6px}
+ .pathStats{gap:6px}
+ .pathStats span{font-size:11px}
+ #tutorialDialog .pathStats svg{width:15px;height:15px}
+ #tutorialDialog .guideNav{font-size:11px}
+}
+#tutorialDialog .guidePortrait .guideRobot{width:min(102cqw,108cqh);transform:translateY(7%)}
+#tutorialDialog[data-screen=lesson] .guideReading{display:flex;flex-direction:column;justify-content:safe center}
+#tutorialDialog .missionNote{margin:18px 0 0;font-size:14px;color:var(--quiet)}
+#tutorialDialog .guideReading ol li>span:only-child{font-size:16px;color:var(--night);line-height:1.5}
+#practiceMobi{
+ position:fixed;right:max(22px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));
+ z-index:110;display:flex;align-items:flex-end;gap:8px;max-width:calc(100vw - 24px);
+ font-family:var(--type,system-ui);text-align:left;line-height:1.35;pointer-events:none;
+}
+#practiceMobi[hidden],body:has(dialog[open]) #practiceMobi,body:has(#popup:not([hidden])) #practiceMobi{display:none}
+#practiceMobi button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font:inherit;font-weight:600;
+ color:inherit;background:none;cursor:pointer;padding:0;border:0;pointer-events:auto;touch-action:manipulation}
+#practiceMobi .coachPortrait{
+ display:block;position:relative;width:78px;height:78px;overflow:hidden;border-radius:50%;border:2px solid #79afff;
+ background:radial-gradient(circle at 55% 85%,#507ac1,#162550);box-shadow:0 4px 16px #0004;
+}
+#practiceMobi .guideRobot{width:110%;position:absolute;top:6%;left:-5%}
+#practiceMobi .coachText{position:relative;width:min(308px,calc(100vw - 114px));max-height:65dvh;
+ overflow:auto;pointer-events:auto;background:var(--pane,#19191f);color:var(--night,#fff);
+ border:1px solid var(--rule-blue,#ffffff38);border-radius:21px 21px 21px 5px;
+ padding:16px 17px 9px;box-shadow:0 6px 28px #0003}
+#practiceMobi .coachText small{display:block;font-size:12px;font-weight:650;color:var(--quiet);padding-right:26px}
+#practiceMobi .coachText strong{display:block;font-size:18px;letter-spacing:-.025em;margin:6px 0;padding-right:12px}
+#practiceMobi .coachText p{font-size:14px;line-height:1.42;margin:0 0 9px;color:inherit}
+#practiceMobi .coachButtons{display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}
+#practiceMobi button[data-go]{background:#165ed8;color:white;border-radius:20px;padding:0 12px}
+#practiceMobi .coachClose{position:absolute;right:5px;top:4px;width:36px}
+#practiceMobi .coachClose svg{width:17px}
+#practiceMobi button:hover{text-decoration:underline}
+body:has(#practiceMobi[data-mission=rede]:not([hidden])) [data-menu=insert],
+body:has(#practiceMobi[data-mission=rotina]:not([hidden])) .studyTransport [data-act=focustoggle],
+body:has(#practiceMobi[data-mission=quadro]:not([hidden])) [data-act=addcard],
+body:has(#practiceMobi[data-mission=backup]:not([hidden])) a[href="/api/backup"],
+body:has(#practiceMobi[data-mission=paginas]:not([hidden])) :is([data-act=editmode],[data-act=block][data-id=""]),
+body:has(#practiceMobi[data-mission=consultar-ia]:not([hidden])) [data-act=assistanttab][data-id=sources],
+body:has(#practiceMobi[data-mission=propostas]:not([hidden])) [data-act=assistanttab][data-id=plan]{
+ outline:2px solid #578dff;outline-offset:3px
+}
+#practiceMobi[data-won=true] .coachPortrait{border-color:#ffbe43;background:#704500}
+#practiceMobi[data-compact=true] .coachText{display:none}
+#practiceMobi[data-compact=true] .coachPortrait{width:50px;height:50px}
+body:has(#stage) #practiceMobi{left:18px;right:auto;bottom:82px}
+body:has(#practiceMobi:not([hidden])[data-compact=false]) .studioCaption{visibility:hidden}
+body:has(#stage) #practiceMobi[data-compact=true]{left:auto;right:14px}
+@media(min-width:1230px){
+ body:has(#stage) #practiceMobi{bottom:18px}
+}
+body:has(#stage) #practiceMobi .coachText{background:#1b1c22;color:#fff}
+body:has(#stage) #practiceMobi small{color:#b9c4dc}
+@media(max-width:760px),(max-height:510px){
+ #practiceMobi,body:has(#stage) #practiceMobi{left:auto;right:10px;bottom:calc(77px + env(safe-area-inset-bottom));gap:5px;max-width:calc(100vw - 18px)}
+ #practiceMobi .coachText{width:min(292px,calc(100vw - 84px));padding:13px 14px 8px;max-height:58dvh}
+ #practiceMobi .coachPortrait{width:57px;height:57px}
+ #practiceMobi .coachText p{font-size:13px}
+ #practiceMobi .coachButtons{gap:8px}
+ body:has(#inspector:not([hidden])) #practiceMobi,body:has(input:focus,textarea:focus) #practiceMobi{display:none}
+ #tutorialDialog .guideReading ol li>span:only-child{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #practiceMobi .coachText{animation:coachArrive .24s ease-out both}
+ @keyframes coachArrive{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #tutorialDialog .journey *,#tutorialDialog .journey *::after{animation:none!important;transition:none!important}
+}

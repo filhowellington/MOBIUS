@@ -1,0 +1,18 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#mark{position:absolute;width:340px;height:340px;left:330px;top:578px;background:#000;mask:url(assets/mobius-simbolo.svg) center/contain no-repeat}
+#word{position:absolute;top:617px;left:90px;width:820px;height:260px;overflow:hidden;clip-path:inset(0 0 0 32%)}
+#word img{display:block;width:820px;height:260px}
+</style>
+<div id="root" data-composition-id="assinatura" data-width="1080" data-height="1920" data-layout-allow-overlap>
+ <div id="mark"></div>
+ <div id="word"><img src="assets/mobius-logo.svg" alt="mobius"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.to('#mark',{scale:.544, x:-230,y:0,duration:.7,ease:'power3.inOut'},.61)
+ .fromTo('#word',{clipPath:'inset(0 68% 0 32%)'},{clipPath:'inset(0 0% 0 32%)',ease:'power3.inOut',duration:.45},1.175)
+ .fromTo('#word img',{x:-34},{x:0,duration:.4,ease:'power3.out'},1.21);
+window.__timelines['assinatura']=tl;
+</script></template>

@@ -1,0 +1,46 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#09090b;color:#fffaf1;font:400 158px/1 'EB Garamond',serif;letter-spacing:-.046em}
+#root .full{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#root .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#tide,#virasse,#origin{opacity:0}
+#lakeQuestion{background:var(--blue,#0769ed)}
+#virasse{background:#f6f2e9;color:#141417}
+#tide .center{background:#04183055}
+#tide{text-shadow:0 2px 16px #000b;overflow:hidden;background:#10111a}
+#sound{opacity:0;font-size:144px;letter-spacing:-6px}
+#root .center{padding:0 80px 402px 0}
+#lakeQuestion,#tide .center{font-size:202px;letter-spacing:-9px}
+#signal{padding-bottom:402px}
+#sound span,#virasse span{display:inline-block}
+#signal{display:flex;gap:4px;justify-content:center;align-items:center}
+#signal b{width:4px;height:810px;display:block;border-radius:10px;background:#a6c5ff}
+#origin{position:absolute;left:478px;top:741px;width:36px;height:36px;background:#fffdfa;border-radius:50%}
+</style>
+<div id="root" data-composition-id="onda" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="lakeQuestion" class="center" data-var-text="se">E se</div>
+<div class="full" id="tide"><video id="breakers" class="clip full" data-start="0.43" data-duration="0.75" data-track-index="0" muted playsinline src="assets/breakers.mp4" data-var-src="breakersVideo"></video><div class="center" data-var-text="marTexto">o mar</div></div>
+<div class="center" id="virasse"><span>v</span><span>i</span><span>r</span><span>a</span><span>s</span><span>s</span><span>e</span></div>
+<div class="full" id="signal" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="center" id="sound"><span>m</span><span>ú</span><span>s</span><span>i</span><span>c</span><span>a</span><span>?</span></div><div id="origin"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set('#lakeQuestion',{opacity:0},.43)
+  .set('#tide',{opacity:1},.43)
+  .set('#tide',{opacity:0},1.143).set('#virasse',{opacity:1},1.143)
+  .fromTo('#virasse span',{y:i=>Math.sin(i*.9)*125},{y:0,duration:.35,stagger:.032,ease:'power2.out'},1.143)
+  .set('#lakeQuestion,#tide,#virasse',{opacity:0},1.884)
+  .set('#sound',{opacity:1},1.884)
+  .fromTo('#sound span',{x:i=>Math.cos(i*3.5)*358,y:i=>Math.sin(i*3.65)*615,scale:.41,opacity:.93},
+    {x:0,y:0,scale:1,opacity:1,duration:.44,stagger:.021,ease:'power2.inOut'},1.884)
+  .to('#sound',{scale:1.56,duration:.39,ease:'power4.inOut'},2.72)
+  .to('#sound',{scale:.01,opacity:0,duration:.305,ease:'power4.in'},3.25)
+  .set('#origin',{opacity:1},3.53);
+const amp=(i,k)=>.04+.84*Math.pow(Math.cos(.103*i+k),2)*(.33+.67*Math.pow(Math.sin(i*3.81+k),2));
+tl.fromTo('#signal b',{scaleY:0},{scaleY:i=>amp(i,1),stagger:{amount:.24,from:'center'},duration:.2,ease:'power2.out'},3.37)
+  .to('#signal b',{scaleY:i=>amp(i,3.14),duration:.103,ease:'sine.inOut'},3.83)
+  .to('#signal b',{scaleY:0,duration:.085,ease:'power3.in'},3.94);
+window.__timelines['onda']=tl;
+</script>
+</template>

@@ -1,0 +1,69 @@
+/* Canvas coordinates, hit areas, pan and zoom remain under studio.js. */
+:root{--line:#426061;--soft:#b8cfca}
+#stage{background-color:#0a1b1e;background-image:radial-gradient(#345557 1px,transparent 1.35px)}
+#stage:before{background:radial-gradient(ellipse at var(--mx,50%) var(--my,48%),#558e8f20,transparent 61%)}
+#stage .node{border-radius:18px;background:linear-gradient(130deg,#213b3e,#122629);border-color:#446466;color:#f6f7ef}
+#stage .node[aria-selected=true]{border-color:#b7e1d7;box-shadow:0 0 0 3px #81ccc827,0 12px 30px #0003}
+#stage .nodeBody{background:#102528;border-color:#34585a;border-radius:11px}
+#stage .node.root .nodeBody{background:linear-gradient(128deg,#1a5559,#124348)}
+#stage .nodeBody strong{font-weight:570;color:#f4f6e9}
+#stage .nodeBody small,#stage .nodeBody p{color:#c9dbd6}
+.floatBar a,.studioMenu button,.studioSave button,.dock,.dock button,.guideStudio{border-radius:32px}
+.floatBar>a:first-child{background:#f4f7ec14;border:1px solid #c1e3d462;box-shadow:inset 0 1px #ffffff73}
+.floatBar>a:first-child img{width:26px;height:26px}
+:is(.dock,.mapModes,.networkZoom,.studioMenu){background:linear-gradient(165deg,#accfc12a,#11464c55),#0a1e22cc;border:1px solid #bce6dc50;box-shadow:inset 0 1px 1px #fff4,0 10px 30px #030f1459}
+.studioMenu,.networkZoom{border-radius:40px;padding:4px;gap:2px}
+.studioMenu button[data-glass],.dock button[data-glass]{background:none;box-shadow:none;border-color:transparent;}
+.studioMenu button[data-glass]:after,.dock button[data-glass]:after{display:none}
+.studioMenu button[data-glass]:hover,.dock button[data-glass]:hover{background-color:#ffffff26}
+.dock button[data-glass][aria-pressed=true],.studioSave button[data-glass]:not(:disabled){--label:#062f35;background:linear-gradient(140deg,#f6f6e6,#a7d4ce);box-shadow:inset 0 1px white,0 2px 9px #0004;color:#073940}
+.dock button[data-glass][aria-pressed=true]:after{display:block}
+.studioSave,.studioCaption p,.studioCaption small{color:#c4d9d3}
+#inspector,#popup{border-radius:21px;background:#12292df0;color:#f4f8f3;border-color:#afdad757;box-shadow:inset 0 1px #ffffff38,0 14px 45px #0016197a}
+#inspector :is(input,textarea,select){background:#081c1f;color:#f2f5ee;border-color:#476667;border-radius:10px}
+#inspector label{color:#c5dbd5}
+#popup button:hover{background:#ffffff19}
+.networkView header small,.studioCaption small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.11em}
+.networkView :is(h1,h2),.studioCaption h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;color:#fffef3}
+.networkView header .networkTitle{font-size:clamp(25px,3.3vw,52px);margin:7px 0;line-height:1.07;max-width:min(68vw,28ch);overflow-wrap:anywhere}
+.networkView header p{color:#c3ded4}
+.networkView aside h2{font-size:26px}
+.networkView .neighborList button{border-radius:22px}
+body :is(button,a,input,textarea,select):focus-visible{outline:2px solid #b2e3d8;outline-offset:2px}
+@media(min-width:951px){
+ .studioMenu button,.studioSave button{font-size:13px}
+ .studioSave{top:25px}
+ .dock button{min-width:39px;height:39px}
+ .networkZoom button{min-height:35px}
+}
+@media(max-width:680px){
+ .studioMenu{padding:2px;gap:0}
+ .studioMenu button{padding-inline:5px}
+ .networkZoom{padding:2px}
+ .networkView header .networkTitle{max-width:83vw;font-size:clamp(23px,7vw,34px)}
+ .networkView aside h2{font-size:21px}
+ .networkView header p{max-width:37ch}
+}
+@media(max-width:380px){.showNetwork .mapModes{left:12px;transform:none}.studioMenu button{padding-inline:3px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :is(.studioMenu,.dock,.networkZoom,#inspector,#popup){background:#0b2529;border-color:white}
+ .studioMenu button[data-glass],.dock button[data-glass]{background:#fff}
+ .dock button[aria-pressed=true]{outline:2px solid #94d8cd;outline-offset:1px}
+}
+
+/* Keep the selected tool and Save legible over both grid and network. */
+body #save[data-glass]:not(:disabled),body .dock button[data-tool][data-glass][aria-pressed=true]{
+  background:linear-gradient(145deg,#fffef5,#abe1d6)!important;color:#07363d!important;
+  box-shadow:inset 0 2px white,0 2px 8px #0003!important;border-color:#dffdf9
+}
+body #save[data-glass]:disabled{color:#eff9f5;opacity:.73}
+body .studioMenu button[data-glass],body .dock button[data-glass]:not([aria-pressed=true]){
+  box-shadow:none!important;background:transparent!important;border-color:transparent!important
+}
+body .studioMenu button[data-glass]:hover,body .dock button[data-glass]:not([aria-pressed=true]):hover{background:#ffffff20!important}
+@media(max-width:670px){
+ body:has(#inspector:not([hidden])) .studioCaption{display:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ body .studioMenu button[data-glass],body .dock button[data-glass]:not([aria-pressed=true]){color:#fff!important}
+}

@@ -1,0 +1,16 @@
+{
+  "produtos": ["produto-"],
+  "tela": [1000, 1320],
+  "larguraProduto": 834,
+  "medida": "largura",
+  "base": 192,
+  "corteProduto": 128,
+  "corte": 12,
+  "ladoPadrao": 640,
+  "lado": { "respingo": 1500 },
+  "mesmoRecorte": {},
+  "renomear": { "produto-a-limpo": "produto-a" },
+  "ignorar": [],
+  "qualidade": 88,
+  "fundoFolha": "#0B2E7A"
+}

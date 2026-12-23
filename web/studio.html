@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- O mapa abre o próprio bloco. As ferramentas flutuam sobre a área
+     de criação e deixam os gestos e vínculos em primeiro plano. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Estúdio de atividades · MOBIUS</title>
+<link rel="icon" href="/brand/mobius-simbolo.svg"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/studio-brand.css"><link rel="stylesheet" href="/network.css">
+<link rel="stylesheet" href="/glass.css"><script type="module" src="/session.js"></script><script type="module" src="/motion.js"></script><link rel="stylesheet" href="/tutorial.css"><link rel="stylesheet" href="/cristal.css"><link rel="stylesheet" href="/atelier.css"><script type="module" src="/tutorial.js"></script><link rel="stylesheet" href="/gravura.css"><link rel="stylesheet" href="/liquid.css"><link rel="stylesheet" href="/trails.css"><script type="module" src="/liquid.js"></script></head>
+<body>
+<noscript>Ative o JavaScript para editar os blocos. <a href="/perguntas">Consultar ajuda</a></noscript>
+<main id="stage" tabindex="0" aria-label="Área de criação. Clique no fundo para inserir um bloco.">
+<canvas id="mesh" width="360" height="360" aria-hidden="true"></canvas>
+<div id="world"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
+</main>
+<header class="floatBar">
+<a href="/#home" aria-label="Central pessoal" title="Central pessoal"><img src="/brand/mobius-simbolo.svg" alt=""></a>
+<button type="button" class="guideStudio" data-tutorial-open aria-label="Abrir tutorial" title="Tutorial">?</button>
+<div class="studioMenu"><button data-menu="work">Atividade</button><button data-menu="insert">Inserir</button><button data-menu="edit">Editar</button><button data-menu="help">Ajuda</button></div>
+</header>
+<div class="studioSave"><span id="state" role="status">Carregando…</span><button id="save" disabled>Salvar</button></div>
+<div id="popup" hidden></div>
+<div class="studioCaption"><small>MOBIUS / ESTÚDIO</small><h1 id="caption">Atividade</h1><p>Clique no fundo para criar. Arraste a alça para conectar.</p></div>
+<nav class="dock" aria-label="Ferramentas do estúdio">
+<button data-tool="select" title="Selecionar" aria-label="Selecionar">↖</button>
+<button data-tool="pan" title="Mover a tela" aria-label="Mover a tela">✥</button>
+<button data-tool="text" title="Inserir texto" aria-label="Inserir texto">T</button>
+<button data-tool="file" title="Inserir arquivo" aria-label="Inserir arquivo">⊞</button>
+<button data-tool="cut" title="Cortar conexão" aria-label="Cortar conexão">✂</button>
+<i></i><button data-tool="out" aria-label="Reduzir zoom">−</button><button data-tool="fit" id="scale" title="Enquadrar blocos">100%</button><button data-tool="in" aria-label="Aumentar zoom">+</button>
+</nav>
+<aside id="inspector" hidden aria-label="Propriedades"></aside>
+<input id="upload" type="file" accept=".pdf,.docx,.txt" hidden>
+<script type="module" src="/studio.js"></script>
+
+</body></html>

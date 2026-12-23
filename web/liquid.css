@@ -1,0 +1,714 @@
+/* MOBIUS · graphite and paper */
+:root:root:root{
+ color-scheme:dark;--stock:#09090b;--leaf:#121214;--night:#f6f6f7;--cobalt:#f5f5f7;--quiet:#a3a3ac;--rule-blue:#ffffff16;
+ --pane2:#202023;--action:#0769ed;--highlight:#83b6ff;--selected:#ffffff20;--logo-ink:brightness(0) invert(1);
+ --type:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--focus:var(--highlight)
+}
+:root:root[data-light=true]:not(:has(#stage)){
+ color-scheme:light;--stock:#fafafa;--leaf:#fff;--night:#101012;--cobalt:#141418;--quiet:#5a5a64;--rule-blue:#13132020;--pane2:#eeeeef;--highlight:#005dd8;--selected:#10102015;--logo-ink:brightness(0)
+}
+html:root body,html:root body :is(.coverFrame,.access,#workspace,.colophon,.story,#layout,.entry){
+ background:var(--stock)!important;color:var(--night)!important;font-family:var(--type)
+}
+html body :is(h1,h2,h3,h1 em,h2 em,.title) {font-family:var(--type)!important;font-style:normal!important;letter-spacing:-.052em!important}
+html body :is(h1,h2,h3) em{color:var(--quiet)!important}
+html body :is(.logo,.signature,.topBrand,.glassBrand) img{filter:var(--logo-ink)!important}
+html body :focus-visible{outline:2px solid var(--highlight)!important;outline-offset:3px}
+body .contrastSwitch{display:grid;place-items:center;color:var(--quiet);width:40px;height:40px;padding:0;border-radius:50%;background:transparent;border:none;cursor:pointer;flex:none}
+.contrastSwitch svg{width:22px;height:22px;transition:rotate .4s}
+.contrastSwitch:hover{background:var(--selected);color:var(--night)}
+[data-light=true] .contrastSwitch svg{rotate:180deg}
+body .mast .contrastSwitch{position:absolute;right:0}
+body .mast>.cta{margin-right:52px}
+body .coverFrame,.features,.colophon{--inset:clamp(12px,2vw,40px);margin:0 var(--inset)!important;border:1px solid var(--rule-blue)!important;border-top:0!important;border-radius:0!important;width:auto!important;overflow:visible!important}
+body .coverFrame .mast{width:100%;padding:0 2%;height:76px;border-bottom:1px solid var(--rule-blue);position:sticky;top:0;z-index:20;background:var(--stock);}
+body .coverFrame .mast .contrastSwitch{right:1.6%}
+body .coverFrame .mast .logo img{width:114px;height:auto}
+body .mast:after,body .opener:after,body .features:after{content:"";position:absolute;inset:auto -5px -5px;height:10px;pointer-events:none;background:radial-gradient(circle at 5px 50%,var(--stock) 3px,var(--rule-blue) 3.6px 4.5px,transparent 5px) left/10px 10px no-repeat,radial-gradient(circle at 5px 50%,var(--stock) 3px,var(--rule-blue) 3.6px 4.5px,transparent 5px) right/10px 10px no-repeat;z-index:2}
+html .opener{justify-content:center;min-height:calc(100svh - 77px);padding:0 0 5svh}
+html .opener .headline{padding:0 12px}
+html .opener #heroTitle{font:770 min(17.8vw,23svh,300px)/.94 var(--type);letter-spacing:-.073em;color:var(--night);background:none}
+html .opener .headline p{font:430 clamp(17px,1.55vw,25px)/1.44 var(--type);letter-spacing:-.022em;color:var(--quiet);margin:clamp(20px,4vh,40px) auto clamp(30px,6vh,60px)}
+.glide{display:block;--size:clamp(66px,7.6vw,96px);width:min(calc(4 * var(--size)),78vw);margin:auto;border-radius:999px;touch-action:pan-y;user-select:none;-webkit-user-drag:none;text-decoration:none;cursor:pointer}
+.glideTrack{display:flex;align-items:center;position:relative;background:color-mix(in srgb,var(--night) 10%,transparent);border-radius:999px;height:var(--size);transition:background .3s}
+.glideHint{margin-left:var(--size);flex:1;text-align:center;font:550 clamp(14px,1.55vw,21px)/1 var(--type);letter-spacing:-.02em;opacity:var(--fade,1);color:var(--quiet)}
+.knob{position:absolute;left:4px;top:4px;height:calc(100% - 8px);aspect-ratio:1;background:var(--night);box-shadow:0 2px 6px #0002;display:grid;place-items:center;border-radius:999px;color:var(--stock);transform:translateX(var(--pos,0));transition:transform .45s cubic-bezier(.2,1.3,.3,1);cursor:grab}
+.knob svg{width:32%;transition:translate .22s}
+.glide:hover svg{translate:3px}
+.glideTrack.moving .knob{transition:none;cursor:grabbing}
+.glideTrack.opening .knob{transform:translateX(calc(min(4 * var(--size),78vw) - var(--size)))}
+.glideTrack.opening .glideHint{margin-left:0;margin-right:var(--size);color:var(--night)}
+@media(prefers-reduced-motion:no-preference){
+ .glideTrack:not(.moving,.opening) .glideHint{background:linear-gradient(105deg,var(--quiet) 36%,var(--night) 50%,var(--quiet) 64%) 100% 0/300% 100%;background-clip:text;color:transparent;animation:glideLight 3.6s ease-in-out 2}
+ @keyframes glideLight{to{background-position:0 0}}
+}
+.features{position:relative}
+.features{display:grid;grid-template-columns:repeat(5,1fr)}
+.features a{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:15px;padding:clamp(32px,5vw,85px) 4px;font-size:clamp(13px,1.18vw,18px);text-decoration:none;font-weight:550;color:var(--quiet);transition:background .25s,color .25s}
+.features a+a{border-left:1px solid var(--rule-blue)}
+.features svg{width:clamp(32px,3.2vw,55px);stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none;transition:transform .3s}
+.features a:hover{background:var(--leaf);color:var(--night)}
+.features a:hover svg{transform:translateY(-4px)}
+html body :is(.questions,.aboutHero,.story,.answers,.colophon) :is(h1,h2,h3,.textLink,summary,a){color:var(--night)}
+html body :is(.questions,.aboutHero,.story,.answers,.colophon) :is(p,.summary){color:var(--quiet)}
+html .coverFrame :is(.questions,.aboutHero),html .story{background:none;color:var(--night)}
+html body .questions details{border-color:var(--rule-blue)}
+html body .questions details[open]{background:var(--leaf);border-radius:18px;padding-inline:18px}
+html body .colophon{padding:0}
+html .colophon .footInner{display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:24px;width:100%;padding:60px 4%;margin:0}
+html .colophon .footInner>div{grid-area:auto;border:none;display:block;padding:0;margin:0}
+html .colophon .footInner :is(ul,li,a,p,h2){margin:0;padding:0;border:0;font:450 14px/1.6 var(--type);letter-spacing:0!important;text-transform:none;color:var(--quiet);text-decoration:none}
+html .colophon .footInner h2{font-weight:650;color:var(--night);margin-bottom:12px}
+html .colophon .footInner img{width:126px;margin-bottom:10px}
+html .colophon .footInner a{display:inline-block;padding-block:5px}
+html .colophon a:hover{color:var(--night);text-decoration:underline}
+html .colophon .footAccount a.footPill{display:table;padding:8px 14px;margin-bottom:10px;white-space:nowrap}
+.footLine{display:flex;justify-content:space-between;font-size:13px;padding:24px 4%;border-top:1px solid var(--rule-blue);color:var(--quiet)}
+html body .access :is(.identity,.entry){background:var(--stock)!important;color:var(--night);border-color:var(--rule-blue)}
+html body .access .identity{background:linear-gradient(transparent 65%,#85859924),var(--stock)!important;border-right:1px solid var(--rule-blue)}
+.identity .portraitStage>svg{filter:grayscale(1);opacity:.52}
+html body .access .entry h1#title{color:var(--night);font-weight:680}
+html body .access .entry :is(label,#reveal){color:var(--night)}
+html body .access .entry :is(#intro,#hint,footer,footer a,.local){color:var(--quiet)}
+html body .access #accessForm input{background:var(--leaf);color:var(--night);border:1px solid var(--rule-blue);border-radius:15px}
+html body .access #accessForm input:focus{border-color:var(--highlight)}
+html body .access #accessForm #error{color:light-dark(#b22132,#ff9595)}
+@media(max-width:970px){html .colophon .footInner{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){
+ html .colophon{padding-bottom:100px}
+ html .colophon .footInner{grid-template-columns:1fr 1fr;gap:22px 12px;padding:36px 5%}
+ body .coverFrame .mast{height:70px;padding:0 12px}
+ body .coverFrame .mast .logo img{width:92px}
+ body .coverFrame .mast>.cta{margin-right:40px;padding:8px 14px}
+ html .opener{min-height:calc(100svh - 71px);padding-bottom:9svh}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .features a:last-child{grid-column:1/-1}
+ .features a{border-bottom:1px solid var(--rule-blue);padding:26px 4px}
+ html .access .entry footer{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.knob,.features svg{transition:none}}
+
+html body :is([data-glass],.studioMenu,.networkZoom,.dock,.railPin,#sidebar>.railButton,.topSearch){--label:var(--night)!important;--tint:transparent!important;background:var(--pane2)!important;color:var(--night)!important;box-shadow:inset 0 1px 1px #ffffff12,0 2px 4px #0001!important;border:1px solid var(--rule-blue)!important;border-radius:999px!important;}
+html body :is([data-glass],.topNew):after{display:none!important}
+html body :is(.mast nav,.accessModes,.viewOptions,.deskTabs,.lensDock,.switcher,.mapModes)[data-glass]{padding:4px!important;isolation:isolate}
+html body [data-glass=group]>:is(a,button){--label:var(--quiet)!important;background:none!important;box-shadow:none!important;color:var(--quiet)!important;text-decoration:none!important;border-color:transparent!important;z-index:1}
+html body [data-glass=group]>:is(a,button):is([aria-pressed=true],[aria-current],:hover,[data-lit]){color:var(--night)!important;--label:var(--night)!important}
+html body :is(.topNew,.primary,#submit,.footPill:not(.outline),#sidebar>.railButton.active,#save:not(:disabled),#tutorialDialog [data-guide-next]){background:var(--action)!important;color:white!important;--label:white!important;border-color:transparent!important;box-shadow:0 2px 4px #0002!important}
+html body .mast nav a{padding:8px 15px;font-size:14px;font-weight:480}
+html body #workspace,html:root[data-theme] body :is(#workspace,dialog,#sidebar){
+ --ink:var(--night);--bg:var(--stock);--surf:var(--leaf);--accent:var(--cobalt);--edge:var(--rule-blue);--raised:var(--pane2);
+ --tint:var(--selected);--soft:var(--quiet);--muted:var(--quiet);--signal:var(--highlight);color:var(--night)
+}
+html body #workspace #top{background:var(--stock);}
+html body #workspace :is(.homeTitle,.pageHead){background:none;box-shadow:none;border-radius:0;padding-inline:0}
+html #workspace #main :is(.homeTitle,.pageHead) h1,html #workspace #main :is(.homeTitle,.pageHead) h1 em{font:700 clamp(34px,4.3vw,72px)/1.08 var(--type)}
+html #workspace #main :is(.toolIcon,.chapterPrint){display:none}
+html #workspace #main .homeTitle{grid-template-columns:1fr auto;align-items:center}
+html #main :is(.homeDate,.heroDate){color:var(--quiet);font-size:12px;letter-spacing:.02em}
+html #main :is(.btn,.iconbtn),html dialog .btn{border-radius:24px}
+html #workspace :is(.btn,.iconbtn,button,td,tr,.sourcerow):not(.primary,.contrastSwitch):hover,html dialog .btn:hover{background-color:var(--selected)}
+html #workspace :is(.btn,.iconbtn,button,td,tr):focus-visible{outline-offset:-2px}
+html #main :is(.panel,.settingsGroup,.studyLedger>section,.mobiDesktop,.tile,.weekSummary,.mapEntry,.quick,.agendaList,.readingCard,.studyStage,.workspaceHero,.deskPortrait,.analyticsPanel,.projectSummary,.homeAgenda,.kanbanLane,.workbench .mapEntry){
+ background:var(--leaf)!important;color:var(--night)!important;border:1px solid var(--rule-blue)!important;box-shadow:none!important;border-radius:22px
+}
+html #main :is(.workspaceHero.mobiWelcome,.deskPortrait,.studyStage,.readingCard,.agendaList,.analyticsPanel){
+ --stock:#f5f5f6;--leaf:#232326;--cobalt:#f6f6f7;--night:#fafafa;--quiet:#b4b4bc;--rule-blue:#ffffff21;
+ background:radial-gradient(ellipse at 88% 105%,#444449,transparent 60%),#151517!important;color:#f5f5f7!important
+}
+html body #main :is(.studyStage,.workspaceHero,.deskPortrait,.readingCard,.agendaList,.analyticsPanel) :is(h2,p,span,small,strong,a,button){color:inherit}
+html #main .studyStage .dial>div{background:#151517;color:white}
+html #main .studyStage .studyTransport .btn:not(.primary){color:white;background:#ffffff12;border-color:#fff3}
+html #main :is(.mobiWelcome,.deskPortrait) .speech{background:#ffffff14;color:white}
+html #main :is(.mobiWelcome,.deskPortrait) .speech:after{border-left-color:#ffffff14}
+html #main .guideRobot i,html .guideRobot i{background:#053451}
+html #main :is(.achievement i,.firstItem,.sourceType,.day.today,.palette[aria-pressed=true],.weekBar div,.settingsGroup .palette[aria-pressed=true],.calPanel .day.today){background:var(--selected);color:var(--night)}
+html #main :is(.weekBar i.currentDay,.libraryFilters [aria-pressed=true]){background:var(--action);color:white}
+html #main .metricStrip{border-color:var(--rule-blue)}
+html #main :is(.homeSections,.phaseTabs){border-bottom-color:var(--rule-blue)}
+html #main :is(.homeSections,.phaseTabs) [aria-pressed=true]{color:var(--night)}
+html #main .workbench .mapEntry{color:var(--night)}
+html #main .workbench .mapEntry .miniChildren i{border-color:var(--quiet)}
+html #workspace :is(input:not([type=checkbox],[type=radio]),textarea,select),html dialog :is(input:not([type=checkbox],[type=radio]),textarea,select){border-radius:12px}
+html body #main[data-view=free] .boardview{background:radial-gradient(var(--rule-blue) 1px,transparent 1.2px) 0 0/18px 18px,var(--stock)}
+html body #main .boardview .card{background:#202023;border-color:#ffffff30;color:white;border-radius:15px}
+html body #sidebar{background:var(--leaf);border-color:var(--rule-blue);color:var(--night)}
+html body #sidebar :is(.sidehead,.railButton,.railPin,.searchBtn,.focusBox){color:var(--night)}
+html body #sidebar .brand img{filter:var(--logo-ink)}
+html body #sidebar .active{background:var(--selected);color:var(--night)}
+html body #sidebar .railButton.active{border-color:transparent}
+html body .railHint{background:var(--night);color:var(--stock)}
+html #workspace footer{border-top:1px solid var(--rule-blue);color:var(--quiet)}
+html #workspace footer nav{flex-wrap:wrap}
+html body :is(dialog#dialog,#tutorialDialog,#popup,#inspector,.networkView aside,.popup){
+ background:var(--leaf);color:var(--night);border:1px solid var(--rule-blue);border-radius:22px;box-shadow:0 18px 90px #0005;}
+html body dialog:not(#brandFilm)::backdrop{background:#0008!important;}
+html #tutorialDialog .guideVisual{background:radial-gradient(ellipse at bottom,#505055,#121214);color:white}
+html #tutorialDialog :is(li:before,.guideTrack,.guideDots button:before){background:var(--selected)}
+html #tutorialDialog :is(.guideTrack i,.guideDots button[aria-current]:before){background:var(--action)}
+html body:has(#stage),html body .networkView,html body #stage{background:var(--stock)!important;color:var(--night)}
+html body #stage{background-image:radial-gradient(#fff2 1px,transparent 1.3px)!important}
+html #stage .node,html #stage .node.root .nodeBody,html #stage .node .nodeBody,html .networkView .neighborList button,html #inspector :is(input,textarea,select){background:#1b1b1ef5;color:white;border-color:#ffffff26;border-radius:14px}
+html #stage .node[aria-selected=true]{border-color:var(--highlight);box-shadow:0 0 0 2px #197afc44}
+html body .networkView .netPoint .pin{fill:white}
+html body :is(.dock,.studioMenu,.networkZoom) button[data-glass]{background:none!important;box-shadow:none!important;border:0!important}
+html body :is(.dock,.studioMenu,.networkZoom) button[data-glass]:is(:hover,[aria-pressed=true]){background:var(--selected)!important;color:white!important}
+html body :is(.networkView,.studioCaption,.floatBar,.studioSave) :is(h1,h2,p,small,button,#state){color:var(--night)}
+@media(min-width:851px){html body:not(.wideRail) #sidebar{background:none;border:none;box-shadow:none}}
+@media(prefers-contrast:more){html:root:root{--rule-blue:var(--night)}}
+@media(forced-colors:active){.glideHint{color:LinkText!important}.knob{border:2px solid LinkText}}
+
+/* Readable controls on both color schemes */
+html body #main:focus{outline:none!important}
+html body #workspace,html #dialog{--side:var(--pane2);--panel:var(--leaf);--subtle:var(--quiet)}
+html body :is(#workspace,dialog#dialog,#inspector) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file],[type=hidden])){
+ background:var(--leaf)!important;color:var(--night)!important;border-color:var(--rule-blue)!important;opacity:1;box-shadow:none
+}
+html body :is(input,textarea)::placeholder{color:var(--quiet)!important}
+html body select option{background:var(--leaf);color:var(--night)}
+html body :is(#main,#dialog) :is(th,.sub,.libraryFilters button:not([aria-pressed=true]),.smallcaps,.form label){color:var(--quiet)}
+html body #main :is(.deskSurface,.boardCompanion,.boardThread article,.kanbanLane .kanbanCard){background:var(--leaf);color:var(--night)}
+html #main .mapMini .miniHub{background:var(--pane2)}
+html .questions>div:first-child:after{display:none}
+html .portraitStage .guideRobot i{background:#0d3156}
+html #main .calPanel .day.outside{background:var(--stock);color:var(--quiet)}
+html #main .calPanel .day.today>button:first-child{background:var(--action);color:white}
+html #main .calendar .event{background:var(--selected);color:var(--night);border-color:var(--highlight)}
+html body #main :is(.studyStage,.workspaceHero,.deskPortrait,.readingCard,.agendaList,.analyticsPanel) .focusLink{color:white!important;background:#ffffff12!important}
+html #main .studyLedger progress::-webkit-progress-bar{background:var(--pane2)}
+html #main .studyLedger progress::-webkit-progress-value{background:var(--action)}
+html body #dialog:has(.commandPanel),html .rangeBox{
+ background:var(--leaf);color:var(--night);border:1px solid var(--rule-blue);--faint:var(--rule-blue);--dim:var(--quiet);--wash:linear-gradient(145deg,#92caff,#237fff);box-shadow:0 30px 80px #0005
+}
+html .commandPanel .previewArt{box-shadow:0 18px 28px -20px #007aff99;color:white}
+html #dialog .commandPanel :is(.choiceIcon,kbd,.escapeKey),html #results [aria-selected=true] .highlight,html .rangeBox button:hover,html .rangeDays [data-range=middle]{background:var(--pane2)}
+html #dialog #results [aria-selected=true] .choiceIcon,html .rangeBox [data-apply],html .rangeDays [aria-pressed=true]:not([data-range=middle]){color:white;background:var(--action)}
+html body .rangeBox :is(p,small,.rangeWeek,[data-outside=true]){color:var(--quiet)}
+html .rangeQuick{border-color:var(--rule-blue)}
+html .commandPanel u{text-decoration-color:var(--highlight)}
+html #tutorialDialog .guideDots button[aria-current]:before,html #tutorialDialog .guideTrack i{background:var(--action)}
+html #tutorialDialog .guideDots button:not([aria-current]):before{background:var(--quiet)}
+html body #workspace #top .topSearch{min-width:44px}
+html body .deskPortrait .speech{color:white}
+html body .story :is(h2,h3,span),html body .aboutDetails :is(h2,h3,p){color:var(--night)}
+html body .coverFrame .mast .logo{flex:none}
+
+/* Theme colors stay selectable independently of the contrast switch. */
+html:root[data-theme=indigo]{--stock:#0b0d14;--leaf:#151922;--pane2:#242937;--action:#4c5edc;--highlight:#adb9ff}
+html:root[data-theme=ambar]{--stock:#12100e;--leaf:#211d19;--pane2:#322a22}
+html:root:root[data-light=true][data-theme=indigo]{--stock:#eff1fa;--leaf:#fff;--pane2:#e3e7f5;--highlight:#394cc7}
+html:root:root[data-light=true][data-theme=ambar]{--stock:#f9f4ec;--leaf:#fffdf9;--pane2:#eee3d4}
+html #dialog :is(.form,.form label,.dialogHead,.form legend,.form small,.ghost){color:var(--night)}
+html #dialog .form .restAdvice{background:var(--pane2);border:1px solid var(--rule-blue);color:var(--night)}
+html #dialog .methodChoices span,html #dialog .poseChoices .guideRobot{border:1px solid var(--rule-blue);background:var(--pane2);border-radius:14px}
+html #dialog .methodChoices input:checked+span,html #dialog .poseChoices input:checked+.guideRobot{background:var(--selected);color:var(--night);border-color:var(--highlight);box-shadow:0 0 0 1px var(--highlight)}
+html #dialog .studyFields>div{min-width:0}
+html #dialog input.studySlider{
+ display:block;appearance:none;min-width:0;width:100%;height:32px;margin:6px 0 0;padding:0;border:0;cursor:pointer;
+ background:linear-gradient(90deg,var(--action) var(--fill),var(--pane2) var(--fill)) no-repeat center/100% 8px;
+ accent-color:var(--action)
+}
+#dialog .studySlider::-webkit-slider-thumb{appearance:none;width:29px;height:20px;border-radius:18px;background:linear-gradient(#fff,#d7d7d9);box-shadow:inset 0 0 0 1px #fffc,0 1px 5px #0004;transition:transform .2s}
+#dialog .studySlider:active::-webkit-slider-thumb{transform:scale(1.15)}
+html body input[type=checkbox]{accent-color:var(--action)}
+html #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]){
+ appearance:none;flex:none;vertical-align:middle;display:inline-block;cursor:pointer;width:46px;height:28px;padding:3px;margin:0 6px 0 0;
+ border:none;border-radius:32px;background:var(--selected);transition:background-color .2s
+}
+html #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):checked{background:var(--action)}
+html #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):before{content:"";display:block;height:22px;width:22px;border-radius:50%;background:white;box-shadow:0 2px 6px #0002;transition:transform .32s cubic-bezier(.2,1.35,.4,1)}
+html #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):checked:before{transform:translateX(18px)}
+html body #toast:not(:empty){background:var(--pane2);color:var(--night);border-radius:24px;border:1px solid var(--rule-blue);box-shadow:0 12px 40px #0004}
+@media(prefers-reduced-motion:no-preference){
+ html body #toast:not(:empty),html body dialog[open]:not(#tutorialDialog),html .answers details[open] p{animation:revealGlass .28s cubic-bezier(.2,.85,.23,1)}
+ @keyframes revealGlass{from{opacity:0;translate:0 6px}}
+}
+@media(prefers-reduced-motion:reduce){html body *:before,html body *:after{transition:none!important}}
+@media(forced-colors:active){html #dialog .form label input[type=checkbox],html #dialog input.studySlider{appearance:auto!important}}
+
+html #dialog:has(.periodReels){width:min(380px,94vw)}
+.calJump{background:none;color:inherit;border:0;padding:6px 8px;border-radius:14px;cursor:pointer}
+.calJump strong{text-transform:capitalize}
+.periodReels{position:relative;isolation:isolate;display:grid;grid-template-columns:1.45fr 1fr}
+.periodReels:before{content:"";position:absolute;top:84px;height:42px;left:0;right:0;pointer-events:none;border-radius:32px;background:var(--selected);box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 2px #0002;z-index:-1}
+.dateReel{height:210px;scrollbar-width:none;overscroll-behavior:contain;scroll-snap-type:y mandatory;overflow:auto;padding-block:84px;text-align:center;border-radius:16px;mask-image:linear-gradient(transparent,#000 38% 62%,transparent)}
+.dateReel [role=option]{cursor:pointer;scroll-snap-align:center;line-height:42px;height:42px;color:var(--quiet);text-transform:capitalize;font-variant-numeric:tabular-nums}
+.dateReel [aria-selected=true]{color:var(--night);font-size:18px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.dateReel [role=option]{transition:color .18s,font-size .18s}}
+html body #workspace footer .contrastSwitch{margin-left:0}
+html body .rangeBox button{font-variant-numeric:tabular-nums}
+html body .networkView .neighborList button:hover{background:var(--selected)}
+
+html body #sidebar :is(nav .railButton,.railfoot .nav,.sidehead,.sidehead .iconbtn,.focusBox,.closeNav){color:var(--night)!important}
+html body #sidebar .sidehead{color:var(--quiet)!important}
+html body #sidebar nav .railButton:is(:hover,.active),html body #sidebar .railfoot .nav:is(:hover,.active){background:var(--selected);box-shadow:none}
+html body.wideRail #sidebar .railPin{position:absolute}
+html body #sidebar .focusModes button{color:var(--night);background:transparent}
+html body #sidebar .focusModes [aria-pressed=true]{background:var(--selected)}
+html body #sidebar .focusBox{border:1px solid var(--rule-blue);background:var(--pane2)}
+html #main .workspaceIntro .workspaceHero:not(.illustrated){--stock:var(--night);--cobalt:var(--night)}
+html #main .workspaceIntro .workspaceHero:not(.illustrated):before{display:none}
+html #main .workspaceIntro .workspaceHero.illustrated .heroCopy{--stock:#fff;--night:#fff;--cobalt:#fff;--quiet:#e0e0e0}
+html #main .workspaceIntro .workspaceHero.illustrated .heroArt{filter:grayscale(.6) brightness(.76)}
+html #main .workspaceIntro .workspaceHero.illustrated .heroCopy button{color:#111}
+html body .networkView aside :is(h2,small,p),html body #inspector :is(label,small),html #main .workbench .metricStrip button{color:var(--night)}
+html #workspace .topSearch kbd{background:var(--selected);color:var(--quiet)}
+html #main .homeSections button:not([aria-pressed=true]):hover{color:var(--night)}
+html body .guideStudio{color:#eee;background:#ffffff14;border-color:#ffffff20}
+html #main .miniHub img{filter:var(--logo-ink)}
+html #main .workspaceIntro .workspaceHero .heroSettings{color:var(--night)}
+html .mast nav[aria-label] a:focus-visible{outline-offset:-2px}
+html #workspace #main .pageHead .toolHeading h1{overflow-wrap:anywhere}
+@media(max-width:850px){html body #sidebar .brand{filter:none}html body .lensDock a{font-weight:500}}
+
+html body #main .workspaceIntro .workspaceHero{
+ background:radial-gradient(ellipse at 92% 105%,#383e4a,transparent 58%),#151517!important;
+ color:#f7f9ff!important
+}
+html #workspace #main .workspaceIntro .heroCopy :is(h1,p){color:inherit}
+html #workspace #main .workspaceIntro .heroDate{color:#c2c6ce}
+html #main .workspaceIntro .heroActions{align-items:center;gap:10px}
+html #main .workspaceIntro .heroActions button{min-height:40px;border:1px solid transparent}
+html #main .workspaceIntro .heroSettings{width:40px;padding:0}
+
+/* Dedicated full-size illustration. Keep the badge sharp at every scale. */
+.access .portraitStage .figure img{display:block;width:100%;height:auto}
+.access .portraitStage .figure i{
+ position:absolute;left:47%;top:64%;translate:-50% -50%;width:9%;aspect-ratio:1;
+ mask:url(/brand/mobius-simbolo.svg) center/contain no-repeat;background:#0d3156
+}
+
+.exploreTools.wrap{
+ display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:6%;
+ width:min(86%,1220px);margin:auto;padding-block:clamp(56px,8vw,136px)
+}
+.exploreTools h1{font:730 clamp(56px,6vw,94px)/1 var(--type);letter-spacing:-.065em;color:var(--night);margin:0}
+.exploreTools h1 em{display:block;color:var(--quiet);font-style:normal;font-weight:500}
+.toolLinks a{
+ display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,2vw,32px);align-items:center;
+ padding:clamp(16px,1.7vw,26px) 0;border-bottom:1px solid var(--rule-blue);text-decoration:none;
+ color:var(--night);font:600 clamp(18px,1.65vw,26px)/1.2 var(--type);letter-spacing:-.035em
+}
+.toolLinks a:last-child{border:0}
+.toolLinks small{display:block;font:400 clamp(14px,1.1vw,17px)/1.45 var(--type);color:var(--quiet);letter-spacing:normal;margin-top:5px}
+.toolLinks svg{width:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toolLinks b{font-weight:400;color:var(--quiet)}
+.toolLinks a:is(:hover,:focus-visible) :is(svg,b){color:var(--highlight)}
+@media(prefers-reduced-motion:no-preference){
+ .toolLinks b{transition:transform .2s ease-out}
+ .toolLinks a:is(:hover,:focus-visible) b{transform:translate(3px,-3px)}
+}
+@media(max-width:800px){
+ .exploreTools.wrap{grid-template-columns:1fr;gap:24px;padding-block:42px}
+ .exploreTools h1{font-size:clamp(36px,8vw,55px)}
+ .exploreTools h1 em{display:inline}
+}
+
+/* The navigation panel uses the same contrast and raised edges as Search. */
+html body #top :is(.signOut,[data-act=menu]),html body #sidebar .closeNav{
+ border-radius:50%;background:var(--pane2);border:1px solid var(--rule-blue);color:var(--night);
+ box-shadow:inset 0 1px 1px #ffffff12,0 2px 4px #0001;flex-shrink:0
+}
+html body #sidebar .railPin svg,html #top [data-act=menu] svg{width:21px;height:21px}
+html body #sidebar .railPin:is(:hover,:focus-visible) svg{color:var(--highlight)}
+html body:is(.menu,.wideRail) #sidebar{
+ background:var(--leaf);
+ border:1px solid var(--rule-blue);
+ box-shadow:0 12px 48px #0002,inset 0 1px 1px #ffffff14;
+ scrollbar-color:var(--selected) transparent
+}
+html body #sidebar .searchBtn{gap:6px;padding-inline:14px;min-height:43px}
+html body #sidebar .searchBtn .nt{margin-inline:5px auto}
+html body #sidebar .searchBtn kbd{margin:0;color:var(--quiet);border:1px solid var(--rule-blue);background:var(--selected);border-radius:6px;padding:2px 5px;font:600 11px var(--type)}
+html body #sidebar .focusBox .focusToggle{background:var(--action);color:#fff}
+html body #sidebar .focusBox .focusEnd,html body #sidebar .focusBox .focusEnd .iconbtn{color:var(--quiet)}
+html body #sidebar .focusBox .focusModes{border-color:var(--rule-blue)}
+html body #sidebar .railPin:focus-visible,html body #top :is(.signOut,[data-act=menu]):focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+html body #sidebar .sidehead{font-size:11px;letter-spacing:.06em}
+html body #sidebar nav .nav,html body #sidebar .railfoot .nav{border-radius:14px;min-height:40px;gap:12px}
+html body #sidebar nav .nav.active,html body #sidebar .railfoot .nav.active{
+ background:color-mix(in srgb,var(--action) 19%,transparent);color:var(--highlight)!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--action) 22%,transparent)
+}
+html body #sidebar .focusBox{background:color-mix(in srgb,var(--pane2) 80%,transparent)}
+@media(min-width:851px){
+ body.wideRail #layout{grid-template-columns:282px minmax(0,1fr)}
+ html body:not(.wideRail) #sidebar>.railPin{width:48px;height:48px}
+}
+@media(max-width:850px){
+ html body #top [data-act=menu],html body #sidebar .closeNav{width:42px;height:42px}
+ html body.menu #sidebar{border-radius:0 26px 26px 0}
+}
+html body #main .calendar .compactDate[aria-pressed=true]{background:var(--action);color:white}
+html body #main .metricStrip .icon{color:var(--highlight)}
+html #main .boardview .linkedCard:before{background:#174086b8}
+html body #main .btn.palette[aria-pressed=true]{border-color:var(--highlight)}
+html body #main .badge[data-phase]{border-radius:999px;font-weight:530;border:1px solid var(--rule-blue);background:var(--selected);color:var(--night)}
+html body #main .badge[data-phase="1"]{background:#398aff22;color:var(--highlight)}
+html body #main .badge[data-phase="2"]{background:#25bd8022;color:light-dark(#006345,#68eebb)}
+html #workspace #main .kanbanLane .card{background:var(--pane2);color:var(--night);border-radius:14px}
+html #main .workbench .mapEntry .miniHub{background:var(--pane2)}
+html #workspace #main .quick .btn{background:var(--action);color:white}
+html #dialog .form label:has(input[type=checkbox]){align-items:center;color:var(--night)}
+@supports(appearance:base-select){
+ body :is(#workspace,dialog,.access) select:not([multiple],[size]),body :is(#workspace,dialog,.access) select:not([multiple],[size])::picker(select){appearance:base-select}
+ body select::picker(select){color:var(--night);background:var(--leaf);border-radius:18px;border:1px solid var(--rule-blue);padding:5px;box-shadow:0 12px 40px #0004;max-height:min(400px,60svh)}
+ body select::picker-icon{color:var(--quiet);font-size:.78em;margin-inline-start:10px;align-self:center}
+ body select option{padding:9px 14px;background:none!important;border-radius:13px;font-size:14px}
+ body select option:hover,body select option:focus-visible{background:var(--selected)!important}
+ body select option:checked{color:var(--highlight)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body select::picker(select){animation:revealGlass .2s ease-out}
+ html body :is(.topNew,.primary,.cta,.railButton,.btn,.iconbtn){transition:scale .23s,background-color .2s}
+ html body :is(.btn,.iconbtn,.primary,.cta):not(:disabled):active{scale:.96}
+}
+
+html #workspace #main .scroll tr:hover td{background:var(--pane2);color:var(--night)}
+html body #workspace #main .badge[data-phase="2"]{color:#72e7b7}
+html[data-light=true] body #workspace #main .badge[data-phase="2"]{color:#006044}
+html body #workspace .topBrand{background:none!important;box-shadow:none}
+html body #dialog .formErr,html body .access #accessForm #error{color:#ff9797}
+html[data-light=true] body #dialog .formErr,html[data-light=true] body .access #accessForm #error{color:#a01b28}
+html body #main .calPanel .filterbar{row-gap:8px}
+html #workspace #main .filterbar select{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .opener .glide:focus-visible{outline-offset:5px}
+@media(max-width:850px){html body .calPanel .filterbar .calJump{padding:4px 2px}}
+
+/* Tabs and swipe tracks */
+html body [data-glass=group]{
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+html body [data-glass=group] > :is(button,a){transition:color .18s,scale .22s cubic-bezier(.2,1.4,.4,1)}
+html body [data-glass=group][data-dragging],html body [data-glass=group][data-dragging] *{cursor:grabbing}
+html body [data-glass=group] > :is(button,a):focus-visible{outline-offset:-3px!important}
+html body #main :is(.homeSections,.sourceTabs)[data-glass]{
+  width:fit-content;max-width:100%;display:flex;flex-wrap:nowrap;align-items:center;gap:0;padding:4px;
+  overflow:clip;box-sizing:border-box
+}
+html body #main :is(.homeSections,.sourceTabs)[data-glass]>button{
+  flex:1 1 auto;min-width:0;line-height:1.15;min-height:38px;border:none;border-radius:24px;
+  font-size:14px;font-weight:550;letter-spacing:-.015em;padding:7px 16px;white-space:nowrap
+}
+html body #main .phaseTabs button[aria-pressed=true] span{color:inherit}
+html body .lensDock[data-glass] a{text-shadow:none}
+html body .lensDock[data-glass]{box-shadow:0 8px 28px #0003!important}
+html body :is(.focusModes,.analyticsHead>div)[data-glass]{display:inline-flex;gap:0;padding:3px;max-width:100%;overflow:clip}
+html body :is(.focusModes,.analyticsHead>div)[data-glass] button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:999px}
+html body #main .boardview .card{
+  background:var(--leaf);color:var(--night);
+  border-color:var(--rule-blue);box-shadow:inset 0 1px 1px #ffffff14,0 6px 20px #0001
+}
+html body #main .boardview .card:focus-within{border-color:var(--highlight)}
+html body #workspace #main :is(.boardCompanion,.kanbanLane .card,.quick):focus-within{
+  box-shadow:inset 0 0 0 1px var(--highlight),0 0 0 4px color-mix(in srgb,var(--highlight) 10%,transparent)!important
+}
+@media(max-width:580px){
+  html body #main :is(.homeSections,.sourceTabs)[data-glass]{width:100%}
+  html body #main :is(.homeSections,.sourceTabs)[data-glass]>button{font-size:clamp(12px,3.4vw,14px);padding:6px 3px;min-height:40px}
+  html body #main .homeSections.phaseTabs[data-glass]>button{font-size:clamp(11px,3.15vw,14px)}
+}
+@media(max-width:425px){html body #main .phaseTabs span{display:none}}
+/* Drag to open */
+.glideTrack .knob{scale:var(--stretch,1) 1;transition:scale .24s,transform .25s cubic-bezier(.2,.86,.3,1)}
+.glideTrack.moving .knob{transition:scale .12s}
+.glideTrack.opening .knob{background:var(--action);color:white}
+.glideTrack.opening .knob svg{translate:0;opacity:0}
+.glideTrack.opening .knob:after{content:"";position:absolute;width:28%;height:14%;border:solid white;border-width:0 0 3px 3px;transform:translateY(-15%) rotate(-45deg)}
+@media(prefers-reduced-motion:no-preference){
+  .glideTrack.opening .knob:after{animation:tickIn .17s .08s both cubic-bezier(.2,1.5,.4,1)}
+  @keyframes tickIn{from{scale:.2;opacity:0}}
+}
+
+html body #main :is(.homeSections,.sourceTabs)[data-glass]>button{display:flex;align-items:center;justify-content:center;text-align:center}
+html body [data-glass=group] > :is(a,button){touch-action:pan-y pinch-zoom;-webkit-user-drag:none}
+html body #main :is(.workspaceHero.mobiWelcome,.studyStage,.deskPortrait,.readingCard,.agendaList,.analyticsPanel){
+  background-image:
+    radial-gradient(ellipse at 88% 105%,#444449,transparent 60%)!important
+}
+html body :is(dialog#dialog,#popup,#inspector,.networkView aside:not([hidden]),#toast:not(:empty)){
+  background:var(--leaf)!important;
+  box-shadow:0 12px 40px #0003!important
+}
+html body .answers details summary:after{
+  content:"+";display:grid;place-items:center;line-height:1;width:36px;height:36px;border-radius:100%;
+  border:1px solid var(--rule-blue);background:var(--pane2);box-shadow:inset 0 1px 1px #ffffff16
+}
+html body .answers details[open] summary:after{rotate:45deg;color:var(--night);background:var(--selected)}
+html body .answers details summary:hover:after{color:var(--highlight)}
+html body #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):before{
+  background:white;box-shadow:0 1px 3px #0003
+}
+@media(prefers-reduced-motion:no-preference){
+  html body #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):before{
+    transition:transform .32s cubic-bezier(.2,1.3,.4,1),scale .28s cubic-bezier(.18,1.55,.35,1)
+  }
+  html body #dialog .form label input:is([name=remember],[name=deadlines],[name=goals]):active:before{scale:1.2 .94}
+  html #dialog .studySlider:active::-webkit-slider-thumb{transform:scale(1.16);background:white}
+  html body .answers summary:after{transition:rotate .3s cubic-bezier(.2,1.38,.3,1),background-color .22s,color .2s}
+  @supports selector(details::details-content){
+    .answers details{interpolate-size:allow-keywords}
+    .answers details::details-content{height:0;opacity:0;overflow:clip;transition:height .32s cubic-bezier(.23,.8,.34,1),opacity .25s,content-visibility .32s allow-discrete}
+    .answers details[open]::details-content{height:auto;opacity:1}
+    html body .answers details[open] p{animation:none}
+  }
+  html body :is(#popup,#inspector):not([hidden]),html body dialog[open]:not(#tutorialDialog),html body #toast:not(:empty){
+    animation:enterSurface .3s cubic-bezier(.15,1.13,.36,1)
+  }
+  html body #popup{transform-origin:top left}
+  html body #inspector{transform-origin:bottom right}
+  html body dialog[open]::backdrop{animation:fadePane .22s ease-out}
+  html body #main :is(.tile,.weekSummary,.mapEntry,.settingsGroup,.kanbanCard,.panel,.sourcerow,.day,.settingItem,.checkrow),
+  html body :is(.btn,.iconbtn,.glassControl,.railButton,.primary,.topNew,.guideLaunch,.guideStudio,.footPill,.features a,.studioMenu button,.dock button,.palette,.neighborList button,.commandPanel button,.rangeDays button,.methodChoices span,.poseChoices .guideRobot){
+    transition:scale .26s cubic-bezier(.2,1.38,.38,1),background-color .18s,border-color .18s,color .18s
+  }
+  html body :is(.btn,.glassControl,.railButton,.primary,.topNew,.guideLaunch,.footPill,.features a,.studioMenu button,.dock button,.palette,.neighborList button,.rangeDays button,[data-glass=group]>button,[data-glass=group]>a):not(:disabled):active,
+  html body [data-glass=group]>.pressed{scale:.954}
+  html body :is(.methodChoices,.poseChoices) input:checked+*{animation:enterSurface .32s cubic-bezier(.22,1.5,.4,1)}
+  html body .entry #submit span[aria-hidden],html body .mast>.cta b,.mapEntry .icon{transition:translate .26s cubic-bezier(.16,1.48,.28,1)}
+  html body .entry #submit:hover span[aria-hidden],html body .mast>.cta:hover b,.mapEntry:hover .icon{translate:2px -2px}
+  html body #main .studyLedger progress::-webkit-progress-value{transition:width .45s ease-out}
+  @media(hover:hover){
+    html body #main :is(.tile,.weekSummary,.mapEntry,.settingsGroup,.kanbanCard):hover{border-color:color-mix(in srgb,var(--highlight) 35%,transparent)!important}
+    html body :is(.railButton,.guideLaunch,.guideStudio,.methodChoices span,.poseChoices .guideRobot,.rangeDays button):not(:disabled):hover{scale:1.045}
+    html body :is(.btn,.primary,.footPill,.topNew,.glassControl):not(:disabled):hover{scale:1.025}
+  }
+  @keyframes enterSurface{from{opacity:.2;scale:.944;translate:0 7px}to{opacity:1;scale:1;translate:0 0}}
+  @keyframes fadePane{from{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .glideTrack .knob,html body .glideTrack,html body [data-glass=group]>*{transition:none!important;scale:1!important}
+}
+
+/* Solid controls. Keep existing hooks for navigation, touch and keyboard. */
+:root{
+ --lens-base:#202126;--lens-panel:#17181c;--lens-line:#37393f;
+ --lens-ink:#f8f9fc;--lens-muted:#b6bac5;--lens-edge:0 2px 4px #0002;
+ --track:#16171b;--indicator:#353842;--hot:#2a2d34;
+}
+:root[data-light=true]:not(:has(#stage)){
+ --lens-base:#fff;--lens-panel:#fff;--lens-line:#d9dce3;
+ --lens-ink:#11141b;--lens-muted:#535968;--lens-edge:0 2px 4px #0a1c380a;
+ --track:#edeff3;--indicator:#fff;--hot:#f0f3f8;
+}
+html body :is(#brandFilm,.studyStage,.deskPortrait,.analyticsPanel,.readingCard,.workspaceHero,.agendaList){
+ --lens-ink:#f7f9ff;--lens-muted:#d3d6dd;--lens-line:#494c55;--lens-base:#23252c;
+ --track:#191a1f;--indicator:#3c414c;--hot:#303541;
+}
+html body :is(#brandFilm .filmGlass,#workspace #top [data-lens],[data-lens],#workspace #main .registerTools+.filterbar select){
+ isolation:isolate;border-radius:999px!important;border-color:var(--lens-line)!important;
+ color:var(--lens-ink)!important;--label:var(--lens-ink)!important;
+ background:var(--lens-fill,var(--lens-base))!important;
+ box-shadow:var(--lens-edge)!important;
+}
+html body [data-lens]:is(.topNew,.primary,#submit,#save:not(:disabled),.focusToggle,.footPill:not(.outline),[data-guide-next],.railButton.active),
+html body #dialog .methodChoices input:checked+span[data-lens]{
+ --lens-fill:var(--action);--lens-ink:#fff;--lens-line:transparent;--hot:#005ed9;
+}
+html body #workspace #top .guideLaunch[data-lens]{width:40px;height:40px;justify-content:center;flex:none}
+html body #workspace #top .timeShortcut[data-lens]{padding-inline:12px;min-height:40px}
+html body #workspace #top .guideLaunch b{border:0;font-size:17px}
+@media(max-width:410px){
+ html body #workspace #top .topNew{font-size:12px;gap:5px;padding-inline:10px}
+ html body #workspace #top .topNew .icon{display:none}
+}
+@media(max-width:350px){
+ html body #workspace #top .topBrand img{width:54px}
+ html body #workspace #top .guideLaunch[data-lens]{width:36px;height:36px;min-height:36px}
+ html body #workspace #top .topNew{letter-spacing:-.025em;padding-inline:6px}
+}
+html body .watchFilm[data-lens]{padding:0 18px;border:1px solid transparent}
+html body .watchFilm[data-lens] span{color:var(--lens-muted);border-color:var(--lens-line)}
+html body [data-lens][data-glass=group]{
+ --lens-fill:var(--track);isolation:isolate;overflow:clip;
+}
+html body [data-lens][data-glass=group]::before{
+ content:"";display:block;position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:-1;
+ width:var(--tab-w,0px);height:var(--tab-h,0px);border-radius:999px;
+ transform-origin:0 0;transform:translate3d(var(--tab-x,0px),var(--tab-y,0px),0);
+ background:var(--indicator);box-shadow:0 1px 3px #0002;opacity:var(--lens-visible,0);
+}
+@media(hover:hover){
+ html body :is(a,button)[data-lens]:not(:disabled):hover{--lens-fill:var(--hot)}
+}
+@media(prefers-contrast:more),(forced-colors:active){
+ html body [data-lens][data-glass=group]::before{outline:2px solid currentColor;outline-offset:-2px}
+}
+html body [data-lens][data-glass=group]>:is(button,a){--label:var(--lens-muted)!important;color:var(--lens-muted)!important}
+html body [data-lens][data-glass=group]>:is(button,a):is([aria-pressed=true],[aria-current],:hover,[data-lit]){
+ --label:var(--lens-ink)!important;color:var(--lens-ink)!important
+}
+/* Keep navigation rows flat until selected, with one glass surface per menu. */
+html body:is(.menu,.wideRail) #sidebar,html body :is(#popup,#inspector,.popup,#dialog:has(.commandPanel),.rangeBox,.networkView aside){
+ background:var(--lens-panel)!important;color:var(--lens-ink);border-color:var(--lens-line);
+ box-shadow:0 12px 38px #0003!important
+}
+html body #sidebar :is(nav,.railfoot) .railButton.active,
+html body :is(#popup,.popup) button:is(:hover,:focus-visible),
+html body #dialog .commandPanel [aria-selected=true]{
+ background:color-mix(in srgb,var(--action) 16%,var(--lens-panel));
+ color:var(--lens-ink)!important
+}
+/* The track carries the material. Only the active tool gets a second edge. */
+html body :is(.calendarNav,.boardZoom){
+ display:inline-flex;align-items:center;justify-content:space-between;gap:2px;
+ padding:3px;border:1px solid transparent;max-width:100%;box-sizing:border-box
+}
+html body #main :is(.calendarNav,.boardZoom)>button,
+html body :is(.studioMenu,.dock,.networkZoom)[data-lens] button[data-glass]{
+ background:transparent!important;color:var(--lens-ink)!important;box-shadow:none!important;
+ border:none!important;border-radius:99px;min-height:34px;
+ display:inline-flex;align-items:center;justify-content:center
+}
+html body #main :is(.calendarNav,.boardZoom)>button:not(.calJump){min-width:34px;padding:0 8px}
+html body #main .boardZoom .tiny{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+html body #main :is(.calendarNav,.boardZoom)>button:is(:hover,:focus-visible),
+html body :is(.studioMenu,.dock,.networkZoom)[data-lens] button[data-glass]:is(:hover,:focus-visible,[aria-pressed=true],[aria-expanded=true]){
+ background:var(--indicator)!important;box-shadow:none!important
+}
+html body #main .calPanel{container-type:inline-size}
+html body #main .calPanel .filterbar{gap:10px;align-items:center}
+html body #main .filterbar button[data-lens]{min-height:40px;border:1px solid transparent}
+html body #main .calPanel .filterbar [data-act=datedtask]{width:40px;padding:0}
+html body #main .calPanel .dayDetails [data-act=datedtask]{justify-self:start;padding-inline:12px}
+html body #main .calJump strong{text-transform:none}
+html body #main .calJump strong::first-letter{text-transform:uppercase}
+html body #main .calJump strong{display:block;white-space:nowrap}
+@container (max-width:560px){
+ html body #main .calPanel .filterbar{display:grid;grid-template-columns:1fr 1fr auto;padding:12px;gap:10px}
+ html body #main .calPanel .calendarNav{grid-column:1/-1}
+ html body #main .calPanel .calJump strong{font-size:clamp(12px,4cqi,15px)}
+ html body #main .calPanel .filterbar button[data-lens]{padding-inline:6px;justify-content:center;font-size:13px}
+ html body #main .calPanel [data-act=calperiod]:last-child{grid-column:2/-1}
+}
+html body #workspace #main .registerTools+.filterbar{
+ gap:10px;align-items:stretch;
+ --lens-line:color-mix(in srgb,var(--night) 16%,transparent)
+}
+html body #workspace #main .registerTools+.filterbar :is(button,select){
+ min-height:38px;padding-inline:12px;font:500 13px/1.23 var(--type);text-align:center
+}
+html body #workspace #main .registerTools+.filterbar select{text-align:start}
+html body #workspace #main .registerTools+.filterbar select::picker-icon{margin-inline-start:4px}
+html body #main :is(.panel,.calPanel,.galleryHead) .sectionHead{border-color:var(--rule-blue)}
+html body #main .firstItem{background:var(--leaf);border-radius:20px;border:1px solid var(--rule-blue)}
+html body #main .panel .firstItem{border-radius:0;border:none;border-top:1px solid var(--rule-blue)}
+html body #main .firstItem p{color:var(--quiet)}
+html body #main .homeTitle>div:last-child{display:flex;align-items:center;gap:8px}
+html body #main .homeTitle button{min-height:40px}
+html body #main .homeTitle .iconbtn{width:40px}
+html body #main .stageTop .btn{min-height:40px}
+html body #main .studyTransport .iconbtn{width:40px;height:40px;flex:none}
+html body #main .deskTabs[data-glass]{align-self:start;max-width:100%}
+html body #dialog .studyOptions{display:grid;gap:14px;min-width:0}
+html body #dialog .studyFields>div{display:flex;flex-direction:column;justify-content:end}
+html body #dialog .studyFields label{line-height:1.25}
+html body #dialog .methodChoices span{min-height:38px;display:grid;place-items:center}
+html body #tutorialDialog li::before{background:var(--pane2);color:var(--night);border:1px solid var(--lens-line)}
+html body .answers details summary::after{
+ background:var(--lens-base);
+ box-shadow:var(--lens-edge);border-color:var(--lens-line);}
+html body .glideTrack[data-lens]{--lens-fill:var(--track)}
+html body #main .filterbar:has(.boardZoom){gap:10px;border-color:var(--rule-blue)}
+html body #main .filterbar:has(.boardZoom) .hint{color:var(--quiet);line-height:1.45}
+html body .networkZoom[data-lens]{align-items:center}
+html body .networkZoom[data-lens] button{font-variant-numeric:tabular-nums}
+html body #dialog .dialogHead{border-color:var(--rule-blue)}
+html body #dialog .commandPanel #find input{
+ background:transparent!important;border-color:transparent!important;
+ color:var(--night)!important;outline-offset:-4px!important
+}
+@media(max-width:850px){
+ html body #main[data-view=free] .boardview{height:clamp(260px,calc(100svh - 514px - env(safe-area-inset-bottom)),52svh)}
+ html body #main[data-view=free] .boardCompanion{padding:12px}
+ html:has(.appDock){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:950px){
+ html body.showNetwork .mapModes,html body .networkView .networkZoom{bottom:calc(12px + env(safe-area-inset-bottom))}
+ html body.showNetwork .mapModes{left:14px;transform:none}
+ html body .networkView .networkZoom{right:14px}
+ html body .networkView aside{bottom:calc(72px + env(safe-area-inset-bottom));max-height:28dvh;overflow-y:auto}
+ html body .networkView .networkOrbit{top:12px;right:14px;gap:8px}
+}
+@media(max-width:600px){
+ html body .networkView aside{width:calc(100% - 28px);box-sizing:border-box}
+ html body .networkView .neighborList{flex-wrap:wrap;overflow:auto;scrollbar-width:thin}
+ html body .networkView .neighborList button{flex:1 0 auto;padding-inline:clamp(5px,calc(10vw - 27px),14px)}
+}
+@media(max-width:359px){
+ html body .networkView .neighborList button{font-size:11px}
+}
+@media(max-width:600px) and (max-height:740px){
+ html body .networkView aside{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+ html body .networkView aside h2{font-size:16px;line-height:1.2;margin:0}
+ html body .networkView aside>.glassControl{grid-area:1/2/3/3;padding:9px 10px;font-size:12px}
+ html body .networkView aside .neighborList{grid-column:1/-1;margin-top:4px}
+ html body .networkView aside .neighborList:empty{display:none}
+}
+@media(max-width:950px) and (max-height:500px){
+ html body .networkView header{left:16px;top:60px}
+ html body .networkView header small,html body .networkView header p{display:none}
+ html body .networkView header .networkTitle{font-size:20px;max-width:35vw}
+ html body .networkView aside{left:14px;width:28vw;padding:10px 12px}
+ html body .networkView aside h2{font-size:16px;margin:3px 0 7px}
+ html body .networkView aside button{font-size:12px;padding:7px 10px}
+ html body .networkView .neighborList{max-height:none}
+}
+@media(max-width:640px){
+ html body #workspace footer{
+   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+   gap:10px;padding:16px
+ }
+ html body #workspace footer>span{font-size:12px;line-height:1.35}
+ html body #workspace footer .contrastSwitch{grid-column:3;grid-row:1;justify-self:end}
+ html body #workspace footer nav{grid-column:1/-1;justify-content:space-between;gap:4px 10px}
+ html body #workspace footer nav>*{padding-block:8px;display:inline-flex;align-items:center}
+ html body #workspace footer nav .guideFooter{padding-inline:0}
+ html body #workspace #main .registerTools+.filterbar{padding:12px;gap:8px}
+ html body #workspace #main .registerTools+.filterbar :is(button,select){min-height:42px;padding-inline:9px;font-size:clamp(12px,3.4vw,14px)}
+ html body #main .registerTools+.filterbar>:last-child:nth-child(odd){grid-column:1/-1}
+ html body #main .registerTools+.filterbar [data-act=advanced] svg{display:none}
+ html body #main .deskTabs[data-glass]{width:100%;display:flex;gap:0}
+ html body #main .deskTabs[data-glass] button{padding-inline:4px;flex:1 1 auto;min-height:38px;white-space:nowrap;justify-content:center;text-align:center}
+ html body #main .filterbar:has(.boardZoom){justify-content:space-between;padding:12px}
+ html body #main .filterbar:has(.boardZoom) .hint{flex-basis:100%}
+ html body #main .stageTop .btn{padding-inline:12px}
+ html body #dialog .restAdvice{padding:12px;gap:10px}
+ html body #dialog .restAdvice div{flex-basis:100%}
+ html body #dialog .restAdvice button{font-size:13px;padding-inline:9px}
+}
+@media(max-width:640px),(max-height:740px){
+ html body #dialog[open]:has(.studyOptions){display:flex;flex-direction:column;padding:16px;max-height:92dvh}
+ html body #dialog:has(.studyOptions) .dialogHead{margin-bottom:8px;flex:none}
+ html body #dialog .form:has(.studyOptions){display:flex;flex-direction:column;min-height:0;gap:8px}
+ html body #dialog .studyOptions{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-inline:-6px;padding:6px 6px 12px}
+ html body #dialog .form:has(.studyOptions)>.actions{flex:none;padding-top:10px;margin:0;gap:6px;border-top:1px solid var(--rule-blue)}
+ html body #dialog .form:has(.studyOptions)>.actions button{font-size:14px;padding-inline:12px}
+}
+@media(max-width:420px){
+ html body #workspace #main .homeTitle{grid-template-columns:1fr;gap:14px}
+ html body #workspace #main .homeTitle>div:last-child{justify-self:start}
+ html body #workspace #main .homeTitle .iconbtn{display:inline-flex;align-items:center;justify-content:center}
+ html body #main .deskTabs[data-glass] button{font-size:clamp(12px,3.5vw,14px)}
+ html body #main .registerTools+.filterbar [data-act=dateRange] svg{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ html body :is(button,a)[data-lens],html body .answers details summary::after{
+  transition:scale .22s cubic-bezier(.2,1.35,.45,1),rotate .25s ease-out,color .18s
+ }
+ html body :is(button,a)[data-lens]:not(:disabled):active{scale:.95}
+ html body .answers details summary:active::after{scale:.9}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active),(prefers-contrast:more){
+ html body :is(#brandFilm .filmGlass,#workspace #top [data-lens],[data-lens],#workspace #main .registerTools+.filterbar select),
+ html body .answers details summary::after{
+   background:var(--leaf)!important;box-shadow:none!important;
+   color:var(--night)!important
+ }
+ html body #brandFilm .filmStage .filmGlass{background:#101116!important;color:#fff!important}
+ html body [data-lens][data-glass=group]{--lens-ink:var(--night);--lens-muted:var(--night)}
+ html body:is(.menu,.wideRail) #sidebar,html body :is(#popup,#inspector,.popup,#dialog:has(.commandPanel),.rangeBox,.networkView aside){
+   background:var(--leaf)!important;}
+}

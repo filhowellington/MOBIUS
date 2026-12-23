@@ -1,0 +1,91 @@
+/* The opening and the account screen share one continuous illustration. */
+.welcomePage .coverFrame,.access .identity{
+  background:radial-gradient(ellipse 74% 72% at 50% 104%,#3855ed 0,#08219d 39%,transparent 83%),#030c35;
+  color:var(--stock);border:0;border-radius:0;overflow:hidden;position:relative;
+}
+.welcomePage .coverFrame{--nav:clamp(76px,10svh,106px);margin:0;min-height:100svh}
+.welcomePage .mast{height:var(--nav);border:0}
+.welcomePage .mast .logo img,.access .signature img{filter:brightness(0) invert(1)}
+.welcomePage .mast nav,.welcomePage .mast nav[data-glass]{background:#ffffff12;box-shadow:inset 0 1px 0 #ffffff24;--label:var(--stock);padding:5px}
+.welcomePage .mast nav a{color:var(--stock);text-decoration:none;font-size:14px;font-weight:500}
+.welcomePage .mast nav a:hover{background:#ffffff14}
+.welcomePage .mast nav a[aria-current]{font-weight:650}
+.welcomePage .mast nav:not([data-glass]) a[aria-current],.welcomePage .mast nav a[data-lit]{--label:#091142;color:#091142}
+.welcomePage .mast nav:not([data-glass]) a[aria-current]{display:block;background:var(--indicator);border:none}
+.welcomePage .mast>.cta[data-glass],.welcomePage .mast>.cta{color:var(--stock);border-color:#ffffff52}
+.welcomePage .coverFrame :focus-visible,.access .identity :focus-visible{outline-color:var(--stock)}
+.opener{text-align:center;display:flex;flex-direction:column;align-items:center;min-height:calc(100svh - var(--nav));position:relative}
+.headline{padding:clamp(32px,6svh,96px) 16px 0;position:relative;z-index:1}
+.opener #heroTitle{
+  margin:0;padding-right:.076em;font:800 min(17vw,23svh,318px)/.91 var(--type);letter-spacing:-.076em;
+  background:linear-gradient(116deg,#fffdf6 35%,#e2eaff 68%,#a0b6ff);background-clip:text;color:transparent
+}
+.headline p{font:450 clamp(17px,1.45vw,25px)/1.38 var(--type);letter-spacing:-.022em;color:#e1e7ff;text-wrap:balance;margin:clamp(16px,2.7svh,34px) auto}
+.welcomePage .opener .headline a.cta,.welcomePage .opener .headline a.cta[data-glass]{
+  background:var(--stock);color:#030e44;font-size:16px;min-height:52px;gap:24px;padding:12px 26px;box-shadow:inset 0 1px 1px white,0 4px 20px #0002;border:0;
+}
+.portraitStage{position:relative;flex:1;width:100%;min-height:260px;container-type:size;pointer-events:none}
+.portraitStage>svg,.portraitStage .figure{position:absolute;bottom:0;left:50%;translate:-50% 0}
+.portraitStage>svg{stroke:url(#thread);width:max(106%,900px);height:118%;opacity:.93}
+.portraitStage .figure{width:auto;height:130%;max-height:min(89vw,850px);aspect-ratio:1;translate:-56% 25%}
+.portraitStage .guideRobot{position:relative;aspect-ratio:1}
+.portraitStage .guideRobot:before{content:"";position:absolute;inset:0;background:url(/media/tutorial-robo.webp) var(--pose-x) var(--pose-y)/300% 200% no-repeat;filter:saturate(.84) drop-shadow(0 10px 32px #020a4266)}
+.portraitStage .guideRobot i{position:absolute;left:var(--logo-x);top:var(--logo-y);width:9%;aspect-ratio:1;translate:-50% -50%;mask:url(/brand/mobius-simbolo.svg) center/contain no-repeat;background:var(--cobalt)}
+.colophon{background:#030c35}
+.aboutPage .coverFrame{background:radial-gradient(ellipse at 50% 110%,#122eaa,transparent 68%),#030c35}
+body:not(.welcomePage) .mast{height:clamp(76px,10svh,106px);border:0}
+body:not(.welcomePage) .mast nav{font-size:14px;border-radius:32px;background:#1c31840c}
+body:not(.welcomePage) .mast nav a{font-size:14px;text-decoration:none}
+:is(.questions,.aboutDetails) :is(h1,h2){font-family:Georgia,serif;color:var(--night);font-weight:600}
+.aboutIntro .summary{max-width:45ch}
+
+.questions .answers summary,.aboutDetails .chapters h3{color:var(--night);font-weight:600}
+.questions .answers summary:hover{color:var(--cobalt)}
+.questions .answers details[open] summary::after{color:var(--cobalt)}
+@media(min-width:761px){.questions{min-height:calc(100svh - 106px)}}
+@media(max-width:760px){.questions{padding-bottom:100px}}
+
+.access{gap:0;justify-content:start;padding:0;max-width:none;grid-template-columns:1fr 1fr}
+.access .identity{padding:0;isolation:isolate}
+.access .identity .signature{position:absolute;left:8%;top:6%}
+.access .portraitStage{position:absolute;inset:0;min-height:0}
+.access .portraitStage .figure{height:auto;max-height:none;width:min(95cqw,96cqh,950px);translate:-51% 10%}
+.access .portraitStage>svg{height:90%;width:139%}
+.access .entry h1#title{font:600 clamp(36px,4.2vw,67px)/1.04 Georgia,serif;letter-spacing:-.065em;color:var(--night);text-wrap:balance;margin:32px 0 12px}
+.access .entry h1#title em{color:var(--cobalt)}
+.access .entry .accessModes,.access .entry .accessModes[data-glass]{background:#17256409;box-shadow:none;border-color:#0c20971f}
+.access .accessModes:not([data-glass]) [aria-pressed=true]{background:var(--indicator)}
+.access #accessForm #submit{border-radius:30px}
+.access #accessForm input:focus{box-shadow:0 0 0 3px #0b24c918;border-color:var(--cobalt)}
+.access #reveal[aria-pressed=true]{color:var(--cobalt);background:#e3e8ff}
+.access #hint:empty{min-height:8px}
+.access :is(label,input){color:var(--night)}
+@media(max-width:760px){
+  .welcomePage .coverFrame{--nav:72px}
+  .opener #heroTitle{font-size:min(21vw,18svh)}
+  .headline{padding-top:clamp(40px,10svh,85px)}
+  .headline p{max-width:29ch}
+  .portraitStage .figure{width:auto;height:110%;max-height:min(114vw,72svh);translate:-54% 9%}
+  .portraitStage>svg{width:151%;height:99%}
+  .access .entry{margin-block:auto}.access .identity{min-height:clamp(128px,26svh,250px);max-width:none}
+  .access .identity .signature{top:50%;translate:0 -50%;left:6%}
+  .access .portraitStage .figure{width:min(65cqw,130cqh);left:69%;translate:-50% 25%}
+  .access .portraitStage>svg{height:70%;bottom:-29%}
+  .access .entry h1#title{margin:20px 0 10px;font-size:clamp(32px,9vw,44px)}
+}
+@media(max-height:740px) and (max-width:760px){
+  .headline{padding-top:5svh}
+  .access .identity{min-height:16svh}
+  .access .entry h1#title{margin:14px 0 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .portraitStage>svg{animation:sweep 14s ease-in-out infinite alternate}
+  .portraitStage .figure{animation:riseMobi .82s cubic-bezier(.15,.8,.18,1) backwards;transform:translateX(var(--offset,0px));transition:transform .65s ease-out}
+  .headline,.access .entryBody{animation:revealTitle .48s ease-out}
+  .opener .headline a.cta:hover{transform:translateY(-3px)}
+  @keyframes riseMobi{from{transform:translateY(50%);opacity:0}}
+  @keyframes revealTitle{from{opacity:0;transform:translateY(10px)}}
+  @keyframes sweep{to{transform:scale(1.07,1.15) skewY(-5deg)}}
+
+}
+@media(forced-colors:active){.opener #heroTitle{color:CanvasText}}

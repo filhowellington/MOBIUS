@@ -1,0 +1,6 @@
+:root{--lime:#8ebdb6}.floatBar>a:first-child img{filter:brightness(0) invert(1);width:30px;height:30px;object-fit:contain}
+.node.root,.node.reference{--pin:#8ebdb6}.node.text{--pin:#ece1c3}.node.file{--pin:#80bac3}.node.plan{--pin:#65a1aa}#wires path[data-edge]{stroke:#72a7a4}
+.node[aria-selected=true]{border-color:#8ebdb6;box-shadow:0 0 0 2px #8ebdb61f,0 8px 22px #0006}
+.knowledgeStudio .node.root .nodeBody{background:#123d40}.knowledgeStudio .node.root .nodeBody strong{font-size:23px}
+.floatBar .levelBack{width:auto;padding:0 10px;white-space:nowrap}.knowledgeStudio .levelBack,.branchLink{color:#b8dcd6;text-decoration:none;font-size:12px}.branchLink{display:block;padding:8px 0;text-decoration:underline}.knowledgeStudio #inspector h2{overflow-wrap:anywhere}
+@media(max-width:670px){.knowledgeStudio .levelBack{position:fixed;left:12px;top:60px;background:#191b1a;border-radius:6px;padding:5px 10px}.knowledgeStudio .studioMenu{gap:1px}}

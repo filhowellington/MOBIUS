@@ -1,0 +1,38 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#09090b;color:#fff}
+#root img{position:absolute;left:0;top:0;display:block;width:1080px;height:auto}
+#root .tap{width:90px;height:90px;position:absolute;border:4px solid white;border-radius:50%;background:#d8e7ff42;opacity:0}
+
+#scroll{position:absolute;top:0;left:0;width:1080px;height:4027px;transform-origin:0 0}
+#doing,#done,#receipt{opacity:0}
+#choose{top:403px;left:710px}
+#move{top:2347px;left:203px}
+#receipt{position:absolute;left:108px;top:3122px;width:864px;height:360px;border:4px solid #6ec49e;border-radius:38px}
+
+</style>
+<div id="root" data-composition-id="tarefas" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="scroll">
+<img src="assets/portrait-list.png" alt="Atividades no celular">
+<img id="doing" src="assets/portrait-doing.png" alt="Montar a trilha em curso">
+<img id="done" src="assets/portrait-done.png" alt="Montar a trilha concluída">
+<div id="choose" class="tap"></div>
+<div id="move" class="tap"></div>
+<div id="receipt"></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#scroll',{scale:1.16,x:-86.4,y:334},{x:0,y:258,scale:1,duration:1.18,ease:'power2.inOut'},0)
+ .fromTo('#choose',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.12},1.29)
+ .to('#choose',{opacity:0,scale:2.3,duration:.3,ease:'power2.out'},1.41)
+ .set('#doing',{opacity:1},1.44)
+ .to('#scroll',{y:-1510,duration:.77,ease:'power3.inOut'},1.55)
+ .fromTo('#move',{scale:.5,opacity:0},{scale:1,opacity:1,duration:.11},2.43)
+ .to('#move',{scale:2.35,opacity:0,duration:.33,ease:'power3.out'},2.54)
+ .to('#scroll',{y:-2460,duration:.54,ease:'power2.inOut'},2.59)
+ .set('#done',{opacity:1},2.88)
+ .to('#receipt',{opacity:1,duration:.13},2.92)
+ .to('#receipt',{opacity:0,duration:.65,ease:'power2.in'},3.38)
+ .to('#scroll',{scale:1.16,x:-86.4,y:-2870,duration:.93,ease:'power3.out'},3.28);
+window.__timelines['tarefas']=tl;
+</script></template>

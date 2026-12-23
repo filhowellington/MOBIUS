@@ -1,0 +1,113 @@
+/* Editorial navigation, shared by the personal workspace. */
+#workspace #top .topBrand{margin-right:auto}
+#workspace #top .topSearch{border-radius:12px;min-height:44px;padding-inline:14px;gap:10px;color:var(--quiet)}
+#top .topSearch kbd{font:500 11px var(--type);padding:4px 6px;border-radius:6px}
+#top .topSearch kbd:first-of-type{margin-left:24px}
+#top .topSearch kbd+kbd{margin-left:-6px}
+#top .guideLaunch span,#top .signOut span{display:none}
+#workspace #top .signOut{width:40px;height:40px;padding:0;justify-content:center;background:none;border-color:transparent}
+#workspace #top .signOut:hover{border-color:var(--rule-blue)}
+#workspace .topNew,#workspace #main .pageHead .primary{border-radius:24px;min-height:42px}
+#main .pageHead{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 clamp(18px,2vw,32px);justify-content:space-between}
+#main .toolHeading{display:flex;align-items:center;gap:clamp(18px,2.5vw,42px);flex:1}
+#workspace #main :is(.pageHead,.heroCopy) h1,#workspace #main .pageHead h1 em{
+ font:700 clamp(42px,4.65vw,75px)/1.04 Georgia,serif;color:var(--night);letter-spacing:-.064em;margin:0
+}
+#workspace #main .pageHead h1 em{font-style:italic;color:var(--cobalt)}
+#main .pageHead .toolIcon{width:clamp(64px,6.4vw,100px);mix-blend-mode:multiply}
+#main[data-view=study] .toolIcon,#main[data-view=agent] .toolIcon{display:none}
+#workspace #main .heroCopy h1{color:var(--stock)}
+#main :is(.panel,.settingsGroup,.studyLedger>section,.mobiDesktop,.tile,.studyStage,.agendaList,.readingCard){border-radius:19px}
+#main .panel .sectionHead{background:none}
+#main .sectionHead h2,#main .galleryHead h2{font-size:19px;color:var(--night);letter-spacing:-.03em}
+#main :is(.settingsGroup,.agendaList,.studyLedger,.deskBody,.studyStage,.deskPortrait) h2{font:600 clamp(26px,2.25vw,39px)/1.1 Georgia,serif;letter-spacing:-.052em}
+#main :is(.settingsGroup,.studyLedger,.deskBody) h2{color:var(--night)}
+#main :is(.agendaList,.readingCard,.deskPortrait,.studyStage,.mobiWelcome){
+ background:radial-gradient(ellipse at 100% 96%,#2b49cf 0%,#0d2498 31%,transparent 70%),#071648
+}
+#main .pageHead .primary{margin:0}
+#main .phaseTabs{gap:clamp(14px,2.35vw,36px);margin-top:0;flex-wrap:wrap}
+.phaseTabs span{margin-left:4px;color:var(--quiet);font-variant-numeric:tabular-nums;font-weight:400}
+#main[data-view=projects] .gallery{gap:20px}
+#main[data-view=projects] .tile{border-radius:19px;box-shadow:0 6px 24px -16px #0310401a}
+#main[data-view=projects] .tilebody{padding:clamp(20px,2vw,34px)}
+#main[data-view=projects] .tile h3{font:600 clamp(25px,2.15vw,38px)/1.1 Georgia,serif;margin:18px 0 30px}
+#main[data-view=projects] .tile .bar{height:6px}
+#main[data-view=projects] .tile .badge{background:#e9ecff;color:#102572}
+#main[data-view=projects] .tile .badge[data-phase="2"]{background:#d9f2de;color:#12432d}
+#main[data-view=projects] .tile img.cover{height:clamp(60px,7vw,120px)}
+#main[data-view=projects] .tile img.cover[src^="/brand/"]{height:12px;filter:hue-rotate(43deg) saturate(1.55)}
+#main .calPanel .filterbar{align-items:center;padding:14px;gap:8px}
+#main .calPanel .filterbar [data-act=datedtask]{margin-left:auto}
+#main .calPanel .day{min-height:clamp(75px,9dvh,135px)}
+#main .calPanel .day.today{background:#eef1ff}
+#main .agendaList time{border-radius:12px;background:#ffffff0a}
+#main .libraryFilters{display:flex;align-items:center;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--rule-blue)}
+#main .libraryFilters [data-act=search]{margin-left:auto}
+#main .sourcerow .badge{background:none;color:var(--quiet)}
+#main .sourcerow .sourceType{border-radius:12px}
+#main .sourcerow:hover{background:#2847cb08}
+#main .sourcerow .rowbtn{font-size:16px;color:var(--night)}
+#main .settingsGroup{padding:clamp(20px,2.4vw,40px);min-width:0}
+#main .settingsGroup .settingItem:last-child{padding-bottom:0}
+#main .settingsGroup .settingItem>span{color:var(--night);font-weight:650}
+#main .settingsGroup .settingActions{gap:8px}
+#main .settingsGroup .palette{border-radius:12px;min-height:42px}
+#main .settingsGroup .palette[aria-pressed=true]{background:#e9edff;box-shadow:none}
+#main .settingsGroup .palette i{height:20px;width:20px}
+#main .deskSurface{padding:clamp(24px,3vw,50px);min-width:0;gap:28px}
+#main .deskBody{justify-content:center;overflow-wrap:anywhere}
+#main .deskBody h2{max-width:26ch}
+#main .deskSetup{align-items:center;gap:12px}
+#main .deskSetup select{min-height:46px}
+#main .deskStatus{color:#dae2ff}
+#main .deskBody p{max-width:56ch}
+#main .deskPortrait .speech{font-weight:500}
+#main .studyStage .stageTop h2,#main .deskPortrait h2{font-size:clamp(35px,3.25vw,56px)}
+#main .studyStage .dial strong{letter-spacing:-.065em}
+#main .studyStage .studyTransport .btn{background:#ffffff12}
+#main .studyLedger .goalCount{font-variant-numeric:tabular-nums}
+#main .boardview .card{background:#102569;border-color:#294ac3;box-shadow:0 6px 16px -10px #05123266}
+#main .workspaceIntro .workspaceHero:not(.illustrated){background:linear-gradient(110deg,#081744,#0a239c)}
+#main .workbench .workspaceHero.mobiWelcome{background:radial-gradient(ellipse at 98% 120%,#3a5cfa,transparent 66%),#081953}
+#workspace footer{font-size:13px}
+#workspace [data-act=dateRange]{border-radius:10px}
+#workspace [data-act=dateRange] svg{order:2}
+#workspace [data-act=dateRange][aria-expanded=true]{outline:2px solid var(--rule-blue);outline-offset:2px}
+@media(max-width:850px){
+ #workspace #top .topSearch{margin-left:auto;width:40px;padding:0;justify-content:center;background:none;border:0}
+ #main .pageHead .toolIcon{width:56px}
+ #main .toolHeading{flex:1 1 auto;width:auto;justify-content:space-between}
+ #main .pageHead{gap:12px}
+ #workspace #main .pageHead h1,#workspace #main .pageHead h1 em,#workspace #main .heroCopy h1{font-size:clamp(32px,8.8vw,46px)}
+ #main .pageHead .primary{min-height:38px;font-size:14px}
+ #main .calPanel .day{min-height:44px}
+ #main .deskSurface{padding:20px 16px;gap:18px}
+ #main .deskBody{padding:0}
+ #main .deskSetup{align-items:stretch}
+ #main .settingsGroup .palette{padding:8px 10px}
+ #main .libraryFilters{padding:12px}
+ #main .libraryFilters button{font-size:13px;padding:7px 9px}
+ #main .sourcerow{padding:14px;gap:8px}
+ #main .sourcerow .badge{display:none}
+ #main .sourcerow .rowbtn{font-size:15px}
+ #main .phaseTabs{gap:14px}
+ #main .phaseTabs button{font-size:13px}
+}
+@media(max-width:600px){
+ #workspace #top .topNew{font-size:13px;min-height:38px;padding-inline:10px}
+ #main :is([data-act=import],[data-act=newtask]).primary{padding-inline:12px}
+ #main .pageHead:has(.primary) .toolIcon{display:none}
+ #main .pageHead .toolIcon{width:45px}
+ #main .homeSections.phaseTabs{gap:12px}
+ #main .phaseTabs span{margin-left:1px}
+ #main .calPanel .filterbar{gap:4px;padding:10px}
+ #main .calPanel .filterbar strong{font-size:14px}
+ #main .libraryFilters [data-act=search]{width:100%;justify-content:center;margin:3px 0}
+}
+@media(max-width:359px){#main .phaseTabs span{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #main .gallery .tile{transition:transform .2s ease,box-shadow .2s ease}
+ #main .gallery .tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px #0917543b}
+ #main .pageHead h1{animation:arrive .22s ease-out}
+}

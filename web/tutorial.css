@@ -1,0 +1,119 @@
+/* The six poses share one local atlas. The chest carries the original vector mark. */
+.guideRobot {
+  display:block; position:relative; aspect-ratio:1; flex:none;
+}
+.guideRobot::before {
+  content:"";position:absolute;inset:0;
+  background:url('/media/tutorial-robo.webp') var(--pose-x) var(--pose-y) / 300% 200% no-repeat;
+  filter:url('/media/tutorial-finish.svg#petroleo');
+}
+.guideRobot i {
+  position:absolute; left:var(--logo-x); top:var(--logo-y); width:9%; aspect-ratio:1;
+  transform:translate(-50%,-50%); background:#063940;
+  -webkit-mask:url('/brand/mobius-simbolo.svg') center/contain no-repeat;
+  mask:url('/brand/mobius-simbolo.svg') center/contain no-repeat;
+}
+#tutorialInvite[hidden], #tutorialDialog:not([open]), body.menu #tutorialInvite,body:has(dialog[open]) #tutorialInvite {display:none}
+#tutorialInvite {
+  position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:7;display:grid;justify-items:center;gap:3px;pointer-events:none;
+}
+#tutorialInvite button {cursor:pointer;font:inherit;pointer-events:auto}
+#tutorialInvite .guideCompanion {display:grid;justify-items:center;padding:0;border:0;color:#073e43;background:transparent}
+.guideCompanion .guideRobot {width:104px;filter:drop-shadow(0 4px 3px #082e3552);margin-bottom:-12px;transform-origin:center bottom}
+#tutorialInvite[data-compact=true] .guideRobot {width:70px}
+.guideBubble {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:22px;
+  font:650 13px/1.2 system-ui,sans-serif;padding:8px 13px;
+}
+#tutorialInvite [data-guide-later] {background:#fafaf5f2;color:#365552;border:1px solid #bcccc4;border-radius:15px;padding:4px 9px;font-size:11px}
+#workspace:has(#tutorialInvite) footer {padding-right:155px}
+#top .guideLaunch {display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:inherit;min-height:40px;padding:4px;font:inherit;cursor:pointer}
+.guideLaunch b {font:600 12px/17px system-ui;width:19px;height:19px;border:1px solid currentColor;border-radius:50%;text-align:center}
+.guideFooter {font:inherit;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer}
+.floatBar .guideStudio {border-radius:50%;width:36px;height:36px;flex:none;text-align:center;align-self:center;color:#f3fcfa;background:#263432;border:1px solid #5f726c}
+#tutorialDialog {
+  position:fixed;inset:0;margin:auto;padding:0;width:min(990px,calc(100vw - 32px));max-width:none;
+  height:min(670px,calc(100dvh - 32px));max-height:none;overflow:hidden;color-scheme:light;
+  background:#fafaf6;color:#102f32;border:1px solid #bccdc6;border-radius:24px;
+  box-shadow:0 26px 90px #081d2261;font:400 15px/1.48 system-ui,sans-serif;text-align:left;
+}
+#tutorialDialog::backdrop {background:#092126aa}
+.guideSpread {height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.guideVisual {
+  overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(ellipse at 53% 62%,#39746e 0%,#185156 43%,#0a333a 84%);color:white;
+}
+.guideBrand {position:relative;z-index:1;margin-top:clamp(24px,6vh,58px);display:grid;justify-items:center;gap:6px;width:100%}
+.guideBrand img {width:66%;max-width:270px;height:auto}
+.guideSection {color:#deede6;font-size:.9rem}
+.guidePortrait {position:absolute;inset:30% 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;container-type:size}
+.guidePortrait .guideRobot {width:min(136cqw,126cqh);transform:translateY(11%);filter:drop-shadow(0 9px 18px #082b3566)}
+.guideBody {display:flex;flex-direction:column;min-width:0;min-height:0;padding:clamp(20px,3.2vw,42px);gap:16px}
+.guideNav {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#tutorialDialog .guideCount {font:650 .76rem/1.3 ui-monospace,monospace;letter-spacing:.04em;color:#426c63;margin:0}
+#tutorialDialog button {font:inherit;cursor:pointer}
+#tutorialDialog [data-guide-later] {background:none;color:#365a56;padding:8px 0;border:0;text-decoration:underline;text-underline-offset:4px;font-size:.85rem}
+.guideReading {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:3px 8px 7px 1px;scrollbar-width:thin}
+#tutorialDialog h2 {font:500 clamp(28px,3vw,43px)/1.06 Georgia,serif;letter-spacing:-.035em;color:#103f42;margin:0;text-wrap:balance}
+#tutorialDialog h2:focus {outline:none}
+#tutorialDialog p {margin:12px 0;color:#395450;font-size:.95rem}
+#tutorialDialog ol {list-style:none;counter-reset:steps;padding:0;margin:18px 0}
+#tutorialDialog li {position:relative;counter-increment:steps;padding-left:32px;margin-top:14px}
+#tutorialDialog li::before {content:counter(steps);position:absolute;top:1px;left:0;width:23px;height:23px;display:grid;place-items:center;background:#dfebe3;border-radius:50%;font:600 .75rem system-ui;color:#19514d}
+#tutorialDialog li strong,#tutorialDialog li span {display:block}
+#tutorialDialog li span {color:#38504d;font-size:.89rem;margin-top:2px}
+.guidePractice {color:#0b5c57;text-underline-offset:4px;font-weight:600}
+.guidePractice small {font-weight:400}
+.guideControls {margin-top:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.guideControls [data-guide-prev]{justify-self:start}.guideControls [data-guide-next]{justify-self:end}
+#tutorialDialog :is(.guideControls > button,.guideEnd button) {border-radius:25px;padding:9px 18px;min-height:43px;font-size:.88rem;font-weight:600}
+#tutorialDialog button:disabled {opacity:.42;cursor:default}
+.guideDots {grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:0}
+#tutorialDialog .guideDots button {position:relative;flex:0 1 29px;min-width:0;height:32px;padding:0;display:grid;place-items:center;border:0;background:none;color:#61827c;border-radius:8px}
+.guideDots button::before {content:"";width:7px;height:7px;border-radius:8px;background:currentColor}
+.guideDots button[aria-current]::before {width:18px;background:#0e5554}
+@media(hover:hover){.guideDots button:hover::before {background:#246e69;transform:scale(1.18)}}
+.guideTrack {grid-column:1/-1;width:100%;height:4px;background:#d7e2db;border-radius:4px;overflow:hidden;margin-bottom:3px}
+.guideTrack i {display:block;width:100%;height:100%;background:linear-gradient(90deg,#338578,#09525a);transform-origin:left;transform:scaleX(var(--progress))}
+.guideStatus:empty {display:none}.guideStatus {color:#843e28;font-size:.86rem}
+.guideEnd {justify-content:center;align-items:flex-start}
+#tutorialDialog :is(button,a,.guideReading):focus-visible,#tutorialInvite button:focus-visible {outline:3px solid #248981;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference) {
+  .guideCompanion .guideRobot {animation:peek-in .6s cubic-bezier(.2,.8,.24,1) backwards;transition:transform .24s}
+  .guideCompanion:is(:hover,:focus-visible) .guideRobot {transform:translateY(-4px) rotate(-3deg)}
+  #tutorialDialog[open][data-entering=true] .guidePortrait .guideRobot {animation:robot-rise .72s cubic-bezier(.18,.78,.19,1) both}
+  #tutorialDialog[data-entering=false] .guidePortrait .guideRobot {animation:pose-in .25s ease-out}
+  .guideReading {animation:read-in .22s ease-out}
+  .guideTrack i {animation:advance .32s ease-out}
+  @keyframes peek-in {from{opacity:0;transform:translateY(24px) rotate(4deg)}}
+  @keyframes robot-rise {from{transform:translateY(105%)}to{transform:translateY(11%)}}
+  @keyframes pose-in {from{opacity:.55;transform:translateY(15%)}}
+  @keyframes read-in {from{opacity:.65;transform:translateY(4px)}}
+  @keyframes advance {from{transform:scaleX(var(--previous))}}
+}
+@media(max-width:760px){
+  #tutorialInvite {bottom:calc(82px + env(safe-area-inset-bottom));right:10px}
+  .guideCompanion .guideRobot {width:78px}
+  #tutorialInvite[data-compact=true] .guideRobot {width:49px}
+  #top .guideLaunch span {display:none}#top .guideLaunch {min-width:34px;justify-content:center}
+  #workspace:has(#tutorialInvite) footer {padding-right:80px}
+}
+@media(max-width:720px){
+  .floatBar .guideStudio {width:28px;height:28px}
+  body:not(.showNetwork) .floatBar .guideStudio {display:none}
+  #tutorialDialog {height:min(810px,calc(100dvh - 12px));width:min(530px,calc(100vw - 12px));border-radius:19px}
+  .guideSpread {grid-template-columns:1fr;grid-template-rows:clamp(108px,23vh,184px) minmax(0,1fr)}
+  .guideBrand {margin-top:8px;gap:0}.guideBrand img {width:105px}
+  .guideSection {display:none}
+  .guidePortrait {inset:47px 0 0}.guidePortrait .guideRobot {width:min(92cqw,110cqh)}
+  .guideBody {gap:6px;padding:10px 16px 12px}
+  .guideControls {gap:5px}.guideDots button {height:28px}
+  .guideReading {padding-right:4px}.guideTrack{margin-bottom:3px}
+  #tutorialDialog .guideEnd {overflow:auto}
+}
+@media(max-height:490px) and (max-width:720px){
+  .guideSpread {grid-template-rows:0 minmax(0,1fr)}
+  .guideBody {gap:2px}
+}
+@media(forced-colors:active){.guideTrack{border:1px solid CanvasText}.guideTrack i,.guideDots button::before{background:CanvasText}.guideDots button[aria-current]::before{background:Highlight}}

@@ -1,0 +1,34 @@
+{
+  "_leia": "Modelo de pedidos. Copie pra pasta do site como pedidos.json, troque MARCA/PRODUTO/VARIANTE pelos dados reais e ponha as fotos oficiais em referencias/. Gere em lotes: primeiro só o produto-a (o herói), confira, depois o resto. custoPorImagem: preencha com o preço que você conferiu na página de preços do Google AI Studio.",
+  "saida": "assets",
+  "custoPorImagem": null,
+  "moeda": "US$",
+  "simultaneas": 3,
+  "pedidos": [
+    {
+      "nome": "produto-a",
+      "refs": ["referencias/oficial-produto-a.jpg"],
+      "busca": true,
+      "proporcao": "3:4", "tamanho": "2K", "fundo": "transparent", "pensar": "high",
+      "prompt": "Use the attached photo as the exact reference for the packaging, the MARCA logo, the label layout and the colors. Create a premium advertising product photo of MARCA PRODUTO, variant 'VARIANTE A', standing upright, front three-quarter view, slightly from above. Use Google Image Search to check the real 'MARCA PRODUTO VARIANTE A' packaging and keep the label faithful to it. Do not include any award seal, rating, badge or text that is not on the real packaging. The product is open and ready to enjoy, showing what is inside in a generous, appetizing way. Soft bright light from the upper left, ultra sharp, photorealistic. The whole product fully visible with clean margins on all sides. Isolated on a transparent background, crisp silhouette edges, zero outline, zero outer glow, zero drop shadow, no surface, no reflection."
+    },
+    {
+      "nome": "produto-b",
+      "refs": ["produto-a.png", "referencias/oficial-produto-b.jpg"],
+      "busca": true,
+      "proporcao": "3:4", "tamanho": "2K", "fundo": "transparent", "pensar": "high",
+      "prompt": "Use the first attached image as the exact reference for the product shape, the MARCA logo, the camera angle, the lighting, the scale and the framing. Use the second attached image as the reference for the label of the variant 'VARIANTE B'. Create the same product in the variant 'VARIANTE B', keeping the label faithful to the real packaging. Do not include any award seal, rating, badge or text that is not on the real packaging. Same open, appetizing presentation as the first image, with what is inside this variant. Isolated on a transparent background, crisp silhouette edges, zero outline, zero outer glow, zero drop shadow, no surface, no reflection."
+    },
+    {
+      "nome": "produto-a-fechado",
+      "refs": ["produto-a.png"],
+      "proporcao": "3:4", "tamanho": "2K", "fundo": "transparent", "pensar": "medium",
+      "prompt": "Edit the attached product image. Close the product: replace everything above the rim with its real sealed lid, seen at the same camera angle. Keep the product body, the label, the size, the position, the camera angle and the lighting exactly identical to the attached image. Isolated on a transparent background, crisp silhouette edges, zero outline, zero outer glow, zero drop shadow."
+    },
+    {
+      "nome": "solto-ingrediente-1",
+      "proporcao": "1:1", "tamanho": "1K", "fundo": "transparent", "pensar": "minimal",
+      "prompt": "One single fresh INGREDIENTE floating in the air, slightly tilted, premium studio food photography, soft bright light from the upper left, ultra sharp, photorealistic. The whole object fully visible with clean margins. Isolated on a transparent background, crisp silhouette edges, zero outline, zero outer glow, zero drop shadow."
+    }
+  ]
+}

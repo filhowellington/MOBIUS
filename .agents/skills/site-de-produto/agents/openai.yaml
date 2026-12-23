@@ -1,0 +1,4 @@
+interface:
+  display_name: "Site de Produto"
+  short_description: "Crie vitrines de produto com variantes interativas"
+  default_prompt: "Use $site-de-produto para criar uma vitrine interativa a partir das fotos e variantes deste produto."

@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+:root{--ink:#063940;--ocean:#195e63;--paper:#f9f8f1;--water:#8ebdb6;--muted:#466668;--rule:#c2d4ce;font:16px/1.48 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input{border:0;background:transparent;font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.68}
+:focus-visible{outline:3px solid #32818a;outline-offset:3px}
+.access{min-height:100svh;display:grid;grid-template-columns:1.04fr 1fr;max-width:1920px;margin:auto;padding:clamp(12px,1.45vw,27px);background:radial-gradient(ellipse at 94% 0,#deebe5,transparent 44%),radial-gradient(ellipse at 60% 100%,#f3ecd9,transparent 44%)}
+.identity{position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;min-width:0;color:var(--paper);border-radius:28px;padding:clamp(32px,5vh,70px) clamp(26px,4vw,76px) clamp(36px,6vh,80px);background:radial-gradient(ellipse at 69% 32%,#487f7e80,transparent 57%),linear-gradient(154deg,#052f37,#104951 55%,#062f34)}
+.identity :focus-visible{outline-color:#f0e7c9}
+.signature{display:block;width:clamp(116px,10.6vw,196px);z-index:1}
+.signature img{display:block;width:100%}
+.engraving{position:relative;flex:1;min-height:245px;margin:0 -7% 3vh;display:grid;align-items:center}
+#ribbon{display:block;position:absolute;inset:0;width:100%;height:100%;transform:var(--tilt);transition:transform .35s ease-out}
+.engraving:before{content:"";width:97%;height:70%;border:1px dashed #b5d2c54d;transform:rotate(-19deg);border-radius:50%;position:absolute}
+.paper{position:absolute;bottom:7%;right:6%;width:clamp(130px,13vw,225px);padding:3% 2.4% 2.2%;border-radius:8px;background:linear-gradient(156deg,#fffff7,#f6eed7);color:var(--ink);font:italic clamp(20px,1.72vw,34px)/1 Georgia,serif;letter-spacing:-.046em;transform:rotate(7deg);box-shadow:0 12px 30px -7px #05232599}
+.paper:before{content:"";position:absolute;top:-6%;height:15%;left:31%;width:38%;background:#d0dbbaca;transform:rotate(-4deg)}
+.paper svg{width:78%;display:block;margin-bottom:9%}
+#sample{display:block;max-width:10ch;min-height:2em}
+.identityCopy{position:relative}
+.identityCopy h2,h1{font:400 clamp(42px,5vw,92px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.061em;text-wrap:balance}
+.identityCopy em{color:#d3e5d9}
+#storyText{font-size:clamp(15px,1.15vw,21px);margin:16px 0 21px;max-width:44ch;color:#e0ede8;min-height:3em}
+.identityIndex,.accessModes{display:inline-flex;align-items:center;gap:2px;max-width:100%;border-radius:36px;padding:4px;border:1px solid var(--rule)}
+.identityIndex button,.accessModes button{padding:0 clamp(14px,1.4vw,25px);min-height:38px;font-size:14px;font-weight:560;border-radius:25px}
+.identityIndex button[aria-pressed=true]{background:#ffffff30}
+.accessModes button[aria-pressed=true]{background:#d7e9e2}
+.entry{display:flex;flex-direction:column;justify-content:center;min-width:0;align-items:center;gap:clamp(25px,5vh,58px);padding:36px 6%}
+.entryBody,footer{width:min(100%,426px)}
+.entry h1{font-size:clamp(41px,4vw,56px);margin:clamp(24px,4vh,46px) 0 14px}
+h1 em{color:var(--ocean)}
+#intro{max-width:40ch;color:var(--muted);text-wrap:pretty}
+form{margin-top:32px;display:flex;flex-direction:column}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+input{width:100%;min-height:52px;background:#fffefa;border:1px solid #b4cac4;border-radius:12px;padding:12px 15px;transition:box-shadow .17s,border-color .17s}
+input::placeholder{color:#657b79}
+input:focus{outline:none;box-shadow:0 0 0 3px #8ebdb64d;border-color:#23636b}
+.secret{position:relative}
+#password{padding-right:54px}
+#reveal{position:absolute;right:4px;top:0;bottom:0;display:grid;place-items:center;width:44px;color:var(--muted);border-radius:12px}
+#reveal svg,.local svg{width:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+#reveal[aria-pressed=true]{color:#006364;background:#dcebe5}
+label[for=password]{margin-top:21px}
+#hint{margin-top:7px;min-height:21px;color:var(--muted);font-size:14px}
+#error:not(:empty){color:#85291a;font-size:15px;margin:10px 0}
+#submit{display:flex;align-items:center;justify-content:space-between;padding:0 21px;border-radius:30px;min-height:52px;margin-top:13px;background-color:var(--ink);color:white;font-weight:600}
+#submit span+span{font-size:21px}
+footer,.local{display:flex;align-items:center;gap:6px}
+footer{color:var(--muted);font-size:14px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:var(--ocean);font-weight:600}
+.local svg{width:16px}
+@media(min-width:761px) and (max-width:990px){
+ .access{grid-template-columns:1fr 1.18fr}
+ .identity{padding-inline:20px}
+ .identityIndex button{font-size:13px;padding-inline:9px}
+ .entry{padding-left:9%;padding-right:5%}
+}
+@media(max-width:760px){
+ .access{display:flex;flex-direction:column;padding:9px}
+ .identity{flex:none;min-height:clamp(136px,22svh,212px);padding:20px 5%;justify-content:space-between;gap:12px;border-radius:22px}
+ .signature{width:99px}
+ .identityCopy h2{max-width:7ch;font-size:clamp(29px,8vw,44px)}
+ .identityCopy em{display:block}
+ .engraving{position:absolute;inset:5% 0 6% 39%;margin:0;min-height:0}
+ .paper{width:74px;font-size:12px;right:8%;padding:8px;display:none}
+ #storyText,.identity .identityIndex[data-glass],.identity .identityIndex{display:none}
+ .entry{flex:1;padding:24px 5% 15px;gap:28px}
+ .entry h1{margin-top:24px;font-size:clamp(33px,9.8vw,46px)}
+ #intro{font-size:15px}
+ form{margin-top:22px}
+ footer{font-size:13px}
+ .entryBody,footer{max-width:420px}
+}
+@media(max-height:740px) and (max-width:760px){
+ .identity{min-height:88px;padding:13px 5%;gap:6px}
+ .identityCopy h2{max-width:none;font-size:22px}
+ .identityCopy em{display:inline}
+ .engraving{left:60%}
+ .entry{gap:15px;padding:16px 4% 10px}
+ .entry h1{margin:14px 0 9px}
+ form,label[for=password]{margin-top:13px}
+ input,#submit{min-height:45px;padding-block:8px}
+ #submit{margin-top:8px}
+ label{margin-bottom:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .paper{animation:place .68s cubic-bezier(.17,.83,.24,1) both}
+ #submit span+span{transition:transform .2s}
+ #submit:hover span+span{transform:translate(2px,-2px)}
+ @keyframes place{from{translate:12% 15%;opacity:0;rotate:-12deg}}
+}

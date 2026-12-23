@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sites Incríveis"
+  short_description: "Crie narrativas visuais guiadas pela rolagem"
+  default_prompt: "Use $sites-incriveis para transformar esta página numa experiência guiada pela rolagem."

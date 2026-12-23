@@ -1,0 +1,36 @@
+<template>
+<style>
+#root{width:1080px;height:1920px;position:absolute;overflow:hidden;inset:0;background:var(--blue,#0769ed)}
+#root .world{width:1080px;height:1920px;position:absolute;inset:0;object-fit:cover}
+#stamp{position:absolute;top:539px;left:282px;width:432px;height:432px;background:white;mask:url(assets/mobius-simbolo.svg) center/contain no-repeat;z-index:5}
+#tagline,#tug{opacity:0}
+#tagline{position:absolute;inset:0;background:var(--blue,#0769ed);display:grid;place-items:center;color:white;z-index:10;font:400 150px/1 'EB Garamond',serif;letter-spacing:-7px}
+#tagline div{grid-area:1/1;white-space:pre;display:flex}
+#tagline{padding:0 96px 438px 0}
+#tagline span{display:block}
+#once{flex-direction:column;line-height:.84;font-size:201px;text-align:center;letter-spacing:-9px}
+#tug{font-size:212px;letter-spacing:-10px}
+#deserto{object-position:24% center}
+#lago{object-position:94% center}
+</style>
+<div id="root" data-width="1080" data-height="1920" data-composition-id="mundos" data-layout-allow-overlap data-layout-allow-overflow>
+<video id="mar" class="clip world" data-start="0" data-duration="0.733" data-track-index="0" muted playsinline src="assets/mar.mp4" data-var-src="marVideo"></video>
+<video id="cidade" class="clip world" data-start="0.733" data-duration="0.367" data-track-index="0" muted playsinline src="assets/cidade.mp4" data-var-src="cidadeVideo"></video>
+<video id="mata" class="clip world" data-start="1.1" data-duration="0.333" data-track-index="0" muted playsinline src="assets/mata.mp4" data-var-src="mataVideo"></video>
+<video id="deserto" class="clip world" data-start="1.433" data-duration="0.367" data-track-index="0" muted playsinline src="assets/deserto.mp4" data-var-src="desertoVideo"></video>
+<video id="lago" class="clip world" data-start="1.8" data-duration="0.400" data-track-index="0" muted playsinline src="assets/lago.mp4" data-var-src="lagoVideo"></video>
+<div id="stamp"></div>
+<div id="tagline"><div id="once"><span>Uma</span><span>ideia</span></div><div id="tug">puxa</div><div id="lastIdea" aria-label="outra."><span>o</span><span>u</span><span>t</span><span>r</span><span>a</span><span>.</span></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set('#stamp',{backgroundColor:'#121421'},1.433).set('#stamp',{backgroundColor:'#fff'},1.8);
+tl.set('#tagline',{opacity:1},2.2)
+ .to('#once',{x:1550,duration:.20,ease:'power3.in'},2.68)
+ .set('#tug',{opacity:1},2.88)
+ .fromTo('#tug',{x:-810},{x:0,duration:.24,ease:'power4.out'},2.88)
+ .to('#tug',{opacity:0,duration:.04},3.48)
+ .fromTo('#lastIdea span',{x:i=>(i-3)*130,y:i=>Math.sin(i*1.8)*190,opacity:0},{opacity:1,x:0,y:0,stagger:.023,duration:.235,ease:'power3.out'},3.51)
+ .to('#lastIdea',{scale:1.43,duration:.35,ease:'power3.out'},3.88);
+window.__timelines['mundos']=tl;
+</script></template>

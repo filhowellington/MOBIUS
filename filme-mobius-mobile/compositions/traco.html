@@ -1,0 +1,89 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;width:1080px;height:1920px;background:#f6f2e9;color:#141417}
+#ocean,#question,#paper{position:absolute;inset:0;overflow:hidden}
+#ocean video{width:100%;height:100%;object-fit:cover;display:block}
+#question,#paper{display:flex;align-items:center;justify-content:center;white-space:pre;font:400 158px/1 'EB Garamond',serif;letter-spacing:-7px}
+#question{color:#fff;text-shadow:0 2px 14px #00132394}
+#paper{font-size:206px;letter-spacing:-9px}
+#question,#paper{height:820px;width:810px;left:135px;top:550px;overflow:visible;flex-direction:column;line-height:.86}
+#question div,#paper div{display:flex}
+#question .last{font-size:256px;letter-spacing:-13px}
+#paper div:first-child{font-size:153px}
+#flood{opacity:0}
+#question span,#paper span{display:block;white-space:pre}
+#letters,#solid{position:absolute;top:600px;left:180px;width:720px;height:720px;mask:url(assets/mobius-simbolo.svg) center/contain no-repeat}
+#letters{color:#173a84;font:700 18px/17px 'IBM Plex Mono',monospace;white-space:nowrap;letter-spacing:-.6px}
+#solid{background:#121421}
+#flood{position:absolute;inset:0;background:var(--blue,#0769ed)}
+</style>
+<div id="root" data-composition-id="traco" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+ <div id="ocean"><video id="surf" class="clip surf" data-start="0" data-duration="1.87" data-track-index="0" muted playsinline src="assets/surf.mp4" data-var-src="surfVideo"></video></div>
+ <div id="question"><div><span>Até</span><span> onde</span></div><div class="last"><span>vai</span></div></div>
+ <div id="paper"><div><span>u</span><span>m</span><span>a</span></div><div><span>i</span><span>d</span><span>e</span><span>i</span><span>a</span><span>?</span></div></div>
+ <div id="letters" data-layout-ignore aria-hidden="true"><div>uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma id</div>
+<div>ma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ide</div>
+<div>a ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma idei</div>
+<div> ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia</div>
+<div>ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia?</div>
+<div>deia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? </div>
+<div>eia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? u</div>
+<div>ia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? um</div>
+<div>a? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma</div>
+<div>? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma </div>
+<div> uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma i</div>
+<div>uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma id</div>
+<div>ma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ide</div>
+<div>a ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma idei</div>
+<div> ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia</div>
+<div>ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia?</div>
+<div>deia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? </div>
+<div>eia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? u</div>
+<div>ia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? um</div>
+<div>a? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma</div>
+<div>? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma </div>
+<div> uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma i</div>
+<div>uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma id</div>
+<div>ma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ide</div>
+<div>a ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma idei</div>
+<div> ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia</div>
+<div>ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia?</div>
+<div>deia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? </div>
+<div>eia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? u</div>
+<div>ia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? um</div>
+<div>a? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma</div>
+<div>? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma </div>
+<div> uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma i</div>
+<div>uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma id</div>
+<div>ma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ide</div>
+<div>a ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma idei</div>
+<div> ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia</div>
+<div>ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia?</div>
+<div>deia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? </div>
+<div>eia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? u</div>
+<div>ia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? um</div>
+<div>a? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma</div>
+<div>? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma </div>
+<div> uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma ideia? uma i</div></div>
+ <div id="flood"></div>
+ <div id="solid"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set('#ocean',{opacity:1},0)
+  .fromTo('#question span:not(:first-child),#question .last span',{opacity:0,y:18},{opacity:1,y:0,duration:.155,stagger:.16,ease:'power3.out'},.21)
+ .to('#question',{scale:1.09,duration:1.82,ease:'none'},0)
+ .set('#ocean,#question',{opacity:0},1.833)
+ .fromTo('#paper span',{opacity:0,y:i=>Math.sin(i*1.36)*115,x:i=>(i-4)*18,rotation:i=>Math.cos(i*2.1)*15},
+ {opacity:1,y:0,x:0,rotation:0,duration:.29,stagger:.009,ease:'power3.out'},1.833)
+ .to('#paper span',{y:i=>Math.cos(i*1.53)*210,scale:.22,x:i=>(4.5-i)*68,opacity:0,duration:.27,stagger:.009,ease:'power3.in'},2.585)
+ .fromTo('#letters div',{opacity:0,x:i=>i%2?-155:0},{opacity:1,x:-95,stagger:{amount:.28,from:'center'},duration:.15,ease:'power2.out'},2.91)
+ .fromTo('#letters',{scale:1.33},{scale:1,duration:.64,ease:'power3.out'},2.91)
+ .fromTo('#solid',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.37,ease:'power2.inOut'},3.47)
+ .set('#letters',{opacity:0},3.85)
+ 
+ .set('#flood',{opacity:1},3.867)
+ .set('#solid',{backgroundColor:'#ffffff'},3.867)
+ .to('#solid',{scale:420/720,duration:.455,ease:'power3.inOut'},3.867);
+window.__timelines['traco']=tl;
+</script></template>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  Modelo da skill Site de Produto. Copie a pasta modelo/ inteira pro projeto e troque:
+  - textos marcados com [TROQUE] (só dados reais da marca)
+  - imagens em img/ (as de exemplo são desenhos provisórios em SVG)
+  - cores: no :root do estilo.css e no data-cor / data-cor-luz de cada botão do trocador
+  - a palavra gigante do topo e a do rodapé
+
+  Antes de escrever código, preencha estas 4 linhas:
+  Ideia: [uma frase]
+  Pico (a transição de impacto): [de qual seção pra qual, e o que o produto faz no caminho]
+  Movimento-assinatura: [a interação que só este produto teria]
+  Teste sem ler: [o que a pessoa entende em cada cena com o texto tampado]
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[TROQUE] Marca Produto — site conceito</title>
+  <meta name="description" content="[TROQUE] Uma frase sobre o produto. Site conceito, não oficial.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- [TROQUE] as fontes pelas da identidade da marca (ou parecidas, do Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="preload" as="image" href="img/produto-1.svg">
+</head>
+<body>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo">[TROQUE] Marca</a>
+  <div class="menu-links">
+    <a href="#linha">A linha</a>
+    <a href="#monte">Monte o seu</a>
+    <a href="#destaque">Por dentro</a>
+  </div>
+  <a class="menu-selecao" href="#fecho">Sua seleção <b id="conta-selecao">0</b></a>
+  <!-- A chamada única do site. Sem loja oficial? Use "Onde encontrar" com o site oficial da marca. -->
+  <a class="botao botao-acento" href="https://exemplo.com.br/" target="_blank" rel="noopener">[TROQUE] Onde encontrar</a>
+</nav>
+
+<main>
+
+<!-- ============ CENA 1 — TOPO: palavra gigante, produto na frente, a variante muda o mundo inteiro ============ -->
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <div class="topo-brilho"></div>
+    <div class="palavra"><!-- [TROQUE] -->PRODUTO</div>
+
+    <!-- elementos flutuantes de cada variante: use os ingredientes / peças / matérias-primas REAIS dela -->
+    <div class="flutuantes ativo" data-v="1">
+      <div class="flut f1" style="--d:26"><img src="img/extra-1.svg" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-2.svg" alt=""></div>
+      <div class="flut f3" style="--d:38"><img src="img/extra-1.svg" alt=""></div>
+      <div class="flut f4" style="--d:10"><img src="img/extra-2.svg" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="2">
+      <div class="flut f1" style="--d:26"><img src="img/extra-3.svg" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-2.svg" alt=""></div>
+      <div class="flut f3" style="--d:38"><img src="img/extra-3.svg" alt=""></div>
+      <div class="flut f4" style="--d:10"><img src="img/extra-1.svg" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="3">
+      <div class="flut f1" style="--d:26"><img src="img/extra-4.svg" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-4.svg" alt=""></div>
+      <div class="flut f3" style="--d:38"><img src="img/extra-2.svg" alt=""></div>
+      <div class="flut f4" style="--d:10"><img src="img/extra-3.svg" alt=""></div>
+    </div>
+    <div class="faixa-curva"></div>
+  </div>
+
+  <!-- a vaga do produto fica FORA do .topo-fundo (que corta o que passa da borda): o produto viaja sem ser cortado -->
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.svg" alt="[TROQUE] Produto, variante 1">
+      <img class="produto" data-v="2" data-inteiro src="img/produto-2.svg" alt="[TROQUE] Produto, variante 2">
+      <img class="produto" data-v="3" data-inteiro src="img/produto-3.svg" alt="[TROQUE] Produto, variante 3">
+    </div>
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="rotulo">[TROQUE] Marca Produto <span>· tamanho real</span></h1>
+    <div class="variante-textos">
+      <div class="variante-texto ativo" data-v="1">
+        <p class="variante-nome">[TROQUE] Variante 1 <em>&amp; o que vem nela</em></p>
+        <p class="variante-desc">[TROQUE] Uma frase curta e verdadeira sobre esta variante.</p>
+      </div>
+      <div class="variante-texto" data-v="2">
+        <p class="variante-nome">[TROQUE] Variante 2 <em>&amp; o que vem nela</em></p>
+        <p class="variante-desc">[TROQUE] Uma frase curta e verdadeira sobre esta variante.</p>
+      </div>
+      <div class="variante-texto" data-v="3">
+        <p class="variante-nome">[TROQUE] Variante 3 <em>&amp; o que vem nela</em></p>
+        <p class="variante-desc">[TROQUE] Uma frase curta e verdadeira sobre esta variante.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao botao-acento" href="https://exemplo.com.br/" target="_blank" rel="noopener">[TROQUE] Onde encontrar</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">[TROQUE] Três variantes <br>pra começar</p>
+    <!-- cada botão diz a cor do "mundo" daquela variante -->
+    <div class="trocador" role="group" aria-label="Trocar a variante em destaque">
+      <button type="button" data-v="1" data-cor="#0B2E7A" data-cor-luz="#2458C4" aria-pressed="true"><img src="img/produto-1.svg" alt=""><span>[TROQUE] Variante 1</span></button>
+      <button type="button" data-v="2" data-cor="#B3152F" data-cor-luz="#E24A63" aria-pressed="false"><img src="img/produto-2.svg" alt=""><span>[TROQUE] Variante 2</span></button>
+      <button type="button" data-v="3" data-cor="#2F5E2A" data-cor-luz="#6F9F4A" aria-pressed="false"><img src="img/produto-3.svg" alt=""><span>[TROQUE] Variante 3</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CENA 2 — APRESENTAÇÃO: o produto viaja inclinado e pousa aqui ============ -->
+<section class="apresenta" id="apresenta">
+  <!-- data-parada: um ponto de pouso do produto que viaja. Mesma proporção da tela padrão (1000 x 1320). -->
+  <div class="parada" id="parada-1" data-parada>
+    <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.svg" alt="" loading="lazy">
+    <img class="produto" data-v="2" data-inteiro src="img/produto-2.svg" alt="" loading="lazy">
+    <img class="produto" data-v="3" data-inteiro src="img/produto-3.svg" alt="" loading="lazy">
+    <!-- o que mostra o benefício SEM texto: aqui, os elementos de verdade em volta do produto -->
+    <img class="em-volta e1" src="img/extra-1.svg" alt="" loading="lazy" data-revela="crescer">
+    <img class="em-volta e2" src="img/extra-2.svg" alt="" loading="lazy" data-revela="crescer" data-atraso="120">
+  </div>
+  <div class="apresenta-texto">
+    <h2 class="titulo" data-letras>[TROQUE] A frase que <em>define o produto.</em></h2>
+    <p class="mao" data-revela="surgir" data-atraso="250">[TROQUE] o detalhe que só ele tem</p>
+    <ul class="pontos">
+      <li data-revela="subir"><b>1</b><div><strong>[TROQUE] Benefício real</strong><span>Uma linha que prova.</span></div></li>
+      <li data-revela="subir" data-atraso="120"><b>2</b><div><strong>[TROQUE] Benefício real</strong><span>Uma linha que prova.</span></div></li>
+      <li data-revela="subir" data-atraso="240"><b>3</b><div><strong>[TROQUE] Benefício real</strong><span>Uma linha que prova.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CENA 3 — A LINHA: cartões coloridos com o produto saindo por cima ============ -->
+<section class="linha" id="linha">
+  <div class="linha-topo">
+    <h2 class="titulo tinta" data-letras>[TROQUE] Escolha o seu</h2>
+    <p class="mao mao-escura" data-revela="surgir" data-atraso="250">[TROQUE] tem um pra cada vontade</p>
+  </div>
+  <div class="cartoes">
+    <!-- duplique o <article> pra cada produto REAL da linha. --cor = cor da variante -->
+    <article class="cartao" style="--cor:#0B2E7A">
+      <div class="cartao-produto">
+        <img src="img/produto-1.svg" alt="[TROQUE] Produto, variante 1" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-1.svg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">[TROQUE] Linha</p>
+      <h3>[TROQUE] Variante 1</h3>
+      <p>[TROQUE] Uma frase.</p>
+      <button type="button" class="mais" data-item="[TROQUE] Variante 1" aria-pressed="false" aria-label="Pôr [TROQUE] Variante 1 na seleção"></button>
+    </article>
+    <article class="cartao" style="--cor:#B3152F">
+      <div class="cartao-produto">
+        <img src="img/produto-2.svg" alt="[TROQUE] Produto, variante 2" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-3.svg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">[TROQUE] Linha</p>
+      <h3>[TROQUE] Variante 2</h3>
+      <p>[TROQUE] Uma frase.</p>
+      <button type="button" class="mais" data-item="[TROQUE] Variante 2" aria-pressed="false" aria-label="Pôr [TROQUE] Variante 2 na seleção"></button>
+    </article>
+    <article class="cartao" style="--cor:#2F5E2A">
+      <div class="cartao-produto">
+        <img src="img/produto-3.svg" alt="[TROQUE] Produto, variante 3" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-4.svg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">[TROQUE] Linha</p>
+      <h3>[TROQUE] Variante 3</h3>
+      <p>[TROQUE] Uma frase.</p>
+      <button type="button" class="mais" data-item="[TROQUE] Variante 3" aria-pressed="false" aria-label="Pôr [TROQUE] Variante 3 na seleção"></button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CENA 4 — MONTE O SEU: toque no elemento e ele cai no produto ============ -->
+<!-- Serve pra comida/bebida (complementos), cosmético (combinação de passos), eletrônico (acessórios).
+     Se não fizer sentido pro produto, troque por outra interação que diga algo de venda. -->
+<section class="monte" id="monte">
+  <div class="monte-palavra" aria-hidden="true"><span><!-- [TROQUE] -->COMBINA</span></div>
+  <div class="monte-grade">
+    <div class="monte-produto">
+      <div class="monte-zona" id="monte-zona" aria-hidden="true"></div>
+      <!-- acompanha a variante escolhida no topo (data-v) -->
+      <img class="ativo" data-v="1" src="img/produto-1.svg" alt="[TROQUE] Produto, variante 1" data-inteiro loading="lazy">
+      <img data-v="2" src="img/produto-2.svg" alt="[TROQUE] Produto, variante 2" data-inteiro loading="lazy">
+      <img data-v="3" src="img/produto-3.svg" alt="[TROQUE] Produto, variante 3" data-inteiro loading="lazy">
+    </div>
+    <div class="monte-lado">
+      <h2 class="titulo tinta" data-letras>[TROQUE] Monte o seu</h2>
+      <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toque e veja cair</p>
+      <div class="opcoes" role="group" aria-label="Escolha o que pôr">
+        <button type="button" data-img="img/extra-1.svg" data-nome="[TROQUE] item 1"><img src="img/extra-1.svg" alt="" loading="lazy">[TROQUE] Item 1</button>
+        <button type="button" data-img="img/extra-2.svg" data-nome="[TROQUE] item 2"><img src="img/extra-2.svg" alt="" loading="lazy">[TROQUE] Item 2</button>
+        <button type="button" data-img="img/extra-3.svg" data-nome="[TROQUE] item 3"><img src="img/extra-3.svg" alt="" loading="lazy">[TROQUE] Item 3</button>
+        <button type="button" data-img="img/extra-4.svg" data-nome="[TROQUE] item 4"><img src="img/extra-4.svg" alt="" loading="lazy">[TROQUE] Item 4</button>
+      </div>
+      <p class="monte-resumo" aria-live="polite"><span>O seu:</span> <b id="monte-texto" data-base="[TROQUE] Variante 1">[TROQUE] Variante 1, puro</b></p>
+      <div class="monte-acoes">
+        <button type="button" class="botao botao-escuro" id="monte-guardar">Pôr na seleção</button>
+        <button type="button" class="botao botao-fio-escuro" id="monte-limpar">Começar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 5 — POR DENTRO: cena presa curta, a lista acende e o produto está em cena ============ -->
+<section class="destaque" id="destaque" data-presa data-telas="2.6" data-etapas="4">
+  <div class="palco">
+    <div class="destaque-miolo">
+      <div class="destaque-texto">
+        <p class="cartao-linha">[TROQUE] Linha ou atributo</p>
+        <h2 class="titulo">[TROQUE] O que tem <em>por dentro</em></h2>
+        <ul class="acende">
+          <li>[TROQUE] Fato real 1</li>
+          <li>[TROQUE] Fato real 2</li>
+          <li>[TROQUE] Fato real 3</li>
+          <li>[TROQUE] Fato real 4</li>
+        </ul>
+      </div>
+      <div class="destaque-produto">
+        <img src="img/produto-2.svg" alt="[TROQUE] Produto, variante 2" data-inteiro loading="lazy" data-gira>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 6 — FECHO: os produtos juntos e UMA chamada ============ -->
+<section class="fecho" id="fecho">
+  <p class="selo-fecho" data-revela="surgir">[TROQUE] Onde se compra</p>
+  <h2 class="titulo" data-letras>[TROQUE] Marca <em>na sua casa</em></h2>
+  <div class="fecho-produtos">
+    <img src="img/produto-2.svg" alt="[TROQUE] Variante 2" data-revela="subir" data-inteiro loading="lazy">
+    <img src="img/produto-1.svg" alt="[TROQUE] Variante 1" data-revela="subir" data-atraso="140" data-inteiro loading="lazy">
+    <img src="img/produto-3.svg" alt="[TROQUE] Variante 3" data-revela="subir" data-atraso="280" data-inteiro loading="lazy">
+  </div>
+  <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Sua seleção está vazia. Toque no + de um produto pra guardar.</p>
+  <div class="fecho-acoes">
+    <a class="botao botao-acento" href="https://exemplo.com.br/" target="_blank" rel="noopener">[TROQUE] Onde encontrar</a>
+    <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar minha seleção</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <p class="marca">[TROQUE] Marca</p>
+      <p>[TROQUE] A frase da marca.</p>
+    </div>
+    <div>
+      <h3>Produtos</h3>
+      <a href="#linha">[TROQUE] Variante 1</a><a href="#linha">[TROQUE] Variante 2</a><a href="#linha">[TROQUE] Variante 3</a>
+    </div>
+    <div>
+      <h3>Aviso</h3>
+      <!-- Obrigatório quando a marca não é de quem pediu o site -->
+      <p class="aviso">Site conceito feito para demonstração. Não é o site oficial da [TROQUE] Marca. Imagens geradas com IA.</p>
+    </div>
+  </div>
+  <div class="rodape-palavra" aria-hidden="true"><!-- [TROQUE] -->MARCA</div>
+</footer>
+
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

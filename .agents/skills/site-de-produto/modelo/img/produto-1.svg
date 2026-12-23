@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1320"><!-- desenho provisório: troque pelo produto recortado (img/produto-1.webp) -->
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e3"/></linearGradient></defs>
+<path d="M120 420 Q500 300 880 420 L835 1080 Q500 1160 165 1080 Z" fill="url(#g)"/>
+<path d="M140 640 Q500 560 860 640 L845 900 Q500 980 155 900 Z" fill="#0B2E7A"/>
+<ellipse cx="500" cy="420" rx="380" ry="86" fill="#f4f6f9" stroke="#c9d2de" stroke-width="10"/>
+<path d="M300 400 Q360 240 500 250 Q640 240 700 400 Q500 440 300 400 Z" fill="#f6e7c8"/>
+<text x="500" y="790" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="96" fill="#fff">PRODUTO 1</text>
+</svg>

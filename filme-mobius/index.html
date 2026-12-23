@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[{"id":"se","type":"string","label":"Pergunta","default":"E se"},{"id":"marTexto","type":"string","label":"Assunto","default":"o mar"},{"id":"blue","type":"color","label":"Azul MOBIUS","default":"#0769ed"},{"id":"prazo","type":"string","label":"Aviso de prazo","default":"Mobi · Amanhã"},{"id":"prazoTexto","type":"string","label":"Atividade","default":"Apresentar a proposta."},{"id":"meta","type":"string","label":"Aviso de meta","default":"Mobi · Meta atingida"},{"id":"metaTexto","type":"string","label":"Meta","default":"3 de 3 sessões de estudo."},{"id":"surfVideo","type":"string","label":"Onda de abertura","default":"assets/surf.mp4"},{"id":"breakersVideo","type":"string","label":"Mar e rochas","default":"assets/breakers.mp4"},{"id":"foamVideo","type":"string","label":"Gravar","default":"assets/foam.mp4"},{"id":"marVideo","type":"string","label":"Mar","default":"assets/mar.mp4"},{"id":"cidadeVideo","type":"string","label":"Cidade","default":"assets/cidade.mp4"},{"id":"mataVideo","type":"string","label":"Mata","default":"assets/mata.mp4"},{"id":"desertoVideo","type":"string","label":"Deserto","default":"assets/deserto.mp4"},{"id":"lagoVideo","type":"string","label":"Lago","default":"assets/lago.mp4"}]'>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>MOBIUS · Até onde vai uma ideia?</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--blue:#0769ed}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body,#root{width:1920px;height:1080px;overflow:hidden}
+#root{position:relative}
+.scene{position:absolute;inset:0}
+</style>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.6" data-width="1920" data-height="1080" data-fps="30">
+<div class="clip scene" id="traco" data-composition-id="traco" data-composition-src="compositions/traco.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="0" data-duration="4.333"></div>
+<div class="clip scene" id="onda" data-composition-id="onda" data-composition-src="compositions/onda.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="4.333" data-duration="4.033"></div>
+<div class="clip scene" id="rede" data-composition-id="rede" data-composition-src="compositions/rede.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="8.366" data-duration="4.367"></div>
+<div class="clip scene" id="verbos" data-composition-id="verbos" data-composition-src="compositions/verbos.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="12.733" data-duration="2.867"></div>
+<div class="clip scene" id="tarefas" data-composition-id="tarefas" data-composition-src="compositions/tarefas.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="15.6" data-duration="4.333"></div>
+<div class="clip scene" id="celular" data-composition-id="celular" data-composition-src="compositions/celular.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="19.933" data-duration="4.333"></div>
+<div class="clip scene" id="mundos" data-composition-id="mundos" data-composition-src="compositions/mundos.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="24.266" data-duration="4.334"></div>
+<div class="clip scene" id="assinatura" data-composition-id="assinatura" data-composition-src="compositions/assinatura.html" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-start="28.6" data-duration="3.000"></div>
+<audio class="clip" id="loser" src="assets/loser-refrao.wav" data-start="0" data-duration="31.6" data-track-index="2" data-volume="1"></audio>
+<audio class="clip" id="fx-1" src="assets/tick.wav" data-start="0.056" data-duration="0.0355" data-track-index="0" data-volume="0.2"></audio>
+<audio class="clip" id="fx-2" src="assets/tick.wav" data-start="0.239" data-duration="0.0355" data-track-index="0" data-volume="0.15"></audio>
+<audio class="clip" id="fx-3" src="assets/tick.wav" data-start="0.396" data-duration="0.0355" data-track-index="0" data-volume="0.16"></audio>
+<audio class="clip" id="fx-4" src="assets/swipe.wav" data-start="1.790" data-duration="0.1375" data-track-index="0" data-volume="0.31"></audio>
+<audio class="clip" id="fx-5" src="assets/click-soft.wav" data-start="2.915" data-duration="0.0518" data-track-index="0" data-volume="0.26"></audio>
+<audio class="clip" id="fx-6" src="assets/tick.wav" data-start="3.299" data-duration="0.0355" data-track-index="0" data-volume="0.16"></audio>
+<audio class="clip" id="fx-7" src="assets/click-hard.wav" data-start="3.863" data-duration="0.034" data-track-index="0" data-volume="0.24"></audio>
+<audio class="clip" id="fx-8" src="assets/swipe.wav" data-start="4.731" data-duration="0.1375" data-track-index="0" data-volume="0.19"></audio>
+<audio class="clip" id="fx-9" src="assets/tick.wav" data-start="5.475" data-duration="0.0355" data-track-index="0" data-volume="0.22"></audio>
+<audio class="clip" id="fx-10" src="assets/swipe.wav" data-start="6.176" data-duration="0.1375" data-track-index="0" data-volume="0.3"></audio>
+<audio class="clip" id="fx-11" src="assets/whoosh.wav" data-start="7.171" data-duration="0.4357" data-track-index="0" data-volume="0.23"></audio>
+<audio class="clip" id="fx-12" src="assets/pop.wav" data-start="8.358" data-duration="0.0668" data-track-index="0" data-volume="0.24"></audio>
+<audio class="clip" id="fx-13" src="assets/swipe.wav" data-start="9.756" data-duration="0.1375" data-track-index="0" data-volume="0.21"></audio>
+<audio class="clip" id="fx-14" src="assets/tap.wav" data-start="10.540" data-duration="0.0531" data-track-index="0" data-volume="0.41"></audio>
+<audio class="clip" id="fx-15" src="assets/whoosh.wav" data-start="12.231" data-duration="0.4357" data-track-index="0" data-volume="0.21"></audio>
+<audio class="clip" id="fx-16" src="assets/tick.wav" data-start="12.720" data-duration="0.0355" data-track-index="0" data-volume="0.22"></audio>
+<audio class="clip" id="fx-17" src="assets/click-hard.wav" data-start="13.796" data-duration="0.034" data-track-index="0" data-volume="0.24"></audio>
+<audio class="clip" id="fx-18" src="assets/swipe.wav" data-start="14.495" data-duration="0.1375" data-track-index="0" data-volume="0.25"></audio>
+<audio class="clip" id="fx-19" src="assets/click-soft.wav" data-start="15.585" data-duration="0.0518" data-track-index="0" data-volume="0.2"></audio>
+<audio class="clip" id="fx-20" src="assets/swipe.wav" data-start="16.275" data-duration="0.1375" data-track-index="0" data-volume="0.23"></audio>
+<audio class="clip" id="fx-21" src="assets/tap.wav" data-start="17.040" data-duration="0.0531" data-track-index="0" data-volume="0.32"></audio>
+<audio class="clip" id="fx-22" src="assets/click-soft.wav" data-start="17.775" data-duration="0.0518" data-track-index="0" data-volume="0.29"></audio>
+<audio class="clip" id="fx-23" src="assets/swipe.wav" data-start="18.085" data-duration="0.1375" data-track-index="0" data-volume="0.29"></audio>
+<audio class="clip" id="fx-24" src="assets/pop.wav" data-start="18.488" data-duration="0.0668" data-track-index="0" data-volume="0.35"></audio>
+<audio class="clip" id="fx-25" src="assets/swipe.wav" data-start="19.185" data-duration="0.1375" data-track-index="0" data-volume="0.24"></audio>
+<audio class="clip" id="fx-26" src="assets/whoosh.wav" data-start="20.211" data-duration="0.4357" data-track-index="0" data-volume="0.26"></audio>
+<audio class="clip" id="fx-27" src="assets/tap.wav" data-start="21.039" data-duration="0.0531" data-track-index="0" data-volume="0.41"></audio>
+<audio class="clip" id="fx-28" src="assets/swipe.wav" data-start="21.321" data-duration="0.1375" data-track-index="0" data-volume="0.2"></audio>
+<audio class="clip" id="fx-29" src="assets/pop.wav" data-start="22.118" data-duration="0.0668" data-track-index="0" data-volume="0.4"></audio>
+<audio class="clip" id="fx-30" src="assets/whoosh.wav" data-start="23.801" data-duration="0.4357" data-track-index="0" data-volume="0.3"></audio>
+<audio class="clip" id="fx-31" src="assets/click-hard.wav" data-start="24.287" data-duration="0.034" data-track-index="0" data-volume="0.26"></audio>
+<audio class="clip" id="fx-32" src="assets/tick.wav" data-start="25.005" data-duration="0.0355" data-track-index="0" data-volume="0.22"></audio>
+<audio class="clip" id="fx-33" src="assets/click-soft.wav" data-start="25.349" data-duration="0.0518" data-track-index="0" data-volume="0.21"></audio>
+<audio class="clip" id="fx-34" src="assets/tick.wav" data-start="25.710" data-duration="0.0355" data-track-index="0" data-volume="0.19"></audio>
+<audio class="clip" id="fx-35" src="assets/click-soft.wav" data-start="26.079" data-duration="0.0518" data-track-index="0" data-volume="0.17"></audio>
+<audio class="clip" id="fx-36" src="assets/tap.wav" data-start="26.460" data-duration="0.0531" data-track-index="0" data-volume="0.2"></audio>
+<audio class="clip" id="fx-37" src="assets/tick.wav" data-start="27.150" data-duration="0.0355" data-track-index="0" data-volume="0.18"></audio>
+<audio class="clip" id="fx-38" src="assets/swipe.wav" data-start="27.841" data-duration="0.1375" data-track-index="0" data-volume="0.27"></audio>
+<audio class="clip" id="fx-39" src="assets/click-hard.wav" data-start="28.612" data-duration="0.034" data-track-index="0" data-volume="0.24"></audio>
+<audio class="clip" id="fx-40" src="assets/swipe.wav" data-start="29.755" data-duration="0.1375" data-track-index="0" data-volume="0.21"></audio>
+<audio class="clip" id="fx-41" src="assets/tap.wav" data-start="30.035" data-duration="0.0531" data-track-index="0" data-volume="0.23"></audio>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines["main"]=gsap.timeline({paused:true});</script>
+</body></html>

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" fill="none" preserveAspectRatio="xMidYMid slice">
+  <title>Uma superfície contínua entre as anotações e o mapa</title>
+  <defs>
+    <linearGradient id="silk" x1=".1" y1=".1" x2=".85" y2=".9">
+      <stop stop-color="white" stop-opacity=".08"/><stop offset=".31" stop-color="#619e9d" stop-opacity=".32"/><stop offset=".52" stop-color="#e1f0e9" stop-opacity=".7"/><stop offset=".71" stop-color="#5caaa6" stop-opacity=".4"/><stop offset="1" stop-color="#125d66" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#195e63" stop-opacity=".26"/><stop offset=".26" stop-color="#fff" stop-opacity=".5"/><stop offset=".73" stop-color="#fff"/><stop offset="1" stop-color="#195e63" stop-opacity=".5"/>
+    </linearGradient>
+    <path id="line" d="M-80 602C427 1096 672 596 839 315S1230 -49 1510 230"/>
+    <g id="threads" stroke="url(#ink)" stroke-width=".9">
+      <use href="#line"/><use href="#line" transform="translate(3 6)"/><use href="#line" transform="translate(6 12)"/><use href="#line" transform="translate(9 18)"/>
+    </g>
+  </defs>
+  <path d="M-80 602C427 1096 672 596 839 315S1230 -49 1510 230V570C1325 128 1020 440 920 589S363 1090 -80 737Z" fill="url(#silk)"/>
+  <use href="#threads"/><use href="#threads" transform="translate(12 24)" opacity=".8"/><use href="#threads" transform="translate(24 48)" opacity=".6"/><use href="#threads" transform="translate(36 72)" opacity=".4"/><use href="#threads" transform="translate(48 96)" opacity=".2"/>
+  <path d="M402 -32C834 67 625 703 1110 703Q1362 703 1500 520V920H1217C469 820 814 23 155 -32" fill="url(#silk)" opacity=".64"/>
+  <path d="M402 -32C834 67 625 703 1110 703Q1362 703 1500 520" stroke="#fff" stroke-width="2" opacity=".72"/>
+  <g stroke="#276e73" stroke-opacity=".32" stroke-dasharray="3 5">
+    <path d="M515 -40C800 79 671 549 905 620S1335 680 1510 423M-80 546C427 1040 672 540 839 259S1230 -105 1510 174"/>
+  </g>
+  <g stroke="#397982" fill="#fff"><circle cx="905" cy="620" r="4"/><circle cx="839" cy="259" r="4"/><circle cx="1110" cy="703" r="4"/></g>
+</svg>

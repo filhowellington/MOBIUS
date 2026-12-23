@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="petroleo" color-interpolation-filters="sRGB">
+    <!-- Select the blue enamel while keeping the metal, paper and transparent background. -->
+    <feColorMatrix in="SourceGraphic" result="enamel" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      -4 0 4 0 0"/>
+    <feColorMatrix in="SourceGraphic" result="petrol" values="
+      .68 .32 0 0 0
+      .20 .30 .50 0 0
+      .10 .35 .55 0 0
+      0 0 0 1 0"/>
+    <feComposite in="petrol" in2="enamel" operator="in"/>
+    <feComposite in2="SourceGraphic" operator="over"/>
+  </filter>
+</svg>

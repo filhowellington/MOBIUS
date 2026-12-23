@@ -1,0 +1,4 @@
+interface:
+  display_name: "Site de Impacto"
+  short_description: "Redesenhe sites com uma ação clara na primeira tela"
+  default_prompt: "Use $site-de-impacto para redesenhar meu site em torno da ação principal, mantendo os dados reais."
