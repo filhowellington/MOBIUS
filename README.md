@@ -20,7 +20,9 @@ Em **Calendário**, clique no período para escolher mês e ano. Use as rodas de
 
 ## Personalizar o Mobi
 
-Na Central pessoal, toque no lápis ao lado de Mobi ou abra **Configurações → Personalizar Mobi**. Escolha gato, urso ou coelho, as cores da pelagem e do moletom, um acessório e a pose favorita. Salve para aplicar à conta local. A tela de login usa o visual padrão até a identificação da conta.
+Na Central pessoal, abra **Lojinha** ao lado do Mobi. Também é possível acessar a loja pela sacola nas Trilhas e em **Configurações → Loja do Mobi**. O robô do MOBIUS tem seis poses, acompanha o cursor e cobre os olhos durante a digitação da senha. Escolha a pose de estudo em **Modo de estudo → Personalizar**.
+
+Cada missão inédita rende 10 XP e duas gemas. Cada tarefa concluída rende 5 XP e uma gema, uma vez por tarefa. Experimente acessórios, roupas e animações antes de gastar as gemas. O XP não diminui. Trocar itens já adquiridos é grátis. Os ganhos e compras ficam na conta local, fora do arquivo de backup do espaço. Ao restaurar em outra conta, itens sem aquisição voltam ao padrão.
 
 Toque no personagem para ver suas reações. Ele acompanha o foco, a pausa, as respostas do assistente e a conclusão de missões. No mapa das trilhas, toque no Mobi para abrir a etapa atual. As animações respeitam a preferência do sistema por movimento reduzido.
 

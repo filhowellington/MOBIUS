@@ -14,6 +14,7 @@ import { uid, workspace } from './server/seed.mjs';
 import { extract } from './server/documents.mjs';
 import { answer, interpret, planChange, decide } from './server/assistant.mjs';
 import { backup, restore } from './server/archive.mjs';
+import {wallet,creditTasks,equip} from './server/rewards.mjs';
 import {progress,selectPractice,recognize} from './server/practice.mjs';
 
 const web = fileURLToPath(new URL('./web', import.meta.url));
@@ -106,6 +107,7 @@ function change(store, route, p, attachment, raw, replace, restoredFile, practic
   }
   revised(cur,p.rev);
   switch (route) {
+    case 'shop': return equip(store,cur,p);
     case 'save': {
       const previous = new Map(state.attachments.map(a=>[a.id,a]));
       requireValid(p.state?.attachments?.every(a=>isDeepStrictEqual(a, previous.get(a.id))), 'Use a importação para alterar fontes.');
@@ -116,7 +118,7 @@ function change(store, route, p, attachment, raw, replace, restoredFile, practic
     case 'reset':
       requireValid(typeof p.blank === 'boolean', 'Escolha um espaço em branco ou de exemplo.');
       store.db.exec('DELETE FROM proposals');
-      return store.save(cur.rev,workspace(p.blank));
+      return store.save(cur.rev,{...workspace(p.blank),...(state.mascot?{mascot:state.mascot}:{})});
     case 'import': {
       if (replace) {
         const index = state.attachments.findIndex(a=>a.id===replace);
@@ -180,6 +182,10 @@ export function createServer(primary, primaryProvider=createProvider()) {
       const {store,provider}=id && route!==null ? spaceFor(id) : {};
       // Emit the result only on a successful response. Transaction failures roll back XP.
       function practice(event,before,after){
+        if(event==='save'){
+          const tasks=creditTasks(store.db,before.records,after.records);
+          if(tasks)res.setHeader('X-Mobius-Tasks',String(tasks));
+        }
         const award=recognize(store.db,event,before,after);
         if(award){
           res.setHeader('X-Mobius-Practice',award.id);
@@ -190,9 +196,10 @@ export function createServer(primary, primaryProvider=createProvider()) {
         const page = path==='/' && !id ? publicPages[0] : publicPages.find(item=>path===item.path || path==='/'+item.file);
         if(page)return await publicPage(res,page);
         if(['/','/index.html','/studio.html'].includes(path) && !id)return send(res,200,await readFile(join(web,'login.html')),mime['.html']);
+        if(route==='shop')return send(res,200,wallet(store.db));
         if (route === 'tutorial') {
           const guide=store.db.prepare('SELECT chapter,status FROM tutorial_progress WHERE id=1').get() || {chapter:'inicio',status:'new'};
-          return send(res,200,{...guide,...progress(store.db)});
+          return send(res,200,{...guide,...progress(store.db),xp:wallet(store.db).xp});
         }
         if (route === 'state') return send(res,200,store.read());
         if (route === 'templates') return send(res,200,workspace().pages.slice(0,3));

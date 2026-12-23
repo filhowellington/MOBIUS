@@ -42,6 +42,7 @@ function rowsById(rows) {
   return byId;
 }
 
+import {initRewards,wearable} from './rewards.mjs';
 import {validMascot} from '../web/mascot-options.js';
 export function validate(state) {
   requireValid(isObject(state) && ['botanico', 'indigo', 'ambar'].includes(state.theme));
@@ -257,7 +258,9 @@ export class Store {
           "CREATE TABLE IF NOT EXISTS originals(id TEXT PRIMARY KEY, data BLOB);" +
           "CREATE TABLE IF NOT EXISTS proposals(id TEXT PRIMARY KEY, rev INTEGER, body TEXT, status TEXT);" +
           "CREATE VIRTUAL TABLE IF NOT EXISTS sources USING fts5(owner UNINDEXED, part UNINDEXED, title, loc, body, tokenize='unicode61 remove_diacritics 2')");
-        if (!this.db.prepare('SELECT 1 FROM workspace').get()) {
+        const exists=this.db.prepare('SELECT 1 FROM workspace').get();
+        initRewards(this.db,exists?this.read().state:{records:[]});
+        if (!exists) {
           const state = workspace(blank, today);
           validate(state);
           this.db.prepare('INSERT INTO workspace VALUES(1,?)').run(JSON.stringify(state));
@@ -299,6 +302,11 @@ export class Store {
     const old = this.read();
     if (old.rev !== rev) throw new Conflict('Outra janela alterou o espaço. Reabra a edição para continuar.');
     validate(state);
+    if(state.mascot?.animal==='robot'){
+      const allowed=wearable(this.db,state.mascot);
+      if(rebuild)state.mascot=allowed;
+      else requireValid(Object.keys(allowed).every(k=>allowed[k]===state.mascot[k]),'Adquira o item na lojinha do Mobi.');
+    }
     if (rebuild && updateDemo(state)) validate(state);
     const retained = new Set(state.attachments.map(a => a.id));
     const available = new Set(this.db.prepare('SELECT id FROM originals').all().map(r => r.id));

@@ -1,111 +1,118 @@
 // All articulated parts use the same 240-unit coordinate system.
 const mirror=svg=>`<g transform="translate(240 0) scale(-1 1)">${svg}</g>`;
 const pair=svg=>svg+mirror(svg);
-const ears={
-  cat:`<path fill="var(--fur)" d="M44 96Q38 21 56 21Q66 18 104 54Z"/>
-    <path fill="var(--light)" d="M44 75Q41 23 55 21Q63 19 77 32Q54 22 51 42Z"/>
-    <path fill="#ff9d99" d="M55 70Q51 28 62 36L86 55Z"/>`,
-  bear:`<circle cx="62" cy="61" r="31" fill="var(--fur)"/>
-    <circle cx="62" cy="61" r="19" fill="var(--shade)"/><circle cx="63" cy="65" r="15" fill="#ffa69c"/>`,
-  bunny:`<path fill="var(--fur)" d="M77 66C29 48 29 -1 57 4Q78 5 99 56Z"/>
-    <path fill="#ffb0af" d="M78 60C51 43 42 12 57 15Q68 15 87 54Z"/>`
+const path=(fill,d)=>`<path fill="${fill}" d="${d}"/>`;
+const oval=(fill,cx,cy,rx,ry=rx)=>`<ellipse fill="${fill}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+const line=(stroke,w,d)=>`<path fill="none" stroke="${stroke}" stroke-width="${w}" d="${d}"/>`;
+const star=(x,y,s,c='#ffcb19')=>`<g transform="translate(${x} ${y}) scale(${s})">${path(c,'M-3-12Q0-18 3-12L6-6 13-5Q19-4 14 1L9 6 10 13Q11 18 6 15L0 12 -7 15Q-12 17-10 11L-9 5-14 0Q-18-5-12-5L-6-6Z')}</g>`;
+
+const ink='#13274c',blue='#266bff',white='#fff',aqua='#73f4ff';
+const shell='url(#ceramic)',metal='url(#alloy)',visor='url(#screen)';
+function materials(gold){
+  const colors=gold?['#fff798','#ffca21','#e68804']:['#fff','#edf7ff','#adc2e8'];
+  return `<defs>
+    <linearGradient id="ceramic" x2=".22" y2="1">
+      <stop stop-color="${colors[0]}"/><stop offset=".66" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#7096db"/><stop offset="1" stop-color="#243c72"/></linearGradient>
+    <linearGradient id="screen" x2=".3" y2="1"><stop stop-color="#284b88"/><stop offset=".4" stop-color="#101f43"/><stop offset="1" stop-color="#07142d"/></linearGradient>
+    <linearGradient id="led" x2="0" y2="1"><stop stop-color="#e3feff"/><stop offset=".6" stop-color="#60efff"/><stop offset="1" stop-color="#1aa7ff"/></linearGradient>
+  </defs>`;
+}
+const iris=`<g class="eye" style="transform-origin:92px 92px">
+  <g class="pupil">
+   ${oval('#024696',92,92,15,20)+oval('url(#led)',92,91,13,18)}
+   ${oval('#0f2860',93,91,8,12)+oval(white,89,84,5)+oval(white,98,96,2.5)}
+  </g></g>`;
+const face=`
+  ${pair(oval(ink,50,90,13,22)+oval(blue,48,88,11,20)+line('#7fdfff',4,'M43 83v9'))}
+  ${path(metal,'M52 69Q54 41 93 40H147Q186 41 188 69L190 100Q188 134 145 138H95Q52 134 50 100Z')}
+  ${path(shell,'M50 78Q50 38 95 38H145Q190 38 190 78V96Q190 132 148 133H92Q50 132 50 96Z')}
+  ${path('#88a9dd','M59 89Q59 56 92 56H148Q181 56 181 89Q181 123 145 123H95Q59 123 59 89')}
+  ${path(visor,'M60 91Q60 59 92 59H148Q180 59 180 91Q180 122 145 122H95Q60 122 60 91')}
+  ${path('#ffffff15','M65 86Q68 63 95 63H141L121 77Q84 74 65 86')}
+  ${iris}<g transform="translate(56 0)">${iris}</g>${pair(line('#ff89b5',3,'M75 103l-2 4M81 105l-2 4'))}
+  <g class="smileEyes">${pair(line(aqua,7,'M81 93Q92 74 103 93'))}</g>
+  <g class="music" fill="#62efff"><path d="M199 61V34L222 28V54H217V35L204 39V61Z"/><ellipse cx="196" cy="61" rx="8" ry="6"/><ellipse cx="214" cy="54" rx="8" ry="6"/></g>
+  <g class="heartEyes">${pair(path('#ff4a80','M92 104C57 81 85 70 92 83C101 69 124 82 92 104'))}</g>
+  <g class="starEyes">${pair(star(92,91,1))}</g>
+  <g class="mouth">${path(aqua,'M109 101Q120 104 131 101C128 118 112 118 109 101')}</g>
+  <g class="quiet">${line(aqua,3,'M113 105Q120 110 127 105')}</g>
+  ${line('#7ab1fa',3,'M114 49H126')+line(white,3,'M83 46Q88 44 96 44')}
+`;
+const antenna=`<g class="antenna">${line(blue,5,'M120 41V24')+line(blue,6,'M120 21C98-7 90 48 120 21S148 49 120 21')+line(aqua,2,'M121 20Q131 10 136 15')}</g>`;
+const accessories={
+  plain:antenna,
+  specs:antenna+pair(`<circle cx="92" cy="91" r="23" fill="#b3efff16" stroke="#ffbd29" stroke-width="4"/>`+line('#ffbd29',4,'M69 90H53'))+line('#ffbd29',4,'M115 89h10'),
+  phones:line('#393954',11,'M38 110V92C38 3 202 3 202 92V110')+pair(oval('#37365c',41,110,16,27)+oval('#a580ff',38,110,11,24)+line('#d4c4ff',4,'M35 102v12')),
+  chef:path('#b6dbf2','M67 52C16 48 37-8 79 12Q113-12 145 11C195-5 224 53 175 52L174 66Q120 53 67 66Z')+path('#ebfaff','M68 47C24 40 43-2 81 16Q114-9 144 17C193-3 216 50 171 46L174 59Q120 46 68 59Z')+line('#badcf5',5,'M86 34l5 14M152 35l-6 13'),
+  leaf:`<g class="leaf">${line('#249835',6,'M121 59Q121 28 111 21')+path('#2fc862','M119 39Q75 41 77 9Q120 6 119 39')+path('#90ef52','M120 42Q120 11 158 15Q152 45 120 42')}</g>`,
+  cap:path('#c43256','M60 65C17 37 91 12 123 19Q170 19 180 41Q133 43 60 65')+line('#8c2145',10,'M63 64Q104 43 174 41M102 23l-5-10'),
+  crown:path('#ffac00','M73 58L61 13 96 33 120 4 144 33 179 13 167 58Q120 48 73 58')+line('#ffdc41',6,'M76 51Q120 42 164 51')+path('#f64261','M120 19l10 12-10 11-10-11Z')+pair(oval('#ffcf2a',63,14,7)),
+  grad:path('#2c315e','M66 32H174V56Q119 44 66 56Z')+path('#464a83','M28 27 120 3 212 27 120 48Z')+line('#ffca13',5,'M120 25L194 39V72')+oval('#ffad00',194,72,6,10),
+  hat:`<g transform="rotate(-11 120 50)">${oval('#272738',119,51,87,16)+path('#454453','M63 51Q64 4 87 10Q120 21 148 10Q172 4 176 51Z')+line('#9899af',10,'M68 44Q120 55 171 44')}</g>`
 };
-function tail(type){
-  const art=type==='cat'?`<path d="M147 191Q196 215 209 174Q214 149 197 150" stroke="var(--shade)" stroke-width="23" fill="none" stroke-linecap="round"/>
-    <path d="M208 159Q205 149 197 150" stroke="#fff5de" stroke-linecap="round" stroke-width="22"/>`:
-    `<circle cx="166" cy="184" r="17" fill="${type==='bear'?'var(--shade)':'#fff5de'}"/>`;
-  return `<g class="tail">${art}</g>`;
+const boots=pair(`<g class="foot">
+  ${line(ink,16,'M99 185V213')+line('#5075b1',18,'M99 198v4')}
+  ${path(ink,'M75 219Q75 201 108 208Q116 213 113 225Q112 230 83 229Q74 229 75 219')}
+  ${path(shell,'M75 219Q75 202 103 204Q115 204 113 219Q110 224 82 223Q74 223 75 219')}
+  ${line(blue,4,'M83 216h9')}
+</g>`);
+const emblem=`<image href="/brand/mobius-simbolo.svg" x="107" y="151" width="26" height="26"/>`;
+function dress(id){
+  const breast='M80 160Q80 139 102 137H138Q160 139 160 160L154 184Q151 196 135 196H105Q89 196 86 184Z';
+  const hood=id==='hoodie',hero=id==='hero',team=id==='team';
+  const fabric=hood?'var(--coat)':hero?'#287dff':shell;
+  return `${boots}
+    <rect fill="#2577fa" x="102" y="121" width="36" height="28" rx="6"/>
+    ${path(metal,'M80 161H160L155 188Q152 200 135 200H105Q88 200 85 188Z')}
+    ${path(fabric,breast)}
+    ${team?pair(line('#46bcff',11,'M99 145V188'))+line(ink,4,'M108 160l5-3v14M123 158q9-4 8 8t-10-2q0-5 2-6'):hero?star(120,165,1.2):emblem}
+    ${hood?line('var(--hem)',12,'M85 146Q120 159 155 146')+line('var(--trim)',4,'M99 151v13M141 151v13M103 189Q120 180 137 189'):line(ink,6,'M110 185H130')+line('#14cffa',3,'M111 185H124')}
+    ${hero?line('#ff455c',10,'M82 143Q120 153 158 143'):''}
+    ${id==='scarf'?path('#cc254d','M88 142L68 188 90 194 107 144')+line('#ffdc55',6,'M77 176l15 6')+line('#ff4962',14,'M84 141Q120 152 156 141'):''}
+  `;
 }
-const star=`<path d="M0 -12 Q2 -3 11 0Q2 2 0 12Q-2 2 -11 0Q-2 -3 0 -12" fill="#ffcf39"/>`;
-const extras={
-  plain:'',
-  specs:`<g fill="none" stroke="#251d45" stroke-width="5">
-    ${pair('<rect x="55" y="75" width="58" height="54" rx="22"/><path d="M40 91L56 89"/>')}
-    <path d="M112 98Q120 93 128 98"/></g>`,
-  phones:`<path d="M37 100C26 3 214 3 203 100" stroke="#1a274c" stroke-width="12" fill="none"/>
-    ${pair('<g transform="rotate(-5 40 101)"><rect x="24" y="77" width="27" height="52" rx="12" fill="#22243e"/><rect x="22" y="80" width="20" height="45" rx="10" fill="var(--coat)"/><rect x="25" y="86" width="6" height="23" rx="3" fill="var(--trim)"/></g>')}`,
-  leaf:`<g class="leaf"><path d="M119 51Q120 31 132 20" fill="none" stroke="#157b5d" stroke-width="7"/>
-    <path d="M122 36Q120 6 159 11Q155 42 122 36" fill="#4dcc67"/><path d="M121 36Q95 41 88 15Q121 12 121 36" fill="#9ae642"/></g>`,
-  cap:`<g transform="rotate(-11 119 45)"><rect x="113" y="7" width="12" height="22" rx="5" fill="var(--hem)"/>
-    <path d="M61 56Q63 13 129 15C190 16 195 49 165 53Z" fill="var(--coat)"/>
-    <path d="M74 49Q84 20 142 19Q107 19 95 46Z" fill="var(--trim)"/>
-    <path d="M70 52Q112 37 168 48L165 60Q120 50 71 64Z" fill="var(--hem)"/></g>`
-};
-function eye(x){
-  return `<g transform="translate(${x} 101)"><g class="eye">
-    <ellipse rx="23" ry="26" fill="white"/>
-    <g class="pupil">
-      <ellipse rx="15.5" ry="20" fill="#171936"/>
-      <path d="M-12 10Q0 17 12 10Q0 27 -12 10" fill="#514ca7"/>
-      <circle cx="5" cy="-8" r="6" fill="#fff"/><circle cx="-6" cy="2" r="2.7" fill="#fff"/>
-    </g>
-  </g><path class="heartEyes" d="M0 16C-36 -5 -12 -27 0 -11C12 -27 36 -5 0 16" fill="#fa406e"/>
-  <path class="smileEyes" d="M-13 4Q0 -14 13 4" fill="none" stroke="#171936" stroke-width="7" stroke-linecap="round"/></g>`;
+const joint=(x,y)=>oval(ink,x,y,11)+oval(blue,x,y,8)+oval('#84ceff',x,y,4);
+function limb(x,y,h,k){
+  const upper='M86 153L'+x+' '+y;
+  const lower='M'+x+' '+y+'L'+h+' '+k;
+  return line(ink,17,upper)+line(metal,12,upper)+line(ink,14,lower)+line(shell,13,lower)+joint(x,y)+joint(84,154);
 }
-const mitten=`<circle r="16" fill="var(--fur)"/><ellipse cx="-3" cy="-4" rx="10" ry="9" fill="var(--light)"/>`;
-function head({animal,extra}){
-  const ear=`<g class="ear">${ears[animal]}</g>`;
-  return `<g class="head">
-    ${pair(ear)}
-    <path fill="var(--shade)" d="M40 103C40 58 70 39 120 39S200 58 200 103Q204 163 120 162Q36 163 40 103"/>
-    <path fill="var(--fur)" d="M40 101C40 53 76 39 120 39S200 53 200 101C200 143 165 156 120 156S40 143 40 101"/>
-    ${animal==='cat'?pair('<path fill="var(--fur)" d="M47 93L30 107L44 110L33 121L56 130ZM72 57Q96 34 121 41L98 49Z"/><path d="M41 98L54 102L41 106ZM42 112L56 115L46 120Z" fill="var(--shade)"/>'):''}
-    <path d="M92 53Q103 32 127 28L122 39Q135 32 151 39L139 51Z" fill="var(--fur)"/>
-    <path d="M92 63Q100 53 107 62M134 62Q142 53 150 63" fill="none" stroke="var(--light)" stroke-width="7" stroke-linecap="round"/>
-    <path d="M55 111C55 74 81 60 104 74Q120 84 136 74C159 60 185 74 185 111C185 139 153 155 120 155C87 155 55 139 55 111" fill="#fff2d9"/>
-    ${pair('<ellipse cx="68" cy="122" rx="12" ry="6.8" fill="#ff9894"/><path d="M62 121l3 -3m3 5 4 -4" stroke="#ffcfbc" stroke-linecap="round" stroke-width="2"/>')}
-    ${eye(85)}${eye(155)}
-    <path d="M110 115Q109 110 120 110T130 115Q130 120 120 124Q110 120 110 115" fill="#261f3b"/>
-    <g class="mouth"><path d="M105 126Q120 132 135 126C134 150 106 150 105 126" fill="#502041"/>
-    <path d="M110 140Q119 130 130 140Q120 149 110 140" fill="#ff747d"/></g>
-    <path class="quiet" d="M107 130Q113 136 120 129Q127 136 133 130" fill="none" stroke="#502041" stroke-width="3.5" stroke-linecap="round"/>
-    ${extras[extra]}
-    <g class="hideEyes">${pair(`<path d="M84 164Q50 155 77 116" stroke="var(--hem)" stroke-width="25" stroke-linecap="round" fill="none"/>
-      <path d="M83 160Q55 151 77 116" stroke="var(--coat)" stroke-width="22" stroke-linecap="round" fill="none"/>
-      <g transform="translate(84 101) rotate(12)"><ellipse rx="26" ry="29" fill="var(--fur)"/><path d="M-13 -12v12m11 -16v12m11 -11v12" stroke="var(--light)" stroke-width="5" stroke-linecap="round"/></g>`)}</g>
-  </g>`;
-}
-const hand=`<g transform="translate(38 123)">
- <path d="M-13 16C-37 1 -14 -27 -8 -13Q-4 -29 4 -16Q17 -25 16 -4Q29 -13 24 1Q10 26 -13 16" fill="var(--fur)"/>
- <ellipse cy="4" rx="9" ry="7" fill="#ffb1a3"/>
- <circle cx="-12" cy="-4" r="3" fill="#ffb1a3"/><circle cx="-3" cy="-9" r="3.4" fill="#ffb1a3"/><circle cx="7" cy="-7" r="3.3" fill="#ffb1a3"/></g>`;
-function arm(raised){
-  return raised?`<g class="arm wave"><path d="M86 165Q56 173 40 132" fill="none" stroke="var(--coat)" stroke-linecap="round" stroke-width="24"/>${hand}</g>`:
-    `<g class="arm"><path d="M87 164Q61 171 65 187" fill="none" stroke="var(--hem)" stroke-width="24" stroke-linecap="round"/><g transform="translate(67 186)">${mitten}</g></g>`;
-}
-const book=`<g class="book">
-  <path d="M70 162Q92 154 120 166Q146 154 170 162L162 199H79Z" fill="#fff"/>
-  <path d="M65 164Q91 161 120 172Q149 161 175 164L170 204Q144 201 120 211Q97 201 70 204Z" fill="#155691"/>
-  <path d="M65 164Q91 161 120 172L120 211Q97 201 70 204Z" fill="#239ec2"/>
-  <path d="M144 164v20l7 -6 6 4v-19" fill="#ff785f"/>
-  ${pair(`<g transform="translate(71 188)">${mitten}</g>`)}</g>`;
-function props(pose){
-  if(pose===2)return book;
-  if(pose===3)return `<g class="pencil" transform="rotate(-26 103 158)">
-   <path d="M95 127H110V189H95Z" fill="#ff6f56"/><path d="M95 128L102 111L110 128Z" fill="#ffce74"/>
-   <path d="M99 119L102 111L106 119Z" fill="#282546"/><g transform="translate(97 172)">${mitten}</g></g>
-   <g class="thinking" fill="var(--light)"><circle cx="174" cy="36" r="4"/><circle cx="190" cy="28" r="6"/><circle cx="210" cy="18" r="8"/></g>`;
-  if(pose===4)return `<path class="listen" d="M208 72q12 12 0 24m11 -33q20 21 0 42" fill="none" stroke="var(--coat)" stroke-width="6" stroke-linecap="round"/>`;
-  if(pose===1)return `<g class="point"><path d="M156 164L189 153" stroke="var(--coat)" stroke-width="24" stroke-linecap="round"/>
-    <path d="M181 149Q178 127 191 142L214 132Q229 127 222 142L205 151Q213 172 188 170Q176 168 181 149" fill="var(--fur)"/></g>`;
-  return '';
+const glove=oval(ink,0,1,15)+oval(shell,0,-1,14)+oval(blue,0,-1,7)+oval(aqua,0,-1,4);
+const hand=(x,y,angle=0,open=false)=>`<g transform="translate(${x} ${y}) rotate(${angle})">
+  ${open?line(ink,10,'M-8-7l-4-11M0-9V-22M8-7l5-12M9 0l10-4')+line(shell,8,'M-8-7l-4-11M0-9V-22M8-7l5-12M9 0l10-4'):''}
+  ${glove}</g>`;
+const waving=limb(49,168,32,135)+`<g class="wave">${hand(32,132,-14,true)}</g>`;
+const down=limb(64,168,69,188)+hand(69,188);
+const rest=`<g class="arm">${down}</g>`;
+const high=limb(47,151,26,110)+hand(26,108,-5,true);
+const cover=limb(59,140,92,94)+hand(92,94,22,true);
+function gesture(pose){
+  switch(pose){
+    case 1:return rest+mirror(`<g class="point">${limb(53,165,31,143)+line(white,9,'M28 142L9 128')+hand(31,143)}</g>`);
+    case 2:return `${pair(limb(64,174,73,188))}<g class="book">${pair(path('#7538c7','M120 162Q94 147 63 151V191Q84 190 120 205Z')+path('#ac72ff','M118 167Q88 154 63 157V191Q84 190 118 205Z')+line(white,5,'M68 151Q91 150 118 160')+hand(66,181))}</g>`;
+    case 3:return `${mirror(rest)}${limb(65,181,109,134)+hand(109,134)}<g class="thinking">${[0,1,2].map(i=>`<circle cx="${188+i*16}" cy="${37-i*9}" r="${5+i}" fill="#39adff"/>`).join('')}</g>`;
+    case 4:return `${rest+mirror(limb(67,164,39,107)+hand(39,106,19))}<g class="listen">${line('#2dc1ff',6,'M212 88q12 14 0 29M222 75q23 25 0 52')}</g>`;
+    case 5:return pair(`<g class="arm">${high}</g>`);
+    default:return `<g class="arm">${waving}</g>${mirror(rest)}`;
+  }
 }
 export function draw(config,pose){
-  const shoes=pair(`<g class="foot"><rect x="86" y="185" width="25" height="36" rx="12" fill="var(--shade)"/><path d="M110 210Q86 201 75 214Q66 230 108 224Q115 221 110 210" fill="#fff4df"/><path d="M75 222H108" stroke="var(--trim)" stroke-width="5" stroke-linecap="round"/></g>`);
-  return `<svg viewBox="0 0 240 240" aria-hidden="true">
-    <ellipse class="shadow" cx="120" cy="223" rx="66" ry="9" fill="#121339" opacity=".22"/>
-    <g class="jump"><g class="breath">
-      ${tail(config.animal)}${shoes}
-      <path d="M64 145Q120 117 176 145Q170 165 161 195Q160 210 120 210Q80 210 79 195Q70 165 64 145" fill="var(--hem)"/>
-      <path d="M83 152Q120 169 157 152L163 191Q159 204 120 204T77 191Z" fill="var(--coat)"/>
-      <path d="M93 157L91 173M147 157L149 173" stroke="#fff5de" stroke-width="5" stroke-linecap="round"/>
-      <image href="/brand/mobius-simbolo.svg" x="105" y="167" width="30" height="30" opacity=".8"/>
-      ${head(config)}
-      ${pose===3?'':arm(pose===0||pose===5)}
-      ${pose===1?'':mirror(arm(pose===4||pose===5))}
-      ${props(pose)}
-    </g></g>
-    <g class="burst"><g transform="translate(24 54)">${star}</g><g transform="translate(216 49) scale(.8)">${star}</g>
-    <g transform="translate(205 192) scale(.64)">${star}</g><path d="M116 30C87 14 112 -1 116 13C125 -3 143 15 116 30" fill="#ff628f"/></g>
+  const hat=pose===4&&config.extra==='plain'?accessories.phones:accessories[config.extra];
+  return `<svg viewBox="0 0 240 240" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+   ${materials(config.outfit==='gold')}
+   <g class="jump"><g class="breath">
+    ${config.outfit==='hero'?path('#ee3053','M80 143H160L196 211Q120 194 44 211Z'):''}
+    <g class="jet">${pair(path(aqua,'M82 228Q92 251 104 228Z'))}</g>
+    ${dress(config.outfit)}
+    <g class="head">${face}${hat}</g>
+    <g class="gesture">${gesture(pose)}</g>
+    <g class="flying">${pair(`<g class="flap">${high}</g>`)}</g>
+    <g class="hug">${pair(limb(61,165,76,124)+hand(76,124))}</g>
+    <g class="hideEyes">${pair(cover)}</g>
+   </g></g>
+   <g class="burst">${star(23,53,.8)+star(211,36,1)+star(217,175,.6)}</g>
+   <g class="confetti">${Array.from({length:16},(_,i)=>`<g transform="translate(${i%2?200+i*2:40-i*2} ${26+(i*31)%170})"><g class="flake" style="animation-delay:${i*.025}s">${path(['#fc4f7d','#20bbff','#ffcc00','#b873ff'][i%4],'M-4-6h8v12h-8Z')}</g></g>`).join('')}</g>
   </svg>`;
 }

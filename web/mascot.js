@@ -1,21 +1,19 @@
 import {draw} from './mascot-art.js';
-import {colors,defaults,poses,types,validMascot} from './mascot-options.js';
+import {colors,defaults,poses,normalize,validMascot} from './mascot-options.js';
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const style=new CSSStyleSheet();
 style.replaceSync(`
   :host{display:block;position:relative;aspect-ratio:1;flex:none;user-select:none}
   svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
-  .tail{transform-origin:153px 183px;animation:tail 3s ease-in-out infinite}
   .head{transform-origin:120px 145px;animation:nod 5s ease-in-out infinite}
-  .ear{transform-origin:75px 56px;animation:twitch 5.5s ease-in-out infinite}
   .breath{transform-origin:120px 222px;animation:breathe 3.6s ease-in-out infinite}
   .eye{animation:blink 4.7s ease-in-out infinite}
   .pupil{translate:var(--look-x,0px) var(--look-y,0px);transition:translate .16s ease-out}
-  .arm{transform-origin:84px 163px}
-  .wave{animation:wave 3.4s ease-in-out infinite}
+  .arm{transform-origin:58px 147px}
+  .wave{transform-origin:32px 132px;animation:wave 3.4s ease-in-out infinite}
   .foot{transform-origin:100px 197px}
-  .point{transform-origin:155px 165px;animation:point 1.8s ease-in-out infinite}
+  .point{transform-origin:84px 154px;animation:point 1.8s ease-in-out infinite}
   .book{transform-origin:120px 177px;animation:read 3s ease-in-out infinite}
   .thinking circle{animation:dots 1.2s ease-in-out infinite}
   .thinking circle:nth-child(2){animation-delay:.16s}
@@ -34,7 +32,7 @@ style.replaceSync(`
   :host([pose="5"]) .eye,:host([react]) .eye,:host([react]) .quiet{display:none}
   :host([pose="5"]) .smileEyes,:host([react]) .smileEyes,:host([react]) .mouth{display:block}
   :host([react]) .wave{animation:wave .75s ease both}
-  :host([react]) .foot{rotate:24deg}
+  :host([react]) .foot{rotate:11deg}
   :host([react="heart"]) .smileEyes{display:none}
   :host([react="heart"]) .heartEyes{display:block;animation:beat .42s ease-in-out 2}
   :host([react="dance"]) .jump{animation:dance .86s ease-in-out both}
@@ -43,17 +41,37 @@ style.replaceSync(`
   :host([privacy]) .hideEyes{display:block;animation:cover .23s ease-out both}
   :host([privacy]) .arm{display:none}
   :host([privacy]) .head{rotate:0deg;animation:none}
+  .music,.jet,.starEyes,.confetti,.flying,.hug{display:none}
+  :host([react=stars]) .smileEyes,:host([react=heart]) .gesture,:host([react=fly]) .gesture,
+  :host([react=party]) .gesture,:host([privacy]) :is(.gesture,.flying,.hug){display:none!important}
+  :host([react=stars]) .starEyes{display:block;animation:beat .5s ease-in-out 2}
+  :host([react=heart]) .hug,:host([react=party]) .confetti,:host([react=fly]) .flying,:host([react=party]) .flying{display:block}
+  :host([react=fly]) .jump{animation:fly 1.2s ease-in-out both}
+  .flap{transform-origin:84px 154px;animation:flap .35s ease-in-out 3}
+  :host([react=dance]) .music{display:block;animation:dots .43s ease-in-out 3}
+  :host([react=dance]) .smileEyes{display:none}
+  :host([react=dance]) .eye{display:block}
+  :host([react=dance]) .burst{display:none}
+  :host([react=fly]) .jet{display:block;transform-origin:120px 228px;animation:thrust 160ms ease-in-out 7}
+  .antenna{transform-origin:120px 40px;animation:tail 2.8s ease-in-out infinite}
+  @keyframes thrust{50%{scale:1 .4}}
+  .flake{animation:rain .96s ease-out both}
+  .heartEyes,.starEyes{transform-origin:120px 96px}
+  :host([still][react=dance]) .jump{transform-origin:120px 200px;transform:rotate(-11deg)}
+  :host([still]) *{animation:none!important;transition:none!important}
+  @keyframes flap{50%{rotate:-18deg}}
+  @keyframes fly{30%,70%{translate:0 -20px;rotate:9deg}50%{translate:0 -13px;rotate:-8deg}}
+  @keyframes rain{0%{translate:0 -30px;opacity:0}20%,72%{opacity:1}100%{translate:0 44px;rotate:240deg;opacity:0}}
   :host(:not([awake])) *{animation-play-state:paused!important}
   @keyframes cover{from{translate:0 46px;opacity:0}}
   @keyframes beat{50%{transform:scale(1.23)}}
   @keyframes dance{24%,76%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-7px)}}
-  @keyframes swing{50%{rotate:35deg}}
+  @keyframes swing{50%{rotate:12deg}}
   @keyframes tail{50%{transform:rotate(12deg)}}
   @keyframes breathe{50%{transform:scale(1.01,.982)}}
   @keyframes blink{0%,47%,51%,85%,89%,100%{scale:1 1}49%,87%{scale:1 .06}}
   @keyframes nod{0%,65%,100%{transform:rotate(0)}25%,42%{transform:rotate(4deg)}}
   @keyframes study{50%{transform:translateY(6px) rotate(-3deg)}}
-  @keyframes twitch{0%,24%,32%,42%,100%{rotate:0deg}28%,38%{rotate:-11deg}}
   @keyframes wave{0%,40%,100%{rotate:0deg}10%,30%{rotate:15deg}20%{rotate:-10deg}}
   @keyframes point{50%{translate:6px 0;rotate:6deg}}
   @keyframes read{50%{translate:0 -4px;rotate:3deg}}
@@ -66,7 +84,7 @@ style.replaceSync(`
 
 let profile=defaults;
 export function setMascot(value){
-  const next=validMascot(value)?value:defaults;
+  const next=normalize(value);
   if(Object.keys(defaults).every(k=>next[k]===profile[k]))return;
   profile=next;
   for(const m of document.querySelectorAll('mobi-pal:not([preview])'))m.paint();
@@ -105,6 +123,7 @@ class MobiPal extends HTMLElement {
   }
   connectedCallback(){
     this.paint();
+    if(this.hasAttribute('still'))return;
     visible.observe(this);
     if(!this.closest('label,button,a,[aria-hidden=true]')){
       this.setAttribute('role','button');
@@ -114,6 +133,7 @@ class MobiPal extends HTMLElement {
       };
     }
     this.onclick=()=>this.react();
+    if(this.getAttribute('pose')==='5'&&this.emote!=='joy'&&!this.closest('label'))this.react();
   }
   disconnectedCallback(){
     watching.delete(this);
@@ -122,21 +142,21 @@ class MobiPal extends HTMLElement {
   }
   paint(config=profile,pose=Number(this.getAttribute('pose'))||0){
     if(!validMascot(config)||!Number.isInteger(pose)||!poses[pose])return;
-    const [,fur,shade,light]=colors[config.fur], [,coat,hem,trim]=colors[config.hood];
+    const [,coat,hem,trim]=colors[config.hood];
+    this.emote=config.emote;
     this.setAttribute('pose',pose);
-    this.setAttribute('aria-label',`Mobi · ${types[config.animal]} · ${poses[pose]}`);
+    this.setAttribute('aria-label',`Mobi · Robô · ${poses[pose]}`);
     this.shadowRoot.innerHTML=draw(config,pose);
-    for(const [k,v] of Object.entries({fur,shade,light,coat,hem,trim}))this.style.setProperty('--'+k,v);
+    for(const [k,v] of Object.entries({coat,hem,trim}))this.style.setProperty('--'+k,v);
   }
   react(){
     if(this.hasAttribute('privacy'))return;
     clearTimeout(this.timer);
-    this.reaction=((this.reaction??-1)+1)%3;
-    this.setAttribute('react',['joy','heart','dance'][this.reaction]);
-    for(const el of this.shadowRoot.querySelectorAll('.jump,.burst')){
+    this.setAttribute('react',this.emote);
+    for(const el of this.shadowRoot.querySelectorAll('.jump,.burst,.flake,.flap,.heartEyes,.starEyes')){
       for(const a of el.getAnimations())a.currentTime=0;
     }
-    this.timer=setTimeout(()=>this.removeAttribute('react'),1050);
+    this.timer=setTimeout(()=>this.removeAttribute('react'),1300);
   }
 }
 customElements.define('mobi-pal',MobiPal);

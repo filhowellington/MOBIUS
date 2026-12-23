@@ -38,7 +38,7 @@ function treasure(unlocked){
 }
 export const complete=(trail,done)=>trail.steps.every(id=>done.has(id));
 export const count=(trail,done)=>trail.steps.filter(id=>done.has(id)).length;
-export function mapView(trail,done,guideLabel,active){
+export function mapView(trail,done,guideLabel,active,xp=done.size*xpPerMission){
   const n=count(trail,done), size=trail.steps.length, won=n===size;
   const badges=trails.filter(t=>complete(t,done)).length;
   const positions=size===3?[41,54,49,35]:[41,54,49,35,44];
@@ -55,7 +55,8 @@ export function mapView(trail,done,guideLabel,active){
   return `<div class="journey">
     <header class="pathHead">
       <h2 id="guideTitle" tabindex="-1">Trilhas do Mobi</h2>
-      <div class="pathStats"><span title="Pontos de experiência">${icon('star')}${done.size*xpPerMission} XP</span><span aria-label="${badges} de ${trails.length} medalhas" title="Medalhas">${icon('trophy')}${badges}/${trails.length}</span></div>
+      <div class="pathStats"><span title="Pontos de experiência">${icon('star')}${xp} XP</span><span aria-label="${badges} de ${trails.length} medalhas" title="Medalhas">${icon('trophy')}${badges}/${trails.length}</span></div>
+      <button data-shop aria-label="Loja do Mobi" title="Loja do Mobi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 1 1 8 0v4"/></svg></button>
       <button class="pathClose" data-guide-later title="Deixar para depois" aria-label="Deixar para depois">${icon('close')}</button>
     </header>
     <aside class="pathMenu">

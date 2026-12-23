@@ -11,6 +11,8 @@ export async function workspaceFetch(url,options={}){
     if(workspace && workspace!==id){location.reload();throw Error('A conta ativa mudou.');}
     workspace=id;
     const chapter=response.headers.get('X-Mobius-Practice');
+    const tasks=Number(response.headers.get('X-Mobius-Tasks'));
+    if(tasks)window.dispatchEvent(new CustomEvent('mobius-tasks',{detail:{tasks,chapter}}));
     if(chapter)window.dispatchEvent(new CustomEvent('mobius-practice',{detail:{
       chapter,earned:response.headers.get('X-Mobius-XP')==='1'
     }}));

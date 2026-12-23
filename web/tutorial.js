@@ -1,3 +1,4 @@
+import {xpPerTask,xpPerGem} from './mascot-options.js';
 import { mascot } from './mascot.js';
 import { chapters } from './tutorial-chapters.js';
 import { workspaceFetch } from './session.js';
@@ -14,7 +15,7 @@ let pending = Promise.resolve();
 let busyOpening = false;
 let generation = 0;
 let trail=trails[0], done=new Set(), mission, guideStatus='new', hasTrail=false;
-let active=null;
+let active=null,totalXP=0;
 const coach=document.createElement('aside');
 coach.id='practiceMobi';
 coach.setAttribute('aria-label','Missão com o Mobi');
@@ -30,7 +31,7 @@ export function mountInvite(container) {
 function showInvite(status) {
   if (!invite) return;
   const expanded = !hasTrail && status === 'new';
-  const label = done.size ? 'Trilhas · '+done.size*xpPerMission+' XP' : hasTrail?'Retomar trilha':'Trilhas do Mobi';
+  const label = totalXP ? 'Trilhas · '+totalXP+' XP' : hasTrail?'Retomar trilha':'Trilhas do Mobi';
   invite.hidden = false;
   invite.dataset.compact = String(!expanded);
   invite.innerHTML = `<button type="button" class="mobiTutorial" data-tutorial-open>${label} ↗</button>${expanded ? '<button type="button" data-guide-later>Deixar para depois</button>' : ''}`;
@@ -43,6 +44,7 @@ async function readProgress() {
   index = Math.max(0, chapters.findIndex(chapter => chapter.id === progress.chapter));
   guideStatus=progress.status;
   done=new Set((progress.completed||[]).filter(id=>Object.hasOwn(missions,id)));
+  totalXP=progress.xp??done.size*xpPerMission;
   active=progress.active;
   hasTrail=!!progress.trail;
   const context=invite?progress.chapter:new URLSearchParams(location.search).get('space')==='brain'?'rede':'estudio';
@@ -133,7 +135,7 @@ function notify(message){
 function showMap(focusTab=false){
   dialog.dataset.screen='map';
   dialog.dataset.trail=trail.id;
-  dialog.innerHTML=mapView(trail,done,guideStatus==='active'||(guideStatus==='later'&&index>0)?'Retomar guia':'Guia completo',active);
+  dialog.innerHTML=mapView(trail,done,guideStatus==='active'||(guideStatus==='later'&&index>0)?'Retomar guia':'Guia completo',active,totalXP);
   if(!dialog.open)dialog.showModal();
   if(focusTab)dialog.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   else focusTitle();
@@ -228,7 +230,7 @@ function drawCoach(result){
   const medal=complete(t,done);
   const next=active&&missions[active];
   const here=next&&!destination(active);
-  const title=result?(result.earned?'+'+xpPerMission+' XP · ':'')+(medal?'Medalha '+t.medal:'Missão concluída'):goal.title;
+  const title=result?(result.earned?'+'+xpPerMission+' XP · +'+xpPerMission/xpPerGem+' gemas · ':'')+(medal?'Medalha '+t.medal:'Missão concluída'):goal.title;
   const body=result?(next?'A seguir, '+next.title.toLocaleLowerCase('pt-BR')+'.':'Você completou a trilha '+t.title+'.'):goal.steps.join(' ');
   coach.hidden=false;
   coach.dataset.mission=result?'':id;
@@ -275,6 +277,21 @@ async function refreshCoach(result){
   }
   drawCoach(result);
 }
+let dismissReward;
+window.addEventListener('mobius-tasks',({detail:{tasks,chapter}})=>{
+  if(!chapter){
+    sync.postMessage('refresh');
+    refreshCoach().catch(()=>{});
+  }
+  document.getElementById('taskAward')?.remove();
+  clearTimeout(dismissReward);
+  const notice=document.createElement('div');
+  notice.id='taskAward';
+  notice.setAttribute('role','status');
+  notice.innerHTML='<span aria-hidden="true">'+mascot(5)+'</span><b>+'+tasks*xpPerTask+' XP · +'+tasks*xpPerTask/xpPerGem+(tasks===1?' gema':' gemas')+'</b>';
+  document.body.append(notice);
+  dismissReward=setTimeout(()=>notice.remove(),3400);
+});
 window.addEventListener('mobius-practice',e=>{
   sync.postMessage('refresh');
   refreshCoach(e.detail).catch(()=>{});
@@ -334,6 +351,12 @@ document.addEventListener('click', event => {
 dialog.addEventListener('click', event => {
   const button=event.target.closest('button');
   if(!button)return;
+  if(button.matches('[data-shop]')){
+    closeGuide();
+    if(invite)window.dispatchEvent(new Event('mobius-shop'));
+    else window.open('/?loja=1#home','_blank','noopener');
+    return;
+  }
   if(button.matches('[data-trail]')){
     const onMap=dialog.dataset.screen==='map';
     trail=trails.find(t=>t.id===button.dataset.trail);
